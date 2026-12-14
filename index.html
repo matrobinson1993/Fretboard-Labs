@@ -112,7 +112,7 @@ input[type=range]{width:170px;accent-color:var(--acc);min-height:30px}
 .gocc{margin-top:8px}.gocl{margin:0 0 4px;font-size:13px;font-weight:600;color:var(--mut)}
 .gcard .boardbox{overflow:hidden}
 .tabfit{background:#fff;border-radius:12px;padding:4px 2px}.tabfit svg{width:100%;height:auto;display:block}.tabfit .cur{display:none}
-.gsrow{padding:8px 0 4px;border-top:1px solid #e5e7eb;cursor:pointer}.gsrow:first-child{border-top:0}.gshd{display:flex;align-items:center;gap:8px;margin-bottom:3px}.gspill{font:700 12px Archivo,sans-serif;padding:2px 10px;border-radius:999px}.gsfr{font-size:12px;color:var(--mut);font-weight:600}.gstrip{display:block;width:100%;height:auto;background:#fff;border-radius:8px}.gstrip .gnum{font:600 8px Archivo,sans-serif;fill:#64748b;text-anchor:middle}.gtab{margin-top:4px}.gohd{display:flex;align-items:center;gap:8px}.gohd .gocl{flex:1}.gobtn{padding:5px 14px;font-size:13px;margin-bottom:4px}.gbar{fill:#111}.gstrip .gsx{font:700 9px Archivo,sans-serif;fill:#475569;text-anchor:middle;dominant-baseline:central}.dot.g.op circle{fill:#fff;stroke:#111;stroke-width:2}.dot.g.op text{fill:#111}.dot.g.op.gr circle{fill:#fff;stroke:#e3201b}.dot.g.op.gr text{fill:#e3201b}.dot.g.op.gbl circle{fill:#fff;stroke:#1d4ed8}.dot.g.op.gbl text{fill:#1d4ed8}
+.gsrow{padding:8px 0 4px;border-top:1px solid #e5e7eb;cursor:pointer}.gsrow:first-child{border-top:0}.gshd{display:flex;align-items:center;gap:8px;margin-bottom:3px}.gspill{font:700 12px Archivo,sans-serif;padding:2px 10px;border-radius:999px}.gsfr{font-size:12px;color:var(--mut);font-weight:600}.gstrip{display:block;width:100%;height:auto;background:#fff;border-radius:8px}.gstrip .gnum{font:600 8px Archivo,sans-serif;fill:#64748b;text-anchor:middle}.gtab{margin-top:4px}.gohd{display:flex;align-items:center;gap:8px}.gohd .gocl,.gohd h3{flex:1}.gohd h3{margin:0}.gobtn{padding:5px 14px;font-size:13px;margin-bottom:4px}.gbar{fill:#111}.gsn{font:700 12px Archivo,sans-serif;fill:#555;text-anchor:middle;dominant-baseline:central}.ginfo p{margin:6px 0;line-height:1.45}.ginfo details{margin-top:6px}.ginfo summary{font-weight:700;cursor:pointer;color:var(--acc)}.tset .gcard{margin-top:10px}.tset>.gcard:first-child{margin-top:22px}.gshd{flex-wrap:wrap}.gstrip .gsx{font:700 9px Archivo,sans-serif;fill:#475569;text-anchor:middle;dominant-baseline:central}.dot.g.op circle{fill:#fff;stroke:#111;stroke-width:2}.dot.g.op text{fill:#111}.dot.g.op.gr circle{fill:#fff;stroke:#e3201b}.dot.g.op.gr text{fill:#e3201b}.dot.g.op.gbl circle{fill:#fff;stroke:#1d4ed8}.dot.g.op.gbl text{fill:#1d4ed8}
 .gmute{font:700 15px Archivo,sans-serif;fill:#555;text-anchor:middle;dominant-baseline:central}
 .gmap{display:block;width:100%;height:auto;background:#fff;border-radius:12px}.gmap .gml{font:700 11px Archivo,sans-serif;fill:#222;dominant-baseline:central}
 .gmap .gmb{font:700 10px Archivo,sans-serif;text-anchor:middle;dominant-baseline:central}.gmap .gnum{font:500 10px Archivo,sans-serif;fill:#444;text-anchor:middle}.gmrow{cursor:pointer}
@@ -194,12 +194,11 @@ h3{font-size:24px;margin:36px 0 4px}
 .vlist .chip small{font-weight:400;color:inherit;opacity:.75;margin-left:6px}
 </style>
 <section class="view" id="triads" hidden><div class="wrap">
-<h2 id="trT">Triads</h2><p class="lead">Three-note chords on three neighbouring strings. Each shape is an inversion: which chord tone is in the bass. Learn them on one string set, then move to the next.</p>
+<h2 id="trT">Triads</h2><p class="lead">Three-note chords on three neighbouring strings. Every inversion on every string set, from the high strings down to the low ones.</p>
 <div class="ctl">
 <div class="f">Quality<div class="chips" id="tQ"></div></div>
-<div class="f">Strings<div class="chips" id="tSet"></div></div>
 </div>
-<div id="tG"></div>
+<article class="gcard ginfo" id="tInfo"></article><div id="tG"></div>
 <div class="facts" id="tF"></div>
 </div></section>
 
@@ -210,7 +209,7 @@ h3{font-size:24px;margin:36px 0 4px}
 <div class="f">Labels<div class="chips" id="arLab"></div></div>
 <div class="f">Tempo <b id="arBv"></b><input type="range" id="arB" min="40" max="200" value="90" aria-label="Arpeggio tempo"></div>
 </div>
-<div id="arG"></div>
+<article class="gcard ginfo" id="arInfo"></article><div id="arG"></div>
 <div class="facts" id="arF"></div>
 </div></section>
 
@@ -547,30 +546,30 @@ out.push({t:`Extended ${nm} (E root)`,sub:'Joins shapes 5, 1 and 2 into one run 
 else out.push({t:`${nm} (E root)`,d:boxWin(sc,0)},{t:`${nm} (A root)`,d:boxWin(sc,1)});
 return out.filter(x=>x.d&&x.d.length).map(x=>{let d=x.d.map(q=>({s:q.s,f:q.f}));const lo=Math.min(...d.map(q=>q.f)),hi=Math.max(...d.map(q=>q.f));if(!x.whole&&!x.keep&&lo===0&&hi+12<=FR)d=d.map(q=>({s:q.s,f:q.f+12}));return{...x,d:d.filter(q=>q.f>=0&&q.f<=FR)}})}
 const SHC=['#fcd34d','#86efac','#93c5fd','#f9a8d4','#c4b5fd','#d4d4d8'],SHT=['#92400e','#166534','#1e40af','#9d174d','#5b21b6','#3f3f46'];
-function gboard(el,dots,a,b,marks,bar){const mu=dots.filter(d=>d.f<0),f1=Math.max(a,1),fw=44,ox=(a===0?36:16+(mu.length?14:0)),nw=fw*(b-f1+1),W=ox+nw+12,top=marks?58:14,sy=22,H=top+sy*5+30,X=x=>S.left?W-x:x;
-const fl=f=>ox+fw*(f-f1+1),fxg=f=>f===0?ox-18:(fl(f-1)+fl(f))/2,syg=s=>top+(5-s)*sy;
-let h=`<svg class="gb" viewBox="0 0 ${W} ${H}" role="img" aria-label="Scale diagram, frets ${a} to ${b}"><rect class="gbg" x="${S.left?W-ox-nw:ox}" y="${top}" width="${nw}" height="${sy*5}"/>`;
-if(marks){marks.forEach(m=>{const x1=X(m.a===0?ox-34:fl(Math.max(m.a,f1)-1)),x2=X(fl(Math.min(m.b,b))),l=Math.min(x1,x2),r=Math.max(x1,x2);h+=`<rect x="${l}" y="${top-3}" width="${r-l}" height="${sy*5+6}" fill="${SHC[m.i%6]}" fill-opacity=".55" style="mix-blend-mode:multiply" rx="4"/>`});
+function gboard(el,dots,a,b,marks,bar,st){const[sl,sh]=st||[0,5],NS=sh-sl,nm=!!st,mu=dots.filter(d=>d.f<0),f1=Math.max(a,1),fw=44,ox=(a===0?36:16+(mu.length?14:0))+(nm?16:0),nw=fw*(b-f1+1),W=ox+nw+12,top=marks?58:14,sy=22,H=top+sy*NS+30,X=x=>S.left?W-x:x;
+const fl=f=>ox+fw*(f-f1+1),fxg=f=>f===0?ox-18:(fl(f-1)+fl(f))/2,syg=s=>top+(sh-s)*sy;
+let h=`<svg class="gb" viewBox="0 0 ${W} ${H}" role="img" aria-label="Scale diagram, frets ${a} to ${b}"><rect class="gbg" x="${S.left?W-ox-nw:ox}" y="${top}" width="${nw}" height="${sy*NS}"/>`;
+if(marks){marks.forEach(m=>{const x1=X(m.a===0?ox-34:fl(Math.max(m.a,f1)-1)),x2=X(fl(Math.min(m.b,b))),l=Math.min(x1,x2),r=Math.max(x1,x2);h+=`<rect x="${l}" y="${top-3}" width="${r-l}" height="${sy*NS+6}" fill="${SHC[m.i%6]}" fill-opacity=".55" style="mix-blend-mode:multiply" rx="4"/>`});
 const rows=[];marks.slice().sort((p,q)=>p.a-q.a).forEach(m=>{const x1=X(m.a===0?ox-34:fl(Math.max(m.a,f1)-1)+2),x2=X(fl(Math.min(m.b,b))-2),l=Math.min(x1,x2),r=Math.max(x1,x2);let row=0;while(rows[row]!=null&&rows[row]>l-4)row++;rows[row]=r;const y=6+row*18;
 h+=`<rect x="${l}" y="${y}" width="${r-l}" height="15" rx="7.5" fill="${SHC[m.i%6]}"/><text class="gmkt" x="${(l+r)/2}" y="${y+7.5}" fill="${SHT[m.i%6]}">${m.l}</text>`})}
-[3,5,7,9,15,17,19,21].forEach(f=>{if(f>=f1&&f<=b)h+=`<circle class="gin" cx="${X(fxg(f))}" cy="${top+sy*2.5}" r="5"/>`});
-[12,24].forEach(f=>{if(f>=f1&&f<=b)h+=`<circle class="gin" cx="${X(fxg(f))}" cy="${top+sy*1.5}" r="5"/><circle class="gin" cx="${X(fxg(f))}" cy="${top+sy*3.5}" r="5"/>`});
-for(let f=f1-1;f<=b;f++){const x=X(fl(f));h+=`<line class="${f===0?'gnut':'gfr'}" x1="${x}" x2="${x}" y1="${top}" y2="${top+sy*5}"/>`}
-for(let s=0;s<6;s++)h+=`<line class="gst" x1="${X(a===0?ox-34:ox)}" x2="${X(ox+nw)}" y1="${syg(s)}" y2="${syg(s)}" stroke-width="${(.9+(5-s)*.25).toFixed(2)}"/>`;
+[3,5,7,9,15,17,19,21].forEach(f=>{if(f>=f1&&f<=b)h+=`<circle class="gin" cx="${X(fxg(f))}" cy="${top+sy*NS/2}" r="5"/>`});
+[12,24].forEach(f=>{if(f>=f1&&f<=b)h+=`<circle class="gin" cx="${X(fxg(f))}" cy="${top+sy*NS*.3}" r="5"/><circle class="gin" cx="${X(fxg(f))}" cy="${top+sy*NS*.7}" r="5"/>`});
+for(let f=f1-1;f<=b;f++){const x=X(fl(f));h+=`<line class="${f===0?'gnut':'gfr'}" x1="${x}" x2="${x}" y1="${top}" y2="${top+sy*NS}"/>`}
+if(nm)for(let s=sl;s<=sh;s++)h+=`<text class="gsn" x="${X(8)}" y="${syg(s)}">${'EADGBe'[s]}</text>`;for(let s=sl;s<=sh;s++)h+=`<line class="gst" x1="${X(a===0?ox-34:ox)}" x2="${X(ox+nw)}" y1="${syg(s)}" y2="${syg(s)}" stroke-width="${(.9+(5-s)*.25).toFixed(2)}"/>`;
 [3,5,7,9,12,15,17,19,21,24].forEach(f=>{if(f>=f1&&f<=b)h+=`<text class="gnum" x="${X(fxg(f))}" y="${H-8}">${f}fr.</text>`});
-for(let s=0;s<6;s++)for(let f=a;f<=b;f++){const x1=f?fl(f-1):ox-34,x2=f?fl(f):ox,l=Math.min(X(x1),X(x2));h+=`<rect class="hit" data-s="${s}" data-f="${f}" x="${l}" y="${syg(s)-sy/2}" width="${Math.abs(x2-x1)}" height="${sy}"/>`}
+for(let s=sl;s<=sh;s++)for(let f=a;f<=b;f++){const x1=f?fl(f-1):ox-34,x2=f?fl(f):ox,l=Math.min(X(x1),X(x2));h+=`<rect class="hit" data-s="${s}" data-f="${f}" x="${l}" y="${syg(s)-sy/2}" width="${Math.abs(x2-x1)}" height="${sy}"/>`}
 if(bar&&bar.f>=a&&bar.f<=b)h+=`<rect class="gbar" x="${X(fxg(bar.f))-9}" y="${syg(bar.s2)-10}" width="18" height="${syg(bar.s1)-syg(bar.s2)+20}" rx="9"/>`;mu.forEach(d=>h+=`<text class="gmute" x="${X(a===0?ox-18:ox-14)}" y="${syg(d.s)}">×</text>`);dots.forEach(d=>{if(d.f<a||d.f>b)return;const x=X(fxg(d.f)),y=syg(d.s);h+=`<g class="dot g ${d.c||''}${d.f===0?' op':''}" data-k="${d.s}-${d.f}"><circle cx="${x}" cy="${y}" r="10"/><text x="${x}" y="${y}">${d.l}</text></g>`});
 el.innerHTML=h+'</svg>';el._fx=f=>X(fxg(f))/W;el.onclick=e=>{const r=e.target.closest('.hit');if(!r)return;const s=+r.dataset.s,f=+r.dataset.f;pluck(OPEN[s]+f,ac().currentTime+.01,{s});flash(el,s,f,300)}}
 function gmap(el,rows,pre){const W=360,ox=20,R=6,sy=11,fw=(W-ox-R)/FR,fl=f=>ox+fw*f,fxg=f=>f===0?ox-9:fl(f)-fw/2,X=x=>S.left?W-x:x,top=6,BH=sy*5;
 el.innerHTML=rows.map(r=>{const H=top+BH+18,sg=s=>top+(5-s)*sy;let h=`<svg class="gstrip" viewBox="0 0 ${W} ${H}" role="img" aria-label="${r.l} on the neck">`;
-r.w.forEach(([a,b])=>{const x1=X(a===0?ox-18:fl(a-1)),x2=X(fl(b)),l=Math.min(x1,x2);h+=`<rect x="${l-1}" y="${top-5}" width="${Math.abs(x2-x1)+2}" height="${BH+10}" rx="5" fill="${SHC[r.i]}" fill-opacity=".7"/>`});
+(r.bands||r.w.map(([a,b])=>({a,b,i:r.i}))).forEach(({a,b,i})=>{const x1=X(a===0?ox-18:fl(a-1)),x2=X(fl(b)),l=Math.min(x1,x2);h+=`<rect x="${l-1}" y="${top-5}" width="${Math.abs(x2-x1)+2}" height="${BH+10}" rx="5" fill="${SHC[i]}" fill-opacity="${r.bands?.55:.7}" style="mix-blend-mode:multiply"/>`});
 [3,5,7,9,15,17,19,21].forEach(f=>{if(f<=FR)h+=`<circle cx="${X(fxg(f))}" cy="${top+BH/2}" r="2.6" fill="#cbd5e1"/>`});[12,24].forEach(f=>{if(f<=FR)h+=`<circle cx="${X(fxg(f))}" cy="${top+sy*1.5}" r="2.6" fill="#cbd5e1"/><circle cx="${X(fxg(f))}" cy="${top+sy*3.5}" r="2.6" fill="#cbd5e1"/>`});
 for(let f=0;f<=FR;f++)h+=`<line x1="${X(fl(f))}" x2="${X(fl(f))}" y1="${top}" y2="${top+BH}" stroke="${f?'#94a3b8':'#111'}" stroke-width="${f?.8:2.4}"/>`;
 for(let k=0;k<6;k++)h+=`<line x1="${X(ox-18)}" x2="${X(fl(FR))}" y1="${sg(k)}" y2="${sg(k)}" stroke="#475569" stroke-width="${(.5+(5-k)*.14).toFixed(2)}"/>`;
 (r.oc||[]).forEach(q=>{if(q.bar)h+=`<rect x="${X(fxg(q.bar.f))-3.6}" y="${sg(q.bar.s2)-4.6}" width="7.2" height="${sg(q.bar.s1)-sg(q.bar.s2)+9.2}" rx="3.6" fill="#18181b"/>`;q.d.forEach(d=>{if(d.f<0)h+=`<text x="${X(fxg(Math.max(0,q.lo-1)))}" y="${sg(d.s)}" class="gsx">×</text>`})});
 r.d.forEach(d=>{if(d.f<0||d.f>FR)return;const col=d.c==='gr'?'#dc2626':d.c==='gbl'?'#2563eb':'#18181b';h+=d.f===0?`<circle cx="${X(fxg(0))}" cy="${sg(d.s)}" r="3.8" fill="#fff" stroke="${col}" stroke-width="1.6"/>`:`<circle cx="${X(fxg(d.f))}" cy="${sg(d.s)}" r="4.6" fill="${col}" stroke="#fff" stroke-width=".8"/>`});
 [3,5,7,9,12,15,17,19,21,24].filter(f=>f<=FR).forEach(f=>h+=`<text class="gnum" x="${X(fxg(f))}" y="${H-3}">${f}</text>`);
-return`<div class="gsrow" data-go="${r.go}"><div class="gshd"><span class="gspill" style="background:${SHC[r.i]};color:${SHT[r.i]}">${r.l}</span><span class="gsfr">frets ${r.w.map(([a,b])=>a+'–'+b).join(' · ')}</span></div>${h}</svg></div>`}).join('');
+return`<div class="gsrow"${r.go!=null?` data-go="${r.go}"`:''}><div class="gshd">${r.bands?r.leg.map(x=>`<span class="gspill" style="background:${SHC[x.i]};color:${SHT[x.i]}"${x.go!=null?` data-go="${x.go}"`:''}>${x.l}</span>`).join(''):`<span class="gspill" style="background:${SHC[r.i]};color:${SHT[r.i]}">${r.l}</span><span class="gsfr">frets ${r.w.map(([a,b])=>a+'–'+b).join(' · ')}</span>`}</div>${h}</svg></div>`}).join('');
 el.onclick=e=>{const g=e.target.closest('[data-go]');if(g){const c=document.getElementById((pre?pre+'c':'gcard')+g.dataset.go);if(c)c.scrollIntoView({behavior:'smooth',block:'start'})}}}
 function gfocus(el,lo,hi){const bx=el.parentElement,svg=el.querySelector('svg');if(!bx||!svg||!el._fx)return;requestAnimationFrame(()=>{const w=svg.clientWidth,a=el._fx(lo)*w,b=el._fx(hi)*w;bx.scrollLeft=Math.max(0,(a+b)/2-bx.clientWidth/2)})}
 function gwin(lo,hi){let a=Math.max(0,lo-1);const b=Math.min(FR,Math.max(hi+1,a+6));a=Math.max(0,Math.min(a,b-6));return[a,b]}
@@ -580,10 +579,11 @@ const GD={};
 /* cards:[{t,sub,ci,short,occ:[{lab,d,fr?,arp?}],lick?}] o:{map:{t,sub},bpm:()=>n,btn:'Strum'|'Play'} */
 function guide(el,pre,cards,o){GD[pre]={cards,o};cards.forEach(c=>c.occ.forEach(q=>{const fs=q.d.filter(x=>x.f>=0).map(x=>x.f);q.lo=Math.min(...fs);q.hi=Math.max(...fs);if(o.mute)for(let sN=0;sN<6;sN++)if(!q.d.some(x=>x.s===sN))q.d.push({s:sN,f:-1});q.bar=q.fr?barOf(q.fr):null}));
 let h=o.map?`<article class="gcard"><h3>${o.map.t}</h3><p class="sub">${o.map.sub}</p><div id="${pre}m"></div></article>`:'';
-h+=cards.map((c,i)=>`<article class="gcard" id="${pre}c${i}"${c.ci!=null?` style="border-left:6px solid ${SHC[c.ci%6]}"`:''}><h3>${c.t}</h3>${c.sub?`<p class="sub">${c.sub}</p>`:''}${c.occ.map((q,j)=>`<div class="gocc"><div class="gohd"><p class="gocl">${q.lab||(q.lo===0?'Open position':`Frets ${q.lo}–${q.hi}`)}</p>${q.fr||q.arp?`<button class="btn gobtn" type="button" data-oc="${i}_${j}">${o.btn||'Play'}</button>`:''}</div><div class="boardbox gbox"><div id="${pre}b${i}_${j}"></div></div></div>`).join('')}${c.lick?`<p class="gocl" style="margin-top:10px">Tab: up and back down</p><div class="tabbox gtab" id="${pre}t${i}"></div><div class="ctl"><button class="btn" type="button" data-pl="${i}">Play</button></div>`:''}</article>`).join('');
+h+=(o.head||'')+cards.map((c,i)=>`<article class="gcard" id="${pre}c${i}"${c.ci!=null?` style="border-left:6px solid ${SHC[c.ci%6]}"`:''}>${o.compact?`<div class="gohd"><h3>${c.t}</h3><button class="btn gobtn" type="button" data-oc="${i}_0">${o.btn||'Play'}</button></div>`:`<h3>${c.t}</h3>`}${c.sub?`<p class="sub">${c.sub}</p>`:''}${c.occ.map((q,j)=>`<div class="gocc">${o.compact?'':`<div class="gohd"><p class="gocl">${q.lab||(q.lo===0?'Open position':q.lo===q.hi?`Fret ${q.lo}`:`Frets ${q.lo}–${q.hi}`)}</p>`}${!o.compact&&(q.fr||q.arp)?`<button class="btn gobtn" type="button" data-oc="${i}_${j}">${o.btn||'Play'}</button>`:''}${o.compact?'':'</div>'}<div class="boardbox gbox"><div id="${pre}b${i}_${j}"></div></div></div>`).join('')}${c.lick?`<p class="gocl" style="margin-top:10px">Tab: up and back down</p><div class="tabbox gtab" id="${pre}t${i}"></div><div class="ctl"><button class="btn" type="button" data-pl="${i}">Play</button></div>`:''}</article>`).join('');
 el.innerHTML=h;
-cards.forEach((c,i)=>{c.occ.forEach((q,j)=>{const[a,b]=gwin(q.lo,q.hi);gboard($('#'+pre+'b'+i+'_'+j),q.d,a,b,null,q.bar)});if(c.lick){const t=$('#'+pre+'t'+i);t.innerHTML=tabSvg(c.lick,pre+'k'+i);t.scrollLeft=0}});
-if(o.map)gmap($('#'+pre+'m'),cards.filter(c=>c.ci!=null).map(c=>({l:c.short,i:c.ci%6,d:c.occ.flatMap(q=>q.d),w:c.occ.map(q=>[q.lo,q.hi]),oc:c.occ,go:cards.indexOf(c)})),pre);
+cards.forEach((c,i)=>{c.occ.forEach((q,j)=>{const[a,b]=gwin(q.lo,q.hi);gboard($('#'+pre+'b'+i+'_'+j),q.d,a,b,null,q.bar,o.st)});if(c.lick){const t=$('#'+pre+'t'+i);t.innerHTML=tabSvg(c.lick,pre+'k'+i);t.scrollLeft=0}});
+if(o.map&&o.map.merge){const cs=cards.filter(c=>c.ci!=null);gmap($('#'+pre+'m'),[{bands:cs.flatMap(c=>c.occ.map(q=>({a:q.lo,b:q.hi,i:c.ci%6}))).concat(cs.flatMap(c=>(c.rep||[]).map(([a,b])=>({a,b,i:c.ci%6})))),leg:cs.map(c=>({l:c.short,i:c.ci%6,go:cards.indexOf(c)})),d:cs.flatMap(c=>c.occ.flatMap(q=>q.d).concat(c.repd||[])),w:[]}],pre)}
+else if(o.map)gmap($('#'+pre+'m'),cards.filter(c=>c.ci!=null).map(c=>({l:c.short,i:c.ci%6,d:c.occ.flatMap(q=>q.d),w:c.occ.map(q=>[q.lo,q.hi]),oc:c.occ,go:cards.indexOf(c)})),pre);
 el.onclick=e=>{const ob=e.target.closest('[data-oc]');if(ob){const[i,j]=ob.dataset.oc.split('_').map(Number),q=cards[i].occ[j],bd=$('#'+pre+'b'+i+'_'+j),t=ac().currentTime+.05;stopAll();
 if(q.fr){strum(q.fr,t,.45);q.d.forEach(x=>{if(x.f>=0)flash(bd,x.s,x.f,900)})}else{const ns=q.d.filter(x=>x.f>=0).slice().sort((x,y)=>OPEN[x.s]+x.f-OPEN[y.s]-y.f);ns.forEach((x,k)=>{pluck(OPEN[x.s]+x.f,t+k*.28,{dur:.6,s:x.s});at(t+k*.28,()=>flash(bd,x.s,x.f,250))});ns.forEach((x,k)=>pluck(OPEN[x.s]+x.f,t+ns.length*.28+.1+k*.02,{dur:1.6,vol:.45,s:x.s}))}return}
 const pb=e.target.closest('[data-pl]');if(pb){const k=+pb.dataset.pl,c=cards[k];runBtn(pb,()=>{const L=c.lick,cx=ac(),spb=60/o.bpm(),t0=cx.currentTime+.15,bd=$('#'+pre+'b'+k+'_0'),box=$('#'+pre+'t'+k),cur=$('#'+pre+'k'+k),nts=[...box.querySelectorAll('.nt')];box.scrollLeft=0;cancelAnimationFrame(P.raf);
@@ -711,14 +711,18 @@ if(ro.includes(-1)||new Set(ro).size<3)continue;if(Math.max(...fr)-Math.min(...f
 o.push({fr,ro,inv:ro[0],lo:Math.min(...fr),hi:Math.max(...fr)})}
 return o.sort((x,y)=>x.lo-y.lo||x.hi-y.hi)}
 let TV=[];
+const TQX={maj:'A major 3rd (4 frets) with a minor 3rd (3 frets) on top. Bright, settled and happy: the sound of most pop and rock chords.',min:'A minor 3rd (3 frets) with a major 3rd (4 frets) on top. The lowered 3rd makes it darker and sadder.',dim:'Two minor 3rds stacked (3 + 3 frets), so the 5th is lowered to ♭5. Tense and unstable: it wants to resolve to the next chord.',aug:'Two major 3rds stacked (4 + 4 frets), so the 5th is raised to ♯5. Dreamy and unsettled. The shape repeats every 4 frets.'};
 function renderTriads(){
 chips($('#tQ'),Object.entries(TQ).map(([k,v])=>[k,v[0]]),S.tq,v=>{S.tq=v;save();renderTriads()});
-chips($('#tSet'),TSET.map((s,i)=>[i,s[3]]),S.tset,v=>{S.tset=+v;save();renderTriads()});
-TV=triads();const [name,iv,lab]=TQ[S.tq],set=TSET[S.tset],mn=S.tq!=='maj'&&S.tq!=='aug',nm=`${nn(S.key,mn)} ${name.toLowerCase()}`;
-$('#trT').textContent=`${nm} triads`;const SN=['low E','A','D','G','B','high E'];
-const cards=[0,1,2].map(k=>{const vs=TV.filter(v=>v.inv===k);if(!vs.length)return null;return{t:`${INV[k]} · ${nm}`,short:INV[k].replace(' inversion',' inv.'),ci:k,sub:`${lab[k]} in the bass (${SN[set[0]]} string) · found at frets ${vs.map(v=>v.lo+'–'+v.hi).join(', ')}`,occ:vs.map(v=>({arp:1,d:v.fr.map((f,i)=>({s:set[i],f,l:lab[v.ro[i]],c:v.ro[i]===0?'gr':''}))}))}}).filter(Boolean).sort((a,b)=>a.occ[0].lo-b.occ[0].lo);
-guide($('#tG'),'tr',cards,{btn:'Play',mute:1,map:{t:`Where each inversion sits on the ${set[3]} strings`,sub:'One neck per inversion, shaded where it’s found. Red dots are the root. Going up the neck the three inversions follow each other in the same order, then repeat 12 frets higher. Tap a neck to jump to it.'}});
-facts($('#tF'),[['Chord tones',iv.map(i=>nn(S.key+i,mn)).join(' ')],['Formula',lab.join(' ')],['Shapes on these strings',TV.length]]);
+const [name,iv,lab]=TQ[S.tq],mn=S.tq!=='maj'&&S.tq!=='aug',nm=`${nn(S.key,mn)} ${name.toLowerCase()}`,SN=['low E','A','D','G','B','high E'],nt=iv.map(i=>nn(S.key+i,mn));
+$('#trT').textContent=`${nm} triads`;
+$('#tInfo').innerHTML=`<h3>What is a triad?</h3><p>A triad is the smallest complete chord: just three notes, the root (R), the 3rd and the 5th. You build it by stacking two 3rds from the scale: start on the root, skip a note, take the next, skip a note, take the next.</p><p><b>${nm}: ${nt.join(' · ')}</b> (${lab.join(' · ')}). ${TQX[S.tq]}</p><details><summary>Inversions and why string sets matter</summary><p>The same three notes can be stacked in any order. Which note is lowest decides the inversion: <b>root position</b> has R in the bass, <b>1st inversion</b> has the 3rd in the bass, and <b>2nd inversion</b> has the 5th in the bass. Same chord, different colour.</p><p>On three neighbouring strings each inversion is a small, movable grip. Going up the neck they follow each other in order, then repeat 12 frets higher. Learning them on every string set lets you play any chord anywhere without moving far. That's how rhythm players comp, add funk stabs, and play parts that sit above the band instead of clashing with full chords.</p></details>`;
+const old=S.tset;$('#tG').innerHTML=TSET.map((t,k)=>`<div id="tG${k}" class="tset"></div>`).join('');
+TSET.forEach((set,k)=>{S.tset=k;const TVk=triads();
+const cards=[0,1,2].map(n=>{const vs=TVk.filter(v=>v.inv===n);if(!vs.length)return null;const v=vs.find(v=>v.lo>0)||vs[0],rest=vs.filter(x=>x!==v);
+const dd=x=>x.fr.map((f,i)=>({s:set[i],f,l:lab[x.ro[i]],c:x.ro[i]===0?'gr':''}));
+return{t:`${INV[n]}`,short:INV[n].replace(' inversion',' inv.').replace('Root position','Root pos.'),ci:n,sub:`${v.lo===v.hi?'Fret '+v.lo:'Frets '+v.lo+'–'+v.hi} · ${lab[n]} in the bass${rest.length?` · also at ${rest.map(x=>x.lo===x.hi?x.lo:x.lo+'–'+x.hi).join(', ')}`:''}`,occ:[{arp:1,d:dd(v)}],rep:rest.map(x=>[x.lo,x.hi]),repd:rest.flatMap(dd)}}).filter(Boolean).sort((a,b)=>a.occ[0].lo-b.occ[0].lo);
+guide($('#tG'+k),'t'+k,cards,{btn:'Play',compact:1,st:[set[0],set[2]],head:'',map:{merge:1,t:`${set[3]} strings`,sub:`All three inversions on the ${SN[set[0]]}, ${SN[set[1]]} and ${SN[set[2]]} strings. Tap a colour to jump to it.`}})});S.tset=old;
 }
 
 /* ---------- arpeggios ---------- */
@@ -735,6 +739,8 @@ const cards=ps.map((b,k)=>{let lo=Math.min(...b.map(q=>q.f)),hi=Math.max(...b.ma
 const zs=[-24,-12,0,12,24].filter(z=>lo+z>=0&&hi+z<=FR),occ=zs.map(z=>{const d=[];for(let sN=0;sN<6;sN++)for(let f=lo+z;f<=hi+z;f++)if(a.iv.includes(pc(OPEN[sN]+f-S.key)))d.push(lab(sN,f));return{d,lab:`Frets ${lo+z}–${hi+z}${zs.length>1?(z===0?'':z>0?' · octave up':' · octave down'):''}`}}).filter(q=>q.d.length);
 if(!occ.length)return null;return{t:`Shape ${k+1} · ${nm} arpeggio`,short:'Shape '+(k+1),ci:k,sub:`Sits inside Shape ${k+1} of the ${pn} · found at frets ${occ.map(q=>q.lab.replace('Frets ','').split(' ·')[0]).join(', and again at ')}`,occ,lick:lickOf(occ[0].d,`Shape ${k+1}`,+$('#arB').value)}}).filter(Boolean);
 cards.forEach(c=>{const z=c.occ.findIndex(q=>!/octave/.test(q.lab));if(z>0){const[q]=c.occ.splice(z,1);c.occ.unshift(q);c.lick=lickOf(q.d,c.short,+$('#arB').value)}});
+const AX={maj:'A major triad: R, major 3rd (4 frets up), then a minor 3rd to the 5th. Bright and strong.',min:'A minor triad: R, minor 3rd (3 frets up), then a major 3rd to the 5th. Dark and moody.','7':'A major triad with a ♭7 on top. The 3rd and ♭7 clash a little, which makes it bluesy and makes it want to resolve. The sound of blues and the V chord.',maj7:'A major triad with a major 7th on top, one fret below the octave. Smooth, jazzy and sweet.',m7:'A minor triad with a ♭7 on top. Soft and soulful; the go-to sound for minor grooves, funk and jazz.',m7b5:'A diminished triad (R ♭3 ♭5) with a ♭7 on top. Tense and dark; it usually leads to the V chord in a minor key.',dim7:'Minor 3rds stacked all the way up (R ♭3 ♭5 𝄫7). Every note is 3 frets apart, so the shape repeats every 3 frets. Very tense; great for passing between chords.',aug:'Major 3rds stacked (R 3 ♯5). Every note is 4 frets apart, so the shape repeats every 4 frets. Dreamy and unresolved.',sus4:'The 3rd is swapped for the 4th (R 4 5). Neither major nor minor; it sounds open and wants to fall back to the 3rd.'};
+$('#arInfo').innerHTML=`<h3>What is an arpeggio?</h3><p>An arpeggio is a chord played one note at a time. It uses only the chord's own notes, built by stacking 3rds from the scale: root, 3rd, 5th, and for 7th chords the 7th on top.</p><p><b>${nm}: ${a.iv.map(i=>nn(S.key+i,mn)).join(' · ')}</b> (${a.lab.join(' · ')}). ${AX[a.id]||''}</p><details><summary>Why learn them?</summary><p>Over a chord, these are the notes that always sound right, so a solo that lands on them sounds like it follows the changes. Each shape below sits inside the matching ${pn} shape: play the scale to move around, then land on an arpeggio note (especially the red root or the 3rd) when the chord changes.</p></details>`;
 guide($('#arG'),'ar',cards,{bpm:()=>+$('#arB').value,map:{t:`Where the 5 ${nm} shapes sit on the neck`,sub:`Each arpeggio shape sits inside the matching ${pn} shape, so you can switch between scale and chord tones without moving. Red dots are the root. Tap a neck to jump to that shape.`}});
 facts($('#arF'),[['Formula',a.lab.join(' ')],['Notes',a.iv.map(i=>nn(S.key+i,mn)).join(' ')],['Type',a.name]]);
 }
