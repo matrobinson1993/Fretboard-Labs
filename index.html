@@ -55,7 +55,7 @@ select{min-height:44px;font-size:16px;padding:6px 10px;border-radius:10px;border
 </div></nav>
 <div class="wrap set">
 <label>Key <select id="key" aria-label="Key"></select></label>
-<label>Tone <select id="tone" aria-label="Guitar tone"><option value="clean">Clean (your guitar)</option><option value="acoustic">Acoustic</option><option value="jazz">Warm jazz</option><option value="crunch">Crunch</option><option value="od">Overdrive</option><option value="lead">High-gain lead</option></select> <small id="toneSt" style="font-weight:400"></small></label>
+<label>Tone <select id="tone" aria-label="Guitar tone"><option value="clean">Clean (your guitar)</option><option value="acoustic">Acoustic</option><option value="jazz">Warm jazz</option><option value="crunch">Crunch</option><option value="od">Overdrive (your guitar)</option><option value="lead">High-gain lead</option></select> <small id="toneSt" style="font-weight:400"></small></label>
 <label>Frets <select id="frets" aria-label="Number of frets"><option>17</option><option>21</option><option>22</option><option>24</option></select></label>
 <div class="chips" id="hand" role="group" aria-label="Handedness"></div>
 </div>
@@ -402,7 +402,7 @@ out.connect(hp);hp.connect(push);push.connect(pre);pre.connect(sh);sh.connect(hp
 FX={cl,clLp,b1,b2,b3,b4,pre,push,sh,post,wet};setTone(S.tone);setTimeout(warmAll,300)}if(ctx.state==='suspended')ctx.resume();return ctx}
 const TONES={acoustic:{fam:'ac',cl:1.1,lp:12000,b:[5,3,3,2],od:0,wet:.18},clean:{fam:'el',cl:1,lp:7500,b:[1,0,2,1],od:0,wet:.16},jazz:{fam:'el',cl:1.2,lp:1700,b:[1,3,-2,-6],od:0,wet:.2},crunch:{fam:'el',cl:0,od:.4,drive:4,k:3,push:2,wet:.14},od:{fam:'el',cl:0,od:.28,drive:12,k:7,push:4,wet:.16},lead:{fam:'el',cl:0,od:.2,drive:34,k:16,push:7,wet:.24}};
 function setTone(t){S.tone=TONES[t]?t:'clean';rtStatus();if(RTUSE[S.tone])rtLoad(RTUSE[S.tone]);if(!FX)return;const p=TONES[S.tone],now=ctx.currentTime;FX.cl.gain.setTargetAtTime(p.cl,now,.02);FX.post.gain.setTargetAtTime(p.od,now,.02);FX.wet.gain.setTargetAtTime(p.wet,now,.02);if(p.lp){FX.clLp.frequency.value=p.lp;[FX.b1,FX.b2,FX.b3,FX.b4].forEach((f,i)=>f.gain.value=p.b[i])}
-if(p.od){FX.pre.gain.value=p.drive;FX.push.gain.value=p.push;const N=4096,cv=new Float32Array(N);for(let i=0;i<N;i++){const x=i/(N-1)*2-1;cv[i]=x>=0?Math.tanh(p.k*x)/Math.tanh(p.k):.9*Math.tanh(p.k*1.4*x)/Math.tanh(p.k*1.4)}FX.sh.curve=cv}setTimeout(warmAll,200);if(rtSet()&&S.tone==='clean'){FX.clLp.frequency.value=20000;[FX.b1,FX.b2,FX.b3,FX.b4].forEach(f=>f.gain.value=0);FX.cl.gain.setTargetAtTime(1.1,now,.02);FX.wet.gain.setTargetAtTime(.12,now,.02)}}
+if(p.od){FX.pre.gain.value=p.drive;FX.push.gain.value=p.push;const N=4096,cv=new Float32Array(N);for(let i=0;i<N;i++){const x=i/(N-1)*2-1;cv[i]=x>=0?Math.tanh(p.k*x)/Math.tanh(p.k):.9*Math.tanh(p.k*1.4*x)/Math.tanh(p.k*1.4)}FX.sh.curve=cv}setTimeout(warmAll,200);if(rtSet()&&['clean','od','lead'].includes(S.tone)){const ld=S.tone==='lead';FX.clLp.frequency.value=20000;[FX.b1,FX.b2,FX.b3,FX.b4].forEach((f,i)=>f.gain.value=ld?[0,1,3,0][i]:0);FX.cl.gain.setTargetAtTime(S.tone==='clean'?1.1:.95,now,.02);FX.post.gain.setTargetAtTime(0,now,.02);FX.wet.gain.setTargetAtTime(ld?.24:S.tone==='od'?.14:.12,now,.02)}}
 function renderString(sr,m,o){
  const f0=440*2**((m-69)/12),len=Math.floor(sr*o.len),out=new Float32Array(len);
  const t60=Math.max(1.2,o.t60-(m-40)*o.t60k);
@@ -1083,7 +1083,7 @@ at(t0+L.total*spb-.3,()=>{if($('#jLoop').checked)go(t0+L.total*spb);else at(t0+L
 
 
 /* ---------- recorded tones (your own guitar) ---------- */
-const RT={clean:{dir:'tones/clean/',meta:null,bufs:null,loading:null}},RTUSE={clean:'clean',jazz:'clean',crunch:'clean',od:'clean',lead:'clean'};
+const RT={clean:{dir:'tones/clean/',meta:null,bufs:null,loading:null},od:{dir:'tones/od/',meta:null,bufs:null,loading:null}},RTUSE={clean:'clean',jazz:'clean',crunch:'clean',od:'od',lead:'od'};
 const rtSet=()=>{const t=RT[RTUSE[S.tone]];return t&&t.bufs?t:null};
 function rtStatus(){const el=$('#toneSt');if(!el)return;const t=RT[RTUSE[S.tone]];el.textContent=t?(t.bufs?'':t.err?'(couldn’t load your recordings)':'loading…'):''}
 function rtLoad(name){const t=RT[name];if(!t||t.bufs||t.err)return null;if(t.loading)return t.loading;rtStatus();
