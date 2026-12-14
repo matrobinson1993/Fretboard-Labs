@@ -11,6 +11,7 @@ An installable guitar practice app. It runs in the browser, installs to your pho
 - **Keys**: the chords in any major or minor key, and common progressions to play along with.
 - **Jam**: pick a progression (or type your own) and the app writes a solo that targets the chord tones, with backing chords.
 - **Licks and riffs**: phrasing licks, 54 original riffs, a lick workshop with thousands of generated licks, and traditional public-domain tunes. Tap any tab symbol to learn what it means and how to play it.
+- **My tabs**: open your own Guitar Pro files (.gp3, .gp4, .gp5) and play them with a moving cursor, choose a track and section, loop and slow down. Tabs are stored only on your device.
 - **Tools**: metronome, tap tempo and a tuning reference.
 - Left-handed mode, 17 to 24 fret necks, and acoustic, clean, jazz, crunch, overdrive and lead tones.
 

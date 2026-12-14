@@ -50,7 +50,7 @@ select{min-height:44px;font-size:16px;padding:6px 10px;border-radius:10px;border
 <header class="hero"><div class="wrap"><button class="btn" id="inst" type="button" hidden style="float:right;margin-left:12px">Install app</button><h1>Fretboard Lab</h1><p>Scales, chords, triads, arpeggios, keys and licks you can play. Tap any spot on the neck to hear it.</p></div></header>
 <nav class="bar"><div class="wrap">
 <div class="tabs scroll" id="tabs">
-<a href="#scales">Scales</a><a href="#fretboard">Fretboard</a><a href="#chords">Chords</a><a href="#triads">Triads</a><a href="#arpeggios">Arpeggios</a><a href="#keys">Keys</a><a href="#jam">Jam</a><a href="#licks">Licks</a><a href="#tools">Tools</a>
+<a href="#scales">Scales</a><a href="#fretboard">Fretboard</a><a href="#chords">Chords</a><a href="#triads">Triads</a><a href="#arpeggios">Arpeggios</a><a href="#keys">Keys</a><a href="#jam">Jam</a><a href="#licks">Licks</a><a href="#mytabs">My tabs</a><a href="#tools">Tools</a>
 </div>
 </div></nav>
 <div class="wrap set">
@@ -325,6 +325,23 @@ h3{font-size:24px;margin:36px 0 4px}
 <p class="key-note">The neck shows the notes you can use in this position: coloured dots are the current chord's tones (red root, teal 3rd, gold 5th and 7th), faded dots are the other scale notes. Every solo is generated fresh; press New solo for another.</p>
 </div></section>
 
+<section class="view" id="mytabs" hidden><div class="wrap">
+<h2 id="tbT">My tabs</h2><p class="lead">Open Guitar Pro files (.gp3, .gp4, .gp5) to play them with a moving cursor, loop a section and slow it down. Your tabs are saved only on this device and never leave it.</p>
+<div class="ctl"><label class="btn" for="tbF" style="display:inline-flex;align-items:center">Open a tab file</label><input type="file" id="tbF" accept=".gp3,.gp4,.gp5,.gtp" multiple hidden></div>
+<p class="tap" id="tbErr" role="alert"></p>
+<div id="tbView" hidden>
+<p class="tap" id="tbM" style="margin-top:0"></p>
+<div class="ctl"><label class="f">Track <select id="tbTr"></select></label><div class="f">Section<div class="chips" id="tbSec"></div></div></div>
+<div class="tabbox" id="tbTab"></div>
+<p class="key-note" style="margin-top:4px">Tap any note or symbol for an explanation.</p>
+<div class="ctl"><button class="btn" id="tbGo" type="button">Play</button>
+<div class="f">Speed <b id="tbSv"></b><input type="range" id="tbSp" min="25" max="125" step="5" value="100" aria-label="Playback speed"></div>
+<label class="chk"><input type="checkbox" id="tbLoop"> Loop</label><label class="chk"><input type="checkbox" id="tbRep" checked> Play repeats</label><label class="chk"><input type="checkbox" id="tbMet"> Click</label></div>
+<div class="boardbox"><div id="tbBd"></div></div>
+</div>
+<h3>Your library</h3><div class="lklist" id="tbLib"></div>
+</div></section>
+
 <section class="view" id="tools" hidden><div class="wrap">
 <h2>Practice tools</h2>
 <div class="tools">
@@ -364,7 +381,7 @@ const SH=['C','C♯','D','D♯','E','F','F♯','G','G♯','A','A♯','B'],FL=['C
 const IV=['R','♭2','2','♭3','3','4','♭5','5','♭6','6','♭7','7'];
 const pc=m=>((m%12)+12)%12;
 const st={get(k,d){try{const v=localStorage.getItem('fl.'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('fl.'+k,JSON.stringify(v))}catch(e){}}};
-const S=Object.assign({key:9,scale:'mpent',pos:1,lab:'int',fbShow:'all',fbNote:0,chCat:'maj',tq:'maj',tset:0,tsel:0,arp:'min',arWin:false,arStart:5,mode:'major',k7:false,kSel:0,lkStyle:'All',lkTech:'any',lick:0,trPer:4,mtBeats:4,coll:'ph',trI:0,rfI:0,rfSt:'All',wsS:'mpent',jP:'blues12',jC:'Am F C G',jSnd:'pent',jDen:'medium',jPos:'6',jRep:1,jSeed:12345,wsP:0,wsT:'ph',wsI:0,lkKey:'w',var:'orig',tone:'acoustic',left:false,cgQ:'maj',cgSel:0,shape:'box',shJ:3,shD:'24',shL:'135',frets:22},st.get('S',{}));
+const S=Object.assign({key:9,scale:'mpent',pos:1,lab:'int',fbShow:'all',fbNote:0,chCat:'maj',tq:'maj',tset:0,tsel:0,arp:'min',arWin:false,arStart:5,mode:'major',k7:false,kSel:0,lkStyle:'All',lkTech:'any',lick:0,trPer:4,mtBeats:4,coll:'ph',trI:0,rfI:0,rfSt:'All',wsS:'mpent',jP:'blues12',jC:'Am F C G',jSnd:'pent',jDen:'medium',jPos:'6',jRep:1,jSeed:12345,wsP:0,wsT:'ph',wsI:0,lkKey:'w',var:'orig',tone:'acoustic',left:false,mtTr:0,mtSec:0,mtRep:true,mtId:null,cgQ:'maj',cgSel:0,shape:'box',shJ:3,shD:'24',shL:'135',frets:22},st.get('S',{}));
 const save=()=>st.set('S',S);FR=[17,21,22,24].includes(S.frets)?S.frets:22;
 const nn=(p,minor)=>([1,3,5,8,10].includes(S.key)||(minor&&[0,2,5,7].includes(S.key))?FL:SH)[pc(p)];
 const both=p=>SH[p]===FL[p]?SH[p]:SH[p]+' / '+FL[p];
@@ -914,7 +931,7 @@ for(let b=0;b<=Math.ceil(L.total);b++)h+=`<line class="bt" x1="${46+b*BX}" x2="$
 ['e','B','G','D','A','E'].forEach((n,i)=>h+=`<text class="tn" x="10" y="${ty(i)}">${n}</text><line class="tl" x1="26" x2="${W-6}" y1="${ty(i)}" y2="${ty(i)}"/>`);
 L.ev.forEach((e,i)=>{const x=50+e.at*BX,y=ty(5-e.s),tx=e.tech==='x'?'x':String(e.f),w=tx.length*9+6,tl=techLabel(e),top=e.ds&&e.d===0;
 h+=`<g class="nt" data-i="${i}"><rect class="hitn" x="${x-15}" y="${y-(tl&&!(e.ds&&!top)?28:10)}" width="30" height="${tl?38:20}"/><rect class="tb" x="${x-w/2}" y="${y-8}" width="${w}" height="16" rx="3"/><text class="tf" x="${x}" y="${y}">${tx}</text>${tl&&(!e.ds||e.d>0)?`<text class="tt" x="${x+(e.tech==='b'?10:0)}" y="${y-12}">${tl}</text>`:''}</g>`});
-if(L.bars)L.bars.forEach((b,i)=>{const x=46+b.at*BX;h+=`<line class="tl" x1="${x}" x2="${x}" y1="${ty(0)}" y2="${ty(5)}" style="opacity:1;stroke-width:2"/><text class="tch" x="${x+6}" y="16" data-bar="${i}">${b.name}</text>`});
+if(L.bars)L.bars.forEach((b,i)=>{const x=50+b.at*BX-17;h+=`<line class="tl" x1="${x}" x2="${x}" y1="${ty(0)}" y2="${ty(5)}" style="opacity:1;stroke-width:2"/><text class="tch" x="${x+6}" y="16" data-bar="${i}">${b.name}</text>`});
 return h+`<line id="${cid}" class="cur" x1="50" x2="50" y1="${T0-18}" y2="${H-12}"/></svg>`}
 function lickPass(L){return(S.lkStyle==='All'||L.st===S.lkStyle)&&(S.lkTech==='any'||L.techs.some(t=>S.lkTech==='ds'?t==='ds':(TF.find(x=>x[0]===S.lkTech)[2]||'').includes(t)))}
 function renderLicks(){
@@ -942,16 +959,16 @@ $('#lkL').innerHTML=list||'<p class="lead">No licks match both filters. Try anot
 }
 let SEL=null;
 function selNote(i,L=curLick(),tab='#lkTab',bd='#lkBd',force){const e=L.ev[i];if(!e)return;$$(tab+' .nt').forEach(n=>n.classList.toggle('sel',+n.dataset.i===i));SEL={L,i,bd};
-const k=force||e.tech||(e.pc?'pc':e.ds?'ds':'num'),T=TECH[k],m=OPEN[e.s]+e.f,nm=x=>`${both(pc(x))} (${IV[pc(x-L.key)]})`;
+const k=force||e.tech||(e.pc?'pc':e.ds?'ds':'num'),T=TECH[k],m=(L.tun||OPEN)[e.s]+e.f,nm=x=>both(pc(x))+(L.key==null?'':` (${IV[pc(x-L.key)]})`);
 $('#shSym').textContent=k==='num'?String(e.f):k==='ds'?'stacked':k==='pc'?nn(OPEN[e.s]+e.f)+'5':T.sym;$('#shN').textContent=T.n;$('#shW').textContent=T.w;$('#shH').textContent=T.h;$('#shY').textContent=T.y;
-let c=`${L.st==='Scale'?'Here':'In this lick'}: ${e.tech==='x'?'muted':'fret '+e.f} on the ${SLONG[e.s]} string`;if(e.tech!=='x')c+=`, the note ${nm(m)}`;
+let c=`${L.st==='Scale'?'Here':L.st==='Tab'?'In this tab':'In this lick'}: ${e.tech==='x'?'muted':'fret '+e.f} on the ${SLONG[e.s]} string`;if(e.tech!=='x')c+=`, the note ${nm(m)}`;
 if(e.tech==='b'||e.tech==='B')c+=`, bent up to ${nm(m+(e.amt||2))}`;if(e.tech==='r')c+=`, released from ${nm(m+(e.amt||2))}`;
 if((e.tech==='h'||e.tech==='p'||e.tech==='s')&&i>0)c+=`, coming from fret ${L.ev.slice(0,i).reverse().find(x=>x.s===e.s)?.f??'below'}`;
 $('#shC').textContent=c+'.'+(e.why?' '+e.why:'');$('#sheet').hidden=false}
 function hearSel(){if(!SEL)return;const {L,i}=SEL,e=L.ev[i],c=ac(),spb=60/Math.min(+$('#lkB').value,90),t=c.currentTime+.08;stopAll();
 let grp=[e];if(e.ds){const j=e.d===0?i+1:i-1;if(L.ev[j])grp.push(L.ev[j])}
-let t1=t;if('hps'.includes(e.tech||'#')||e.tech==='r'){const pv=L.ev.slice(0,i).reverse().find(x=>x.s===e.s);if(pv){const po=noteOpts(pv,.75,spb,false);po.dur=.75*spb;pluck(OPEN[pv.s]+pv.f,t,po);at(t,()=>flash($(SEL.bd),pv.s,pv.f,300));t1=t+.75*spb}}
-grp.forEach(g=>{pluck(OPEN[g.s]+g.f,t1,noteOpts(g,1.5,spb,true));at(t1,()=>flash($(SEL.bd),g.s,g.f,500))})}
+let t1=t;if('hps'.includes(e.tech||'#')||e.tech==='r'){const pv=L.ev.slice(0,i).reverse().find(x=>x.s===e.s);if(pv){const po=noteOpts(pv,.75,spb,false);po.dur=.75*spb;pluck((L.tun||OPEN)[pv.s]+pv.f,t,po);at(t,()=>flash($(SEL.bd),pv.s,pv.f,300));t1=t+.75*spb}}
+grp.forEach(g=>{pluck((L.tun||OPEN)[g.s]+g.f,t1,noteOpts(g,1.5,spb,true));at(t1,()=>flash($(SEL.bd),g.s,g.f,500))})}
 $('#lkTab').onclick=e=>{const g=e.target.closest('.nt');if(g)selNote(+g.dataset.i)};
 $('#shX').onclick=()=>{$('#sheet').hidden=true;$$('#lkTab .nt.sel').forEach(n=>n.classList.remove('sel'))};
 $('#shPlay').onclick=hearSel;
@@ -1065,6 +1082,172 @@ at(t0+L.total*spb-.3,()=>{if($('#jLoop').checked)go(t0+L.total*spb);else at(t0+L
 
 
 const srcFor=(m,soft)=>[buf(m,soft),1];
+/* Guitar Pro 3/4/5 reader: returns {title, artist, tempo, tracks:[{name, tuning, strings, measures:[{num,den,marker,beats:[{dur,rest,notes:[{str,fret,type,bend,hammer,slide,vib,pm,dead,ghost}],vib,chord,text,tempo}]}]}]} */
+function parseGP(buf){
+  const dv=new DataView(buf instanceof ArrayBuffer?buf:buf.buffer.slice(buf.byteOffset,buf.byteOffset+buf.byteLength));let p=0;
+  const u8=()=>dv.getUint8(p++),i8=()=>dv.getInt8(p++),i16=()=>{const v=dv.getInt16(p,true);p+=2;return v},i32=()=>{const v=dv.getInt32(p,true);p+=4;return v},skip=n=>{p+=n},bool=()=>u8()!==0;
+  const dec=new TextDecoder('latin1');
+  const str=(size,len)=>{const n=size>=0?size:len;const s=dec.decode(new Uint8Array(dv.buffer,p,Math.min(len,n)));p+=n;return s};
+  const bss=size=>{const len=u8();return str(size,len)};
+  const ibss=()=>{const d=i32()-1;return bss(d)};
+  const iss=()=>{const n=i32();return str(n,n)};
+  const ver=bss(30);const m=ver.match(/v(\d)\.(\d+)/);if(!m)throw new Error('Not a Guitar Pro 3, 4 or 5 file');
+  const V=+m[1],v5x=V===5&&+m[2]>0;if(V<3||V>5)throw new Error('Unsupported Guitar Pro version '+V);
+  const info={};['title','subtitle','artist','album','words'].concat(V===5?['music']:[]).concat(['copyright','tab','instructions']).forEach(k=>info[k]=ibss());
+  const nn=i32();for(let i=0;i<nn;i++)ibss();
+  if(V<5)bool();
+  if(V>=4){i32();for(let i=0;i<5;i++){i32();iss()}}
+  if(V===5){if(v5x){i32();i32();skip(11)}
+    skip(28);i16();for(let i=0;i<10;i++)ibss();ibss()}
+  const tempo=i32();
+  if(v5x)bool();
+  if(V===3)i32();else{i8();skip(4)}
+  skip(64*12);
+  if(V===5){skip(38);i32()}
+  const mc=i32(),tc=i32();
+  const heads=[];let num=4,den=4;
+  for(let i=0;i<mc;i++){
+    if(V===5&&i>0)skip(1);
+    const f=u8(),h={};
+    if(f&1)num=i8();if(f&2)den=i8();h.num=num;h.den=den;
+    if(f&4)h.repOpen=true;
+    if(f&8)h.repClose=i8();
+    if(V<5&&(f&16))h.alt=u8();
+    if(f&32){h.marker=ibss();skip(4)}
+    if(f&64){i8();i8()}
+    if(V===5){if(f&16)h.alt=u8();if(f&3)skip(4);if(!(f&16))skip(1);u8()}
+    heads.push(h)}
+  const tracks=[];
+  for(let t=0;t<tc;t++){
+    if(V===5&&(t===0||!v5x))skip(1);
+    u8();const name=bss(40),sc=i32(),tun=[];for(let i=0;i<7;i++)tun.push(i32());
+    i32();i32();i32();const frets=i32(),capo=i32();skip(4);
+    if(V===5){i16();u8();u8();u8();skip(12);skip(12);i32();i32();i32();if(v5x){i32();skip(4);ibss();ibss()}else{i16();skip(1)}}
+    tracks.push({name:name.trim()||('Track '+(t+1)),strings:sc,tuning:tun.slice(0,sc),frets,capo,measures:[]})}
+  if(V===5)skip(v5x?1:2);
+  const readChord=(sc)=>{
+    if(V===5){skip(17);const name=bss(21);skip(4);i32();skip(28);skip(32);return name}
+    const nf=bool();
+    if(!nf){const name=ibss();const ff=i32();if(ff)skip(24);return name}
+    if(V===3){bool();skip(3);i32();i32();i32();i32();i32();bool();const name=bss(22);i32();i32();i32();i32();skip(24);i32();skip(24);skip(7);skip(1);return name}
+    bool();skip(3);u8();u8();u8();i32();i32();bool();const name=bss(22);u8();u8();u8();i32();skip(28);u8();skip(15);skip(7);skip(1);skip(7);bool();return name};
+  const readBend=()=>{const type=i8();i32();const n=i32(),pts=[];for(let i=0;i<n;i++){const pos=i32(),val=i32();bool();pts.push([pos,val])}return{type,pts}};
+  const readBeatFx=b=>{
+    if(V===3){const f=u8();if(f&3)b.vib=true;if(f&32){const e=u8();i32()}if(f&64){u8();u8()}return}
+    const f1=u8(),f2=u8();if(f1&3)b.vib=true;if(f1&32)i8();if(f2&4)readBend();if(f1&64){i8();i8()}if(f2&2)i8()};
+  const readMix=b=>{
+    const ins=i8();
+    if(V===5){i32();i32();i32();if(v5x)i32();else{i16();skip(1)}if(!v5x)skip(1)}
+    const vals=[];for(let i=0;i<6;i++)vals.push(i8());
+    if(V===5)ibss();
+    const tp=i32();
+    vals.forEach(v=>{if(v>=0)i8()});
+    if(tp>=0){i8();if(v5x)bool();b.tempo=tp}
+    if(V>=4)i8();
+    if(V===5){i8();if(v5x){ibss();ibss()}}};
+  const readNoteFx=n=>{
+    if(V===3){const f=u8();if(f&1)n.bend=readBend();if(f&2)n.hammer=true;if(f&4)n.slide=1;if(f&16)skip(4);return}
+    const f1=u8(),f2=u8();
+    if(f1&1)n.bend=readBend();if(f1&2)n.hammer=true;
+    if(f1&16)skip(V===5?5:4);
+    if(f2&2)n.pm=true;if(f2&64)n.vib=true;
+    if(f2&4)i8();
+    if(f2&8){const s=V===5?u8():i8();n.slide=V===5?s:(s>0&&s<3?1:s===3?4:s===4?16:0)}
+    if(f2&16){const ht=i8();if(V===5){if(ht===2){u8();i8();u8()}else if(ht===3)u8()}}
+    if(f2&32){i8();i8()}};
+  const readNote=(n)=>{
+    const f=u8();n.ghost=!!(f&4);
+    if(f&32)n.type=u8();
+    if(V<5&&(f&1)){i8();i8()}
+    if(f&16)i8();
+    if(f&32)n.fret=i8();
+    if(f&128){i8();i8()}
+    if(V===5){if(f&1)skip(8);u8()}
+    if(f&8)readNoteFx(n);
+    if(n.type===3)n.dead=true;return n};
+  const readBeat=(tr)=>{
+    const f=u8(),b={notes:[]};
+    if(f&64){const st=u8();b.rest=st===0||st===2;b.empty=st===0}
+    const dv_=i8();let dur=4/Math.pow(2,dv_+2);if(f&1)dur*=1.5;
+    if(f&32){const tu=i32();const T={3:2,5:4,6:4,7:4,9:8,10:8,11:8,12:8,13:8}[tu];if(T)dur=dur*T/tu}
+    b.dur=dur;
+    if(f&2)b.chord=readChord(tr.strings);
+    if(f&4)b.text=ibss();
+    if(f&8)readBeatFx(b);
+    if(f&16)readMix(b);
+    const sf=u8();
+    for(let s=1;s<=7;s++){if(sf&(1<<(7-s))){const n=readNote({str:s});if(s<=tr.strings)b.notes.push(n)}}
+    if(!b.notes.length&&!(f&64))b.rest=true;
+    if(V===5){const f2=i16();if(f2&0x800)u8()}
+    return b};
+  for(let i=0;i<mc;i++){
+    for(let t=0;t<tc;t++){
+      const tr=tracks[t],meas={num:heads[i].num,den:heads[i].den,marker:heads[i].marker,repOpen:heads[i].repOpen,repClose:heads[i].repClose,beats:[]};
+      const voices=V===5?2:1;
+      for(let v=0;v<voices;v++){const bc=i32();for(let k=0;k<bc;k++){const b=readBeat(tr);if(v===0)meas.beats.push(b)}}
+      if(V===5)u8();
+      tr.measures.push(meas)}}
+  return{version:ver,title:info.title.trim(),artist:info.artist.trim(),tempo,tracks,bytesRead:p,size:dv.byteLength}}
+/* ---------- my tabs: Guitar Pro import ---------- */
+const TDB={db:null,open(){return new Promise((res,rej)=>{try{const r=indexedDB.open('fretlab-tabs',1);r.onupgradeneeded=()=>r.result.createObjectStore('tabs',{keyPath:'id'});r.onsuccess=()=>{this.db=r.result;res(r.result)};r.onerror=()=>rej(r.error)}catch(e){rej(e)}})},
+async tx(mode,fn){const db=this.db||await this.open();return new Promise(res=>{const t=db.transaction('tabs',mode),q=fn(t.objectStore('tabs'));t.oncomplete=()=>res(q&&q.result);t.onerror=()=>res(null)})},
+all(){return this.tx('readonly',s=>s.getAll()).catch(()=>[])},put(o){return this.tx('readwrite',s=>s.put(o)).catch(()=>null)},del(id){return this.tx('readwrite',s=>s.delete(id)).catch(()=>null)}};
+let MT={lib:[],cur:null,song:null,L:null};
+const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function mtSections(tr){const out=[{n:'Whole song',a:0,b:tr.measures.length-1}];let cur=null;
+tr.measures.forEach((m,i)=>{const lab=m.marker||m.beats.map(b=>b.text).find(t=>t&&t.trim().length<=24);if(lab){if(cur)cur.b=i-1;cur={n:lab.trim(),a:i,b:tr.measures.length-1};out.push(cur)}});return out}
+function mtOrder(tr,a,b,reps){const M=tr.measures,order=[];if(!reps){for(let i=a;i<=b;i++)order.push(i);return order}
+let i=a,start=a;const done={},pass={};while(i<=b&&order.length<5000){const m=M[i];if(m.repOpen&&done['o'+i]===undefined){start=i;done['o'+i]=1}
+const ps=(pass[start]||0)+1;if(m.alt&&!(MT.song.v5?(m.alt&(1<<(ps-1))):m.alt===ps)){i++;continue}order.push(i);
+if(m.repClose>0){const n=MT.song.v5?Math.max(1,m.repClose-1):Math.max(1,m.repClose);const k='c'+i;done[k]=(done[k]||0)+1;if(done[k]<=n){pass[start]=(pass[start]||0)+1;i=start;continue}done[k]=0;pass[start]=0}i++}return order}
+function mtBuild(){const g=MT.song,tr=g.tracks[S.mtTr]||g.tracks[0],secs=mtSections(tr),sec=secs[S.mtSec]||secs[0],order=mtOrder(tr,sec.a,sec.b,S.mtRep);
+const sc=tr.strings,T=tr.tuning.map(x=>x+(tr.capo||0)),tun=[];for(let st=1;st<=6;st++)tun[6-st]=T[st-1];
+const ev=[],bars=[],last={},pend={};let at=0;
+order.forEach(mi=>{const m=tr.measures[mi],ch=(m.beats.find(b=>b.chord)||{}).chord,txt=m.marker||(m.beats.find(b=>b.text)||{}).text;bars.push({at,name:`${mi+1}${ch?' '+ch.trim():''}${txt&&txt.trim().length<=24?' · '+txt.trim():''}`,mi});
+m.beats.forEach(b=>{const notes=b.rest?[]:b.notes.filter(n=>n.str<=6&&n.fret!=null&&n.fret>=0);const live=[];
+notes.forEach(n=>{const s=6-n.str;if(n.type===2){if(last[s])last[s].hold=(last[s].hold||last[s].d||0)+b.dur;return}
+let tech='',amt=0,slide;if(n.dead)tech='x';else if(n.bend){const pts=n.bend.pts,mx=Math.max(...pts.map(q=>q[1])),st=Math.min(3,Math.max(1,Math.round(mx/25)));amt=st;if(pts.length&&pts[0][1]>0)tech='r';else if(pts.length&&pts[pts.length-1][1]<mx)tech='B';else tech='b'}
+else if(pend[s]&&pend[s].slide&&pend[s].f!==n.fret){tech='s';slide=pend[s].f-n.fret}else if(pend[s]&&pend[s].hammer&&pend[s].f!==n.fret)tech=n.fret>pend[s].f?'h':'p';
+else if(n.slide&(16|32))tech='i';else if(n.pm)tech='m';else if(n.vib||b.vib)tech='v';
+const e={s,f:n.fret,tech,amt,slide,at,d:0,ghost:n.ghost};live.push(e);pend[s]={f:n.fret,hammer:n.hammer,slide:n.slide&&(n.slide&3)};last[s]=e});
+if(live.length){live.sort((x,y)=>x.s-y.s);live.forEach((e,k)=>{e.d=k===live.length-1?b.dur:0;ev.push(e)})}at+=b.dur});
+const want=4*m.num/m.den;if(Math.abs(m.beats.reduce((x,y)=>x+y.dur,0)-want)>.01)at=bars[bars.length-1].at+want});
+const L=fin({n:g.title||MT.cur.name,st:'Tab',k:'',key:null,sc:'',bpm:g.tempo,ev,tip:''});L.total=at;L.bars=bars;L.tun=tun;L.secs=secs;L.track=tr;return L}
+function mtBoard(bi){const L=MT.L;if(!L)return;const b=L.bars[bi],nx=L.bars[bi+1],a=b?b.at:0,z=nx?nx.at:L.total,seen=new Set(),o=[];
+L.ev.forEach(e=>{if(e.at<a-1e-6||e.at>=z-1e-6||e.tech==='x')return;const k=e.s+'-'+e.f;if(seen.has(k))return;seen.add(k);o.push({s:e.s,f:e.f,l:nn(L.tun[e.s]+e.f),c:'x'})});
+board($('#tbBd'),o,(el,s,f)=>{pluck(L.tun[s]+f,ac().currentTime+.01);flash(el,s,f,300)});if(o.length)focusFr($('#tbBd'),Math.min(...o.map(x=>x.f)),Math.max(...o.map(x=>x.f)))}
+async function mtLoadLib(){MT.lib=((await TDB.all())||[]).sort((a,b)=>b.t-a.t);mtLib()}
+function mtLib(){$('#tbLib').innerHTML=MT.lib.length?MT.lib.map(r=>`<div class="lkc" style="display:flex;gap:8px;align-items:center"><button type="button" data-open="${esc(r.id)}" style="flex:1;text-align:left;background:none;border:0;padding:0;color:inherit;cursor:pointer;min-height:44px"><b>${esc(r.title||r.name)}</b><span>${esc(r.name)}${r.err?' · couldn’t read':''}</span></button><button type="button" class="chip" data-del="${esc(r.id)}" aria-label="Remove ${esc(r.name)}">Remove</button></div>`).join(''):'<p class="tap">No tabs yet. Open a Guitar Pro file to add one.</p>'}
+function mtOpen(id){const r=MT.lib.find(x=>x.id===id);if(!r)return;stopAll();$('#shX').click();try{const g=parseGP(r.data);g.v5=/v5/.test(g.version);MT.song=g;MT.cur=r;S.mtId=id;S.mtSec=0;const i6=g.tracks.findIndex(t=>t.strings===6);S.mtTr=i6<0?0:i6;save();renderMyTabs()}catch(e){r.err=1;mtLib();$('#tbErr').textContent=`Couldn’t read “${r.name}”: ${e.message}. Guitar Pro 3, 4 and 5 files (.gp3, .gp4, .gp5) are supported.`}}
+function renderMyTabs(){$('#tbErr').textContent='';if(!MT.lib.length&&!MT.loaded){MT.loaded=1;mtLoadLib().then(()=>{if(S.mtId&&MT.lib.some(r=>r.id===S.mtId))mtOpen(S.mtId)});return}
+mtLib();$('#tbView').hidden=!MT.song;if(!MT.song)return;const g=MT.song;
+$('#tbT').textContent=g.title||MT.cur.name;
+$('#tbTr').innerHTML=g.tracks.map((t,i)=>`<option value="${i}"${t.strings!==6?' disabled':''}>${esc(t.name)}${t.strings!==6?` (${t.strings}-string, not shown)`:''}</option>`).join('');$('#tbTr').value=S.mtTr;
+const tr=g.tracks[S.mtTr];const secs=mtSections(tr);if(S.mtSec>=secs.length)S.mtSec=0;
+chips($('#tbSec'),secs.map((x,i)=>[i,x.n]),S.mtSec,v=>{S.mtSec=+v;save();stopAll();renderMyTabs()});
+$('#tbRep').checked=S.mtRep;MT.L=mtBuild();const L=MT.L;
+const std=L.tun.every((x,i)=>x===OPEN[i]),tn=L.tun.map(x=>SH[pc(x)]).join(' ');
+$('#tbM').textContent=`${g.artist?g.artist+' · ':''}${tr.measures.length} bars · ${g.tempo} BPM · ${std?'standard tuning':'tuning '+tn}${tr.capo?' · capo '+tr.capo:''} · ${L.ev.length} notes`;
+$('#tbTab').innerHTML=L.ev.length?tabSvg(L,'tbcur'):'<p class="tap" style="padding:10px">This part has no notes. Pick another track or section.</p>';$('#tbTab').scrollLeft=0;mtBoard(0);$('#tbSv').textContent=$('#tbSp').value+'%'}
+$('#tbF').onchange=async e=>{const fs=[...e.target.files];e.target.value='';let lastId=null;
+for(const f of fs){const data=await f.arrayBuffer();let title='';try{title=parseGP(data).title}catch(err){$('#tbErr').textContent=`Couldn’t read “${f.name}”: ${err.message}. Guitar Pro 3, 4 and 5 files (.gp3, .gp4, .gp5) are supported.`;continue}
+const r={id:'tab-'+Date.now()+'-'+Math.random().toString(36).slice(2,7),name:f.name,title,data,t:Date.now()};MT.lib.unshift(r);await TDB.put(r);lastId=r.id}
+mtLib();if(lastId)mtOpen(lastId)};
+$('#tbLib').onclick=async e=>{const o=e.target.closest('[data-open]'),d=e.target.closest('[data-del]');if(o)mtOpen(o.dataset.open);
+if(d){const id=d.dataset.del;MT.lib=MT.lib.filter(r=>r.id!==id);await TDB.del(id);if(MT.cur&&MT.cur.id===id){stopAll();MT.song=null;MT.cur=null;MT.L=null;S.mtId=null;save()}renderMyTabs()}};
+$('#tbTr').onchange=e=>{S.mtTr=+e.target.value;S.mtSec=0;save();stopAll();renderMyTabs()};
+$('#tbRep').onchange=e=>{S.mtRep=e.target.checked;save();stopAll();renderMyTabs()};
+$('#tbSp').oninput=e=>$('#tbSv').textContent=e.target.value+'%';
+$('#tbTab').onclick=e=>{const g=e.target.closest('.nt');if(g&&MT.L)selNote(+g.dataset.i,MT.L,'#tbTab','#tbBd')};
+$('#tbGo').onclick=e=>runBtn(e.currentTarget,()=>{const L=MT.L;if(!L||!L.ev.length)return resetBtns();const box=$('#tbTab'),bd=$('#tbBd'),cur=$('#tbcur');
+const go=ts=>{const c=ac(),spb=60/(L.bpm*(+$('#tbSp').value/100)),t0=ts??c.currentTime+.25,len=Math.ceil(L.total-1e-6);let k=0,bi=0;
+if($('#tbMet').checked)L.bars.forEach(b=>{for(let q=0;q<4;q++)click(t0+(b.at+q)*spb,q===0)});
+const pump=()=>{const lim=c.currentTime+.8;while(k<L.ev.length&&t0+L.ev[k].at*spb<lim){const e=L.ev[k],t=t0+e.at*spb;let d=e.d;if(!d){const nx=L.ev.slice(k).find(x=>x.d>0);d=nx?nx.d:1}
+const o=noteOpts(e,Math.max(d,e.hold||0),spb,false);if(e.hold)o.dur=Math.max(o.dur,e.hold*spb*1.05);if(e.ghost)o.vol=(o.vol||.5)*.6;pluck(L.tun[e.s]+e.f,t,o);at(t,()=>flash(bd,e.s,e.f,Math.max(120,d*spb*900)));k++}
+while(bi<L.bars.length&&t0+L.bars[bi].at*spb<lim){const j=bi;at(t0+L.bars[j].at*spb,()=>mtBoard(j));bi++}};
+pump();const id=setInterval(pump,120);P.stops.push(()=>clearInterval(id));
+cancelAnimationFrame(P.raf);const tick=()=>{let r=(c.currentTime-t0)/spb;if(r<0)r+=len;const b=Math.max(0,Math.min(L.total,r)),x=50+b*L.bx;if(cur){cur.setAttribute('x1',x);cur.setAttribute('x2',x)}if(x>box.scrollLeft+box.clientWidth-80||x<box.scrollLeft)box.scrollLeft=x-80;P.raf=requestAnimationFrame(tick)};tick();
+at(t0+len*spb-.4,()=>{clearInterval(id);if($('#tbLoop').checked)go(t0+len*spb);else at(t0+len*spb,resetBtns)})};go()});
 /* ---------- tools ---------- */
 const setMt=v=>{v=Math.max(30,Math.min(240,v));$('#mtB').value=v;$('#mtV').textContent=v};
 function renderTools(){chips($('#mtBeats'),[[2,'2'],[3,'3'],[4,'4'],[6,'6']],S.mtBeats,v=>{S.mtBeats=+v;save();renderTools()});lights($('#mtL'),S.mtBeats,-1);
@@ -1100,7 +1283,7 @@ const names=Object.keys(LIB);['#trA','#trB'].forEach((id,i)=>{$(id).innerHTML=na
 $('#trA').onchange=()=>showTr($('#trA').value);
 const tb=()=>$('#trBv').textContent=$('#trBpm').value+' BPM';$('#trBpm').oninput=tb;tb();
 const kb=()=>$('#kBv').textContent=$('#kB').value+' BPM';$('#kB').oninput=kb;kb();
-const R={scales:renderScales,fretboard:renderFb,chords:()=>{renderCaged();renderChords();renderTrainer()},triads:renderTriads,arpeggios:renderArps,keys:renderKeys,licks:renderLicks,jam:renderJam,tools:renderTools};
+const R={scales:renderScales,fretboard:renderFb,chords:()=>{renderCaged();renderChords();renderTrainer()},triads:renderTriads,arpeggios:renderArps,keys:renderKeys,licks:renderLicks,mytabs:renderMyTabs,jam:renderJam,tools:renderTools};
 let view='scales';
 function show(){const h=location.hash.slice(1);view=R[h]?h:'scales';stopAll();$('#sheet').hidden=true;$$('.view').forEach(x=>x.hidden=x.id!==view);$$('#tabs a').forEach(a=>{const on=a.getAttribute('href')==='#'+view;a.setAttribute('aria-current',on?'page':'false');if(on)a.scrollIntoView({block:'nearest',inline:'nearest'})});R[view]()}
 $('#key').onchange=e=>{S.key=+e.target.value;save();stopAll();R[view]()};
