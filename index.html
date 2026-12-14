@@ -158,7 +158,12 @@ h3{font-size:24px;margin:36px 0 4px}
 .lights i.on{background:var(--acc)}
 </style>
 <section class="view" id="chords" hidden><div class="wrap">
-<h2>Chord library</h2><p class="lead" id="chD">Tap a chord to hear it strummed. Red dots are the root note.</p>
+<h2 id="cgT">Chords</h2><p class="lead">Every way to play this chord, from the open position up the neck. In the CAGED system each shape is named after the open chord it comes from (C, A, G, E or D). Slide that shape up until its root lands on your key, and the five shapes link together up the neck, always in the order C → A → G → E → D.</p>
+<div class="ctl"><div class="f">Chord type<div class="chips" id="cgQ"></div></div><button class="btn" id="cgPlay" type="button">Play up the neck</button></div>
+<div class="cards" id="cgCards"></div>
+<div class="boardbox" style="margin-top:12px"><div id="cgBd"></div></div>
+<p class="key-note" id="cgX"></p><p class="tap"></p>
+<h3>Open chord library</h3><p class="lead" id="chD">Tap a chord to hear it strummed. Red dots are the root note.</p>
 <div class="ctl"><div class="f">Type<div class="chips" id="chCat"></div></div></div>
 <div class="cards" id="chCards"></div>
 <h3>Chord change trainer</h3><p class="lead">Switch between two chords on the beat. Start slow; speed up only when every change is clean.</p>
@@ -359,7 +364,7 @@ const SH=['C','C♯','D','D♯','E','F','F♯','G','G♯','A','A♯','B'],FL=['C
 const IV=['R','♭2','2','♭3','3','4','♭5','5','♭6','6','♭7','7'];
 const pc=m=>((m%12)+12)%12;
 const st={get(k,d){try{const v=localStorage.getItem('fl.'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('fl.'+k,JSON.stringify(v))}catch(e){}}};
-const S=Object.assign({key:9,scale:'mpent',pos:1,lab:'int',fbShow:'all',fbNote:0,chCat:'maj',tq:'maj',tset:0,tsel:0,arp:'min',arWin:false,arStart:5,mode:'major',k7:false,kSel:0,lkStyle:'All',lkTech:'any',lick:0,trPer:4,mtBeats:4,coll:'ph',trI:0,rfI:0,rfSt:'All',wsS:'mpent',jP:'blues12',jC:'Am F C G',jSnd:'pent',jDen:'medium',jPos:'6',jRep:1,jSeed:12345,wsP:0,wsT:'ph',wsI:0,lkKey:'w',var:'orig',tone:'acoustic',left:false,shape:'box',shJ:3,shD:'24',shL:'135',frets:22},st.get('S',{}));
+const S=Object.assign({key:9,scale:'mpent',pos:1,lab:'int',fbShow:'all',fbNote:0,chCat:'maj',tq:'maj',tset:0,tsel:0,arp:'min',arWin:false,arStart:5,mode:'major',k7:false,kSel:0,lkStyle:'All',lkTech:'any',lick:0,trPer:4,mtBeats:4,coll:'ph',trI:0,rfI:0,rfSt:'All',wsS:'mpent',jP:'blues12',jC:'Am F C G',jSnd:'pent',jDen:'medium',jPos:'6',jRep:1,jSeed:12345,wsP:0,wsT:'ph',wsI:0,lkKey:'w',var:'orig',tone:'acoustic',left:false,cgQ:'maj',cgSel:0,shape:'box',shJ:3,shD:'24',shL:'135',frets:22},st.get('S',{}));
 const save=()=>st.set('S',S);FR=[17,21,22,24].includes(S.frets)?S.frets:22;
 const nn=(p,minor)=>([1,3,5,8,10].includes(S.key)||(minor&&[0,2,5,7].includes(S.key))?FL:SH)[pc(p)];
 const both=p=>SH[p]===FL[p]?SH[p]:SH[p]+' / '+FL[p];
@@ -547,7 +552,7 @@ quizScore()}
 
 /* ---------- chords ---------- */
 const LIB={C:[-1,3,2,0,1,0],D:[-1,-1,0,2,3,2],E:[0,2,2,1,0,0],G:[3,2,0,0,0,3],A:[-1,0,2,2,2,0],F:[1,3,3,2,1,1],Am:[-1,0,2,2,1,0],Em:[0,2,2,0,0,0],Dm:[-1,-1,0,2,3,1],Bm:[-1,2,4,4,3,2],E7:[0,2,0,1,0,0],A7:[-1,0,2,0,2,0],D7:[-1,-1,0,2,1,2],G7:[3,2,0,0,0,1],C7:[-1,3,2,3,1,0],B7:[-1,2,1,2,0,2],Cmaj7:[-1,3,2,0,0,0],Fmaj7:[-1,-1,3,2,1,0],Gmaj7:[3,2,0,0,0,2],Amaj7:[-1,0,2,1,2,0],Dmaj7:[-1,-1,0,2,2,2],Am7:[-1,0,2,0,1,0],Em7:[0,2,0,0,0,0],Dm7:[-1,-1,0,2,1,1],Dsus2:[-1,-1,0,2,3,0],Dsus4:[-1,-1,0,2,3,3],Asus2:[-1,0,2,2,0,0],Asus4:[-1,0,2,2,3,0],Esus4:[0,2,2,2,0,0],Cadd9:[-1,3,2,0,3,0]};
-const CATS=[['maj','Major',['C','A','G','E','D','F']],['min','Minor',['Am','Em','Dm','Bm']],['dom','7ths',['E7','A7','D7','G7','C7','B7']],['ext','Maj7 & m7',['Cmaj7','Fmaj7','Gmaj7','Amaj7','Dmaj7','Am7','Em7','Dm7']],['sus','Sus & add9',['Dsus2','Dsus4','Asus2','Asus4','Esus4','Cadd9']],['bar','Barre shapes',null]];
+const CATS=[['maj','Major',['C','A','G','E','D','F']],['min','Minor',['Am','Em','Dm','Bm']],['dom','7ths',['E7','A7','D7','G7','C7','B7']],['ext','Maj7 & m7',['Cmaj7','Fmaj7','Gmaj7','Amaj7','Dmaj7','Am7','Em7','Dm7']],['sus','Sus & add9',['Dsus2','Dsus4','Asus2','Asus4','Esus4','Cadd9']]];
 const SHAPES={maj:{E:[0,2,2,1,0,0],A:[-1,0,2,2,2,0]},m:{E:[0,2,2,0,0,0],A:[-1,0,2,2,1,0]},'7':{E:[0,2,0,1,0,0],A:[-1,0,2,0,2,0]},maj7:{E:[0,-1,1,1,0,-1],A:[-1,0,2,1,2,0]},m7:{E:[0,2,0,0,0,0],A:[-1,0,2,0,1,0]},m7b5:{A:[-1,0,1,0,1,-1]},dim:{A:[-1,0,1,2,1,-1]},'5':{E:[0,2,2,-1,-1,-1],A:[-1,0,2,2,-1,-1]}};
 const QN={maj:'',m:'m','7':'7',maj7:'maj7',m7:'m7',m7b5:'m7♭5',dim:'°','5':'5'};
 const QI={maj:[0,4,7],m:[0,3,7],dim:[0,3,6],'7':[0,4,7,10],maj7:[0,4,7,11],m7:[0,3,7,10],m7b5:[0,3,6,10],'5':[0,7]};
@@ -555,14 +560,44 @@ const rootOf=n=>SH.indexOf(n[0]);
 function shape(root,q,w){const r=w==='E'?pc(root-4):pc(root-9);return SHAPES[q][w].map(x=>x<0?-1:x+r)}
 function voicing(root,q){const nm=SH[pc(root)]+(q==='maj'?'':q);if(LIB[nm])return LIB[nm];return Object.keys(SHAPES[q]).map(w=>shape(root,q,w)).sort((a,b)=>Math.max(...a)-Math.max(...b))[0]}
 function diagram(fr,root){const used=fr.filter(x=>x>0),mx=used.length?Math.max(...used):0,mn=used.length?Math.min(...used):1,base=mx<=4?1:mn;
-const x0=S.left?36:22,dx=15,y0=30,dy=20,xs=i=>x0+(S.left?5-i:i)*dx;let h=`<svg class="cd" viewBox="0 0 124 140" aria-hidden="true">`;
+const x0=S.left?36:22,dx=15,y0=30,dy=20,xs=i=>x0+(S.left?5-i:i)*dx;let h=`<svg class="cd" viewBox="0 0 132 140" aria-hidden="true">`;
 for(let i=0;i<6;i++)h+=`<line x1="${xs(i)}" x2="${xs(i)}" y1="${y0}" y2="${y0+5*dy}"/>`;
 for(let j=0;j<=5;j++)h+=`<line x1="${x0}" x2="${x0+5*dx}" y1="${y0+j*dy}" y2="${y0+j*dy}"${j===0&&base===1?' class="nut"':''}/>`;
-if(base>1)h+=S.left?`<text class="fr" x="${x0-6}" y="${y0+dy*.7}" text-anchor="end" style="text-anchor:end">${base}fr</text>`:`<text class="fr" x="${x0+5*dx+7}" y="${y0+dy*.7}">${base}fr</text>`;
+if(base>1)h+=S.left?`<text class="fr" x="${x0-6}" y="${y0+dy*.7}" text-anchor="end" style="text-anchor:end">${base}fr</text>`:`<text class="fr" x="${x0+5*dx+10}" y="${y0+dy*.7}">${base}fr</text>`;
+{const bi=fr.map((f,i)=>f===base?i:-1).filter(i=>i>=0);if(bi.length>=3||(base>1&&bi.length>=2)){const a=Math.min(...bi.map(xs)),b=Math.max(...bi.map(xs));h+=`<rect class="fd" x="${a-6.5}" y="${y0+.5*dy-6.5}" width="${b-a+13}" height="13" rx="6.5" opacity=".35"/>`}}
 fr.forEach((f,i)=>{const x=xs(i);if(f<0)h+=`<text x="${x}" y="${y0-8}">×</text>`;else if(f===0)h+=`<circle class="op" cx="${x}" cy="${y0-12}" r="4.5"/>`;else h+=`<circle class="${pc(OPEN[i]+f)===pc(root)?'rt':'fd'}" cx="${x}" cy="${y0+(f-base+.5)*dy}" r="6.5"/>`});
 return h+'</svg>'}
+const CG={maj:[['C',0,[-1,3,2,0,1,0]],['A',9,[-1,0,2,2,2,0]],['G',7,[3,2,0,0,0,3]],['E',4,[0,2,2,1,0,0]],['D',2,[-1,-1,0,2,3,2]]],
+m:[['C',0,[-1,3,1,0,1,-1]],['A',9,[-1,0,2,2,1,0]],['G',7,[3,1,0,0,3,3]],['E',4,[0,2,2,0,0,0]],['D',2,[-1,-1,0,2,3,1]]],
+'7':[['C',0,[-1,3,2,3,1,0]],['A',9,[-1,0,2,0,2,0]],['G',7,[3,2,0,0,0,1]],['E',4,[0,2,0,1,0,0]],['D',2,[-1,-1,0,2,1,2]]],
+maj7:[['C',0,[-1,3,2,0,0,0]],['A',9,[-1,0,2,1,2,0]],['G',7,[3,2,0,0,0,2]],['E',4,[0,2,1,1,0,0]],['D',2,[-1,-1,0,2,2,2]]],
+m7:[['C',0,[-1,3,1,3,1,-1]],['A',9,[-1,0,2,0,1,0]],['G',7,[3,1,0,0,3,1]],['E',4,[0,2,0,0,0,0]],['D',2,[-1,-1,0,2,1,1]]],
+sus2:[['C',0,[-1,3,0,0,3,3]],['A',9,[-1,0,2,2,0,0]],['D',2,[-1,-1,0,2,3,0]]],
+sus4:[['C',0,[-1,3,3,0,1,1]],['A',9,[-1,0,2,2,3,0]],['E',4,[0,2,2,2,0,0]],['D',2,[-1,-1,0,2,3,3]]],
+add9:[['C',0,[-1,3,2,0,3,0]],['A',9,[-1,0,2,4,2,0]],['G',7,[3,0,0,0,0,3]],['E',4,[0,2,2,1,0,2]]],
+dim:[['A',9,[-1,0,1,2,1,-1]],['E',4,[0,1,2,0,-1,-1]],['D',2,[-1,-1,0,1,3,1]]],
+m7b5:[['A',9,[-1,0,1,0,1,-1]],['E',4,[0,1,0,0,-1,-1]],['D',2,[-1,-1,0,1,1,1]]],
+aug:[['C',0,[-1,3,2,1,1,0]],['A',9,[-1,0,3,2,2,1]],['E',4,[0,3,2,1,1,0]]],
+'5':[['E',4,[0,2,2,-1,-1,-1]],['A',9,[-1,0,2,2,-1,-1]],['D',2,[-1,-1,0,2,3,-1]]]};
+const CGQ=[['maj','Major'],['m','Minor'],['7','7'],['maj7','maj7'],['m7','m7'],['sus2','sus2'],['sus4','sus4'],['add9','add9'],['dim','dim'],['m7b5','m7♭5'],['aug','aug'],['5','5 (power)']];
+const CGI={add9:[0,4,7,2],aug:[0,4,8]},CGL={add9:{2:'9'},aug:{8:'♯5'},dim:{6:'♭5'},m7b5:{6:'♭5'}};
+function cagedList(root,q){const o=[],seen=new Set();(CG[q]||CG.maj).forEach(([L,rp,fr])=>{const n=pc(root-rp);[n,n+12].forEach(k=>{const f2=fr.map(x=>x<0?-1:x+k);if(Math.max(...f2)>FR)return;const key=f2.join();if(seen.has(key))return;seen.add(key);
+const used=f2.filter(x=>x>=0),lo=Math.min(...used),hi=Math.max(...used),rs=f2.findIndex((x,i)=>x>=0&&pc(OPEN[i]+x)===pc(root));o.push({L,fr:f2,k,open:k===0,lo,hi,rs})})});return o.sort((a,b)=>a.lo+a.hi-b.lo-b.hi)}
+let CGV=[];
+function renderCaged(){if(!CG[S.cgQ])S.cgQ='maj';const q=S.cgQ,mn=['m','m7','m7b5','dim'].includes(q),nm=nn(S.key,mn)+(QN[q]??(q==='add9'?'add9':q==='aug'?'+':q));
+$('#cgT').textContent=`${q==='maj'?nm+' major':nm} up the neck`;
+chips($('#cgQ'),CGQ,q,v=>{S.cgQ=v;S.cgSel=0;save();stopAll();renderCaged()});
+CGV=cagedList(S.key,q);if(S.cgSel>=CGV.length)S.cgSel=0;
+$('#cgCards').innerHTML=CGV.map((v,i)=>`<button class="card" type="button" data-i="${i}" aria-pressed="${i===S.cgSel}"><span class="nm">${v.open?'Open chord':v.L+' shape'}</span>${diagram(v.fr,S.key)}<b>${nm}</b><small>${v.open?'open position':`fret ${v.lo}–${v.hi}`} · root on ${['low E','A','D','G','B','high E'][v.rs]||'?'}</small></button>`).join('');
+cagedBoard();
+$('#cgX').textContent=CGV.length?`Up the neck: ${CGV.map(v=>v.open?'open '+v.L:v.L).join(' → ')}. Neighbouring shapes share notes, so each one leads into the next. Faded dots are the chord's other notes; coloured dots are the shape you've picked (red root, teal 3rd, gold 5th).`:''}
+function cagedBoard(){const q=S.cgQ,iv=CGI[q]||QI[q]||QI.maj,v=CGV[S.cgSel],o=[];
+for(let s=0;s<6;s++)for(let f=0;f<=FR;f++){const i=pc(OPEN[s]+f-S.key);const j=iv.indexOf(i);if(j<0)continue;const on=v&&v.fr[s]===f;o.push({s,f,l:(CGL[q]&&CGL[q][i])||IV[i],c:(['r','t','f','f'][j]||'f')+(on?'':' dim')})}
+board($('#cgBd'),o);if(v)focusFr($('#cgBd'),v.lo,v.hi)}
+$('#cgCards').onclick=e=>{const b=e.target.closest('.card');if(!b)return;S.cgSel=+b.dataset.i;save();$$('#cgCards .card').forEach(c=>c.setAttribute('aria-pressed',c===b));cagedBoard();strum(CGV[S.cgSel].fr,ac().currentTime+.02,.45)};
+$('#cgPlay').onclick=e=>runBtn(e.currentTarget,()=>{const t0=ac().currentTime+.1;CGV.forEach((v,i)=>{const t=t0+i*1.4;strum(v.fr,t,.42);at(t,()=>{S.cgSel=i;$$('#cgCards .card').forEach((c,j)=>c.setAttribute('aria-pressed',j===i));cagedBoard()})});at(t0+CGV.length*1.4+.3,resetBtns)});
 let chordList=[];
-function renderChords(){
+function renderChords(){if(S.chCat==='bar')S.chCat='maj';
 chips($('#chCat'),CATS.map(c=>[c[0],c[1]]),S.chCat,v=>{S.chCat=v;save();renderChords()});
 const cat=CATS.find(c=>c[0]===S.chCat)||CATS[0];
 if(cat[2]){chordList=cat[2].map(n=>({n,fr:LIB[n],r:rootOf(n),sub:''}));$('#chD').textContent='Open-position chords. Tap one to hear it strummed. Red dots are the root note.'}
@@ -1065,7 +1100,7 @@ const names=Object.keys(LIB);['#trA','#trB'].forEach((id,i)=>{$(id).innerHTML=na
 $('#trA').onchange=()=>showTr($('#trA').value);
 const tb=()=>$('#trBv').textContent=$('#trBpm').value+' BPM';$('#trBpm').oninput=tb;tb();
 const kb=()=>$('#kBv').textContent=$('#kB').value+' BPM';$('#kB').oninput=kb;kb();
-const R={scales:renderScales,fretboard:renderFb,chords:()=>{renderChords();renderTrainer()},triads:renderTriads,arpeggios:renderArps,keys:renderKeys,licks:renderLicks,jam:renderJam,tools:renderTools};
+const R={scales:renderScales,fretboard:renderFb,chords:()=>{renderCaged();renderChords();renderTrainer()},triads:renderTriads,arpeggios:renderArps,keys:renderKeys,licks:renderLicks,jam:renderJam,tools:renderTools};
 let view='scales';
 function show(){const h=location.hash.slice(1);view=R[h]?h:'scales';stopAll();$('#sheet').hidden=true;$$('.view').forEach(x=>x.hidden=x.id!==view);$$('#tabs a').forEach(a=>{const on=a.getAttribute('href')==='#'+view;a.setAttribute('aria-current',on?'page':'false');if(on)a.scrollIntoView({block:'nearest',inline:'nearest'})});R[view]()}
 $('#key').onchange=e=>{S.key=+e.target.value;save();stopAll();R[view]()};
