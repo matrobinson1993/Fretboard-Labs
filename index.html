@@ -112,6 +112,7 @@ input[type=range]{width:170px;accent-color:var(--acc);min-height:30px}
 .gocc{margin-top:8px}.gocl{margin:0 0 4px;font-size:13px;font-weight:600;color:var(--mut)}
 .gcard .boardbox{overflow:hidden}
 .tabfit{background:#fff;border-radius:12px;padding:4px 2px}.tabfit svg{width:100%;height:auto;display:block}.tabfit .cur{display:none}
+.gsrow{padding:8px 0 4px;border-top:1px solid #e5e7eb;cursor:pointer}.gsrow:first-child{border-top:0}.gshd{display:flex;align-items:center;gap:8px;margin-bottom:3px}.gspill{font:700 12px Archivo,sans-serif;padding:2px 10px;border-radius:999px}.gsfr{font-size:12px;color:var(--mut);font-weight:600}.gstrip{display:block;width:100%;height:auto;background:#fff;border-radius:8px}.gstrip .gnum{font:600 8px Archivo,sans-serif;fill:#64748b;text-anchor:middle}.gtab{margin-top:4px}
 .gmap{display:block;width:100%;height:auto;background:#fff;border-radius:12px}.gmap .gml{font:700 11px Archivo,sans-serif;fill:#222;dominant-baseline:central}
 .gmap .gmb{font:700 10px Archivo,sans-serif;text-anchor:middle;dominant-baseline:central}.gmap .gnum{font:500 10px Archivo,sans-serif;fill:#444;text-anchor:middle}.gmrow{cursor:pointer}
 .dot.g circle{fill:#111;stroke:none}.dot.g text{fill:#fff;font:700 9.5px Archivo,sans-serif}
@@ -566,13 +567,16 @@ for(let s=0;s<6;s++)h+=`<line class="gst" x1="${X(a===0?ox-34:ox)}" x2="${X(ox+n
 for(let s=0;s<6;s++)for(let f=a;f<=b;f++){const x1=f?fl(f-1):ox-34,x2=f?fl(f):ox,l=Math.min(X(x1),X(x2));h+=`<rect class="hit" data-s="${s}" data-f="${f}" x="${l}" y="${syg(s)-sy/2}" width="${Math.abs(x2-x1)}" height="${sy}"/>`}
 dots.forEach(d=>{if(d.f<a||d.f>b)return;const x=X(fxg(d.f)),y=syg(d.s);h+=`<g class="dot g ${d.c||''}" data-k="${d.s}-${d.f}"><circle cx="${x}" cy="${y}" r="10"/><text x="${x}" y="${y}">${d.l}</text></g>`});
 el.innerHTML=h+'</svg>';el._fx=f=>X(fxg(f))/W;el.onclick=e=>{const r=e.target.closest('.hit');if(!r)return;const s=+r.dataset.s,f=+r.dataset.f;pluck(OPEN[s]+f,ac().currentTime+.01,{s});flash(el,s,f,300)}}
-function gmap(el,rows){const W=360,L=84,R=6,rh=28,top=4,H=top+rows.length*rh+22,fw=(W-L-R)/(FR+1),xx=f=>L+f*fw,X=x=>S.left?L+(W-R)-x:x;
-let h=`<svg class="gmap" viewBox="0 0 ${W} ${H}" role="img" aria-label="Where each shape sits on the neck">`;
-for(let f=0;f<=FR+1;f++)h+=`<line x1="${X(xx(f))}" x2="${X(xx(f))}" y1="${top}" y2="${top+rows.length*rh}" stroke="${f===12||f===24?'#9ca3af':'#e5e7eb'}" stroke-width="${f===1?2.5:1}"/>`;
-rows.forEach((r,j)=>{const y=top+j*rh;h+=`<g class="gmrow" data-go="${r.go}"><rect x="0" y="${y}" width="${W}" height="${rh}" fill="transparent"/><text class="gml" x="4" y="${y+rh/2}">${r.l}</text>`;
-r.w.forEach(([a,b])=>{const x1=X(xx(a)),x2=X(xx(b+1)),l=Math.min(x1,x2),w=Math.abs(x2-x1);h+=`<rect x="${l+1}" y="${y+4}" width="${w-2}" height="${rh-8}" rx="6" fill="${SHC[r.i]}"/><text class="gmb" x="${l+w/2}" y="${y+rh/2}" fill="${SHT[r.i]}">${a}–${b}</text>`});h+='</g>'});
-[0,3,5,7,9,12,15,17,19,21,24].filter(f=>f<=FR).forEach(f=>h+=`<text class="gnum" x="${X((xx(f)+xx(f+1))/2)}" y="${H-6}">${f}</text>`);
-el.innerHTML=h+'</svg>';el.onclick=e=>{const g=e.target.closest('[data-go]');if(g){const c=document.getElementById('gcard'+g.dataset.go);if(c)c.scrollIntoView({behavior:'smooth',block:'start'})}}}
+function gmap(el,rows){const W=360,ox=20,R=6,sy=11,fw=(W-ox-R)/FR,fl=f=>ox+fw*f,fxg=f=>f===0?ox-9:fl(f)-fw/2,X=x=>S.left?W-x:x,top=6,BH=sy*5;
+el.innerHTML=rows.map(r=>{const H=top+BH+18,sg=s=>top+(5-s)*sy;let h=`<svg class="gstrip" viewBox="0 0 ${W} ${H}" role="img" aria-label="${r.l} on the neck">`;
+r.w.forEach(([a,b])=>{const x1=X(a===0?ox-18:fl(a-1)),x2=X(fl(b)),l=Math.min(x1,x2);h+=`<rect x="${l-1}" y="${top-5}" width="${Math.abs(x2-x1)+2}" height="${BH+10}" rx="5" fill="${SHC[r.i]}" fill-opacity=".7"/>`});
+[3,5,7,9,15,17,19,21].forEach(f=>{if(f<=FR)h+=`<circle cx="${X(fxg(f))}" cy="${top+BH/2}" r="2.6" fill="#cbd5e1"/>`});[12,24].forEach(f=>{if(f<=FR)h+=`<circle cx="${X(fxg(f))}" cy="${top+sy*1.5}" r="2.6" fill="#cbd5e1"/><circle cx="${X(fxg(f))}" cy="${top+sy*3.5}" r="2.6" fill="#cbd5e1"/>`});
+for(let f=0;f<=FR;f++)h+=`<line x1="${X(fl(f))}" x2="${X(fl(f))}" y1="${top}" y2="${top+BH}" stroke="${f?'#94a3b8':'#111'}" stroke-width="${f?.8:2.4}"/>`;
+for(let k=0;k<6;k++)h+=`<line x1="${X(ox-18)}" x2="${X(fl(FR))}" y1="${sg(k)}" y2="${sg(k)}" stroke="#475569" stroke-width="${(.5+(5-k)*.14).toFixed(2)}"/>`;
+r.d.forEach(d=>{if(d.f<0||d.f>FR)return;h+=`<circle cx="${X(fxg(d.f))}" cy="${sg(d.s)}" r="4.6" fill="${d.c==='gr'?'#dc2626':d.c==='gbl'?'#2563eb':'#18181b'}" stroke="#fff" stroke-width=".8"/>`});
+[3,5,7,9,12,15,17,19,21,24].filter(f=>f<=FR).forEach(f=>h+=`<text class="gnum" x="${X(fxg(f))}" y="${H-3}">${f}</text>`);
+return`<div class="gsrow" data-go="${r.go}"><div class="gshd"><span class="gspill" style="background:${SHC[r.i]};color:${SHT[r.i]}">${r.l}</span><span class="gsfr">frets ${r.w.map(([a,b])=>a+'–'+b).join(' · ')}</span></div>${h}</svg></div>`}).join('');
+el.onclick=e=>{const g=e.target.closest('[data-go]');if(g){const c=document.getElementById('gcard'+g.dataset.go);if(c)c.scrollIntoView({behavior:'smooth',block:'start'})}}}
 function gfocus(el,lo,hi){const bx=el.parentElement,svg=el.querySelector('svg');if(!bx||!svg||!el._fx)return;requestAnimationFrame(()=>{const w=svg.clientWidth,a=el._fx(lo)*w,b=el._fx(hi)*w;bx.scrollLeft=Math.max(0,(a+b)/2-bx.clientWidth/2)})}
 let GS=[];
 function shapeLick(sh,sc){const seen=new Set(),seq=sh.d.map(d=>({...d,m:OPEN[d.s]+d.f})).sort((x,y)=>x.m-y.m||x.s-y.s).filter(d=>!seen.has(d.m)&&seen.add(d.m));if(!seq.length)return null;
@@ -584,15 +588,13 @@ chips($('#scLab'),[['int','Intervals'],['note','Notes']],S.lab,v=>{S.lab=v;save(
 GS=guideShapes(sc);const lab=d=>{const iv=pc(OPEN[d.s]+d.f-S.key);return{...d,l:S.lab==='int'?glab(sc,iv):nn(OPEN[d.s]+d.f,mn),c:iv===0?'gr':sc.blue===iv?'gbl':''}};
 GS.forEach(sh=>{const fs=sh.d.map(d=>d.f);sh.lo=Math.min(...fs);sh.hi=Math.max(...fs);sh.z=sh.whole?[0]:[-24,-12,0,12,24].filter(q=>sh.lo+q>=0&&sh.hi+q<=FR)});
 const map=GS[0]&&GS[0].marks?GS[0]:null;
-$('#scCards').innerHTML=GS.map((sh,i)=>{if(sh===map)return`<article class="gcard" id="gcard${i}"><h3>Where the 5 shapes sit on the neck</h3><p class="sub">Each row is one shape and every place it’s found. Neighbouring shapes overlap by a few frets: that’s where one shape runs into the next. Tap a row to jump to that shape.</p><div id="gmap"></div></article>`;
+$('#scCards').innerHTML=GS.map((sh,i)=>{if(sh===map)return`<article class="gcard" id="gcard${i}"><h3>Where the 5 shapes sit on the neck</h3><p class="sub">One neck per shape, shaded where it’s found. Red dots are the root. Each shape starts where the last one ends, and they all repeat 12 frets up. Tap a neck to jump to that shape.</p><div id="gmap"></div></article>`;
 const occ=sh.z.map(q=>`<div class="gocc"><p class="gocl">${sh.whole?'Whole neck':`Frets ${sh.lo+q}–${sh.hi+q}${sh.z.length>1?(q===0?'':q>0?' · octave up':' · octave down'):''}`}</p><div class="boardbox gbox"><div id="${q===0?'gb'+i:'gb'+i+'x'+(q+24)}"></div></div></div>`).join('');
-return`<article class="gcard" id="gcard${i}"${sh.ci!=null?` style="border-left:6px solid ${SHC[sh.ci]}"`:''}><h3>${sh.t}</h3>${sh.sub?`<p class="sub">${sh.sub}</p>`:''}${occ}<p class="gocl" style="margin-top:10px">Tab: up and back down</p><div class="tabfit" id="gt${i}"></div><div class="ctl"><button class="btn" type="button" data-play="${i}">Play</button></div></article>`}).join('');
-if(map){const ext=GS.filter(x=>x.ext);gmap($('#gmap'),GS.filter(x=>x.ci!=null).map(x=>({l:x.t.split(' · ')[0]+' · '+x.t.match(/\((\w+) root\)/)[1],i:x.ci,w:x.z.map(q=>[x.lo+q,x.hi+q]),go:GS.indexOf(x)})).concat(ext.map(x=>({l:'Extended · '+x.t.match(/\((\w+) root\)/)[1],i:5,w:x.z.map(q=>[x.lo+q,x.hi+q]),go:GS.indexOf(x)}))))}
+return`<article class="gcard" id="gcard${i}"${sh.ci!=null?` style="border-left:6px solid ${SHC[sh.ci]}"`:''}><h3>${sh.t}</h3>${sh.sub?`<p class="sub">${sh.sub}</p>`:''}${occ}<p class="gocl" style="margin-top:10px">Tab: up and back down</p><div class="tabbox gtab" id="gt${i}"></div><div class="ctl"><button class="btn" type="button" data-play="${i}">Play</button></div></article>`}).join('');
+if(map){const ext=GS.filter(x=>x.ext);const dz=x=>x.z.flatMap(q=>x.d.map(d=>lab({s:d.s,f:d.f+q})));gmap($('#gmap'),GS.filter(x=>x.ci!=null).map(x=>({l:x.t.split(' · ')[0]+' · '+x.t.match(/\((\w+) root\)/)[1]+' root',i:x.ci,d:dz(x),w:x.z.map(q=>[x.lo+q,x.hi+q]),go:GS.indexOf(x)})).concat(ext.map(x=>({l:'Extended · '+x.t.match(/\((\w+) root\)/)[1]+' root',i:5,d:dz(x),w:x.z.map(q=>[x.lo+q,x.hi+q]),go:GS.indexOf(x)}))))}
 GS.forEach((sh,i)=>{if(sh===map)return;sh.z.forEach(q=>{let a,b;if(sh.whole){a=0;b=FR}else{const lo=sh.lo+q,hi=sh.hi+q;a=Math.max(0,lo-1);b=Math.min(FR,Math.max(hi+1,a+6));a=Math.max(0,Math.min(a,b-6))}
 gboard($(q===0?'#gb'+i:'#gb'+i+'x'+(q+24)),sh.d.map(d=>lab({s:d.s,f:d.f+q})),a,b)});
-sh.L=shapeLick(sh,sc);const box=$('#gt'+i);if(!sh.L){box.hidden=true;return}const n=sh.L.ev.length,half=Math.ceil(n/2),mk=(evs,t0)=>fin({n:'',st:'Scale',k:'',key:S.key,sc:sc.id,bpm:0,ev:evs.map(e=>({...e,at:e.at-t0}))});
-const upN=sh.d.length?new Set(sh.d.map(d=>OPEN[d.s]+d.f)).size:half;sh.rows=[sh.L.ev.slice(0,upN),sh.L.ev.slice(upN)].filter(r=>r.length).map(r=>mk(r,r[0].at));
-box.innerHTML=sh.rows.map((r,k)=>`<div class="tabfitrow" data-row="${k}">${tabSvg(r,'gc'+i+'_'+k)}</div>`).join('')});
+sh.L=shapeLick(sh,sc);const box=$('#gt'+i);if(!sh.L){box.hidden=true;return}box.innerHTML=tabSvg(sh.L,'gc'+i);box.scrollLeft=0});
 facts($('#scF'),[['Formula',sc.iv.map(i=>glab(sc,i)).join(' ')],['Notes',sc.iv.map(i=>nn(S.key+i,mn)).join(' ')],sc.id==='mpent'||sc.id==='minor'?['Relative major',nn(S.key+3,mn)]:sc.id==='Mpent'||sc.id==='major'?['Relative minor',nn(S.key+9)]:['Notes in the scale',sc.iv.length]]);
 }
 let SL=null;
@@ -1343,10 +1345,10 @@ const groups=[...new Set(SC.map(s=>s.grp))];
 $('#scSel').innerHTML=groups.map(g=>`<optgroup label="${g}">${SC.filter(s=>s.grp===g).map(s=>`<option value="${s.id}">${cap(s.name)}</option>`).join('')}</optgroup>`).join('');
 $('#scSel').onchange=e=>{S.scale=e.target.value;S.pos=0;save();stopAll();renderScales()};
 const sv=()=>$('#scBv').textContent=$('#scB').value+' BPM';$('#scB').oninput=sv;sv();
-$('#scCards').onclick=e=>{const pb=e.target.closest('[data-play]');if(pb){const k=+pb.dataset.play,sh=GS[k];runBtn(pb,()=>{const L=sh.L;if(!L)return resetBtns();const c=ac(),spb=60/+$('#scB').value,t0=c.currentTime+.15,bd=$('#gb'+k),nts=[...document.querySelectorAll('#gt'+k+' .nt')];
+$('#scCards').onclick=e=>{const pb=e.target.closest('[data-play]');if(pb){const k=+pb.dataset.play,sh=GS[k];runBtn(pb,()=>{const L=sh.L;if(!L)return resetBtns();const c=ac(),spb=60/+$('#scB').value,t0=c.currentTime+.15,bd=$('#gb'+k),box=$('#gt'+k),cur=$('#gc'+k),nts=[...document.querySelectorAll('#gt'+k+' .nt')];box.scrollLeft=0;cancelAnimationFrame(P.raf);const tick=()=>{const b=Math.max(0,Math.min(L.total,(c.currentTime-t0)/spb)),x=50+b*L.bx;if(cur){cur.setAttribute('x1',x);cur.setAttribute('x2',x)}if(x>box.scrollLeft+box.clientWidth-60||x<box.scrollLeft)box.scrollLeft=x-60;P.raf=requestAnimationFrame(tick)};tick();P.stops.push(()=>cancelAnimationFrame(P.raf));
 L.ev.forEach((ev,i)=>{const t=t0+ev.at*spb,o=noteOpts(ev,ev.d,spb,i===L.ev.length-1);pluck(OPEN[ev.s]+ev.f,t,o);at(t,()=>{flash(bd,ev.s,ev.f,Math.max(120,ev.d*spb*900));nts.forEach((g,j)=>g.classList.toggle('sel',j===i))})});
-at(t0+L.total*spb+.3,()=>{nts.forEach(g=>g.classList.remove('sel'));resetBtns()})});return}
-const g=e.target.closest('.nt'),row=e.target.closest('.tabfitrow'),tb=e.target.closest('.tabfit');if(g&&row&&tb){const k=+tb.id.slice(2),sh=GS[k];if(sh&&sh.rows)selNote(+g.dataset.i,sh.rows[+row.dataset.row],'#gt'+k,'#gb'+k)}};
+at(t0+L.total*spb+.3,()=>{cancelAnimationFrame(P.raf);nts.forEach(g=>g.classList.remove('sel'));resetBtns()})});return}
+const g=e.target.closest('.nt'),tb=e.target.closest('.gtab');if(g&&tb){const k=+tb.id.slice(2),sh=GS[k];if(sh&&sh.L)selNote(+g.dataset.i,sh.L,'#gt'+k,'#gb'+k)}};
 $('#arSel').innerHTML=ARPS.map(a=>`<option value="${a.id}">${a.name}</option>`).join('');
 $('#arSel').onchange=e=>{S.arp=e.target.value;save();stopAll();renderArps()};
 $('#arW').oninput=e=>{S.arStart=+e.target.value;save();renderArps()};
