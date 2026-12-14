@@ -13,7 +13,7 @@ An installable guitar practice app. It runs in the browser, installs to your pho
 - **Licks and riffs**: phrasing licks, 54 original riffs, a lick workshop with thousands of generated licks, and traditional public-domain tunes. Tap any tab symbol to learn what it means and how to play it.
 - **My tabs**: open your own Guitar Pro files (.gp3, .gp4, .gp5) and play them with a moving cursor, choose a track and section, loop and slow down. Tabs are stored only on your device.
 - **Tools**: metronome, tap tempo and a tuning reference.
-- Left-handed mode, 17 to 24 fret necks, and acoustic, clean, jazz, crunch, overdrive and lead tones. The electric tones play real recordings of the owner's guitar: every note from open to the 24th fret on all six strings, clean (`tones/clean/`) and overdriven (`tones/od/`).
+- Left-handed mode and 17 to 24 fret necks. Everything plays real recordings of the owner's clean electric guitar: every note from open to the 24th fret on all six strings (`tones/clean/`).
 
 ## Put it online (GitHub Pages)
 
@@ -51,7 +51,7 @@ Edit `index.html` and push. When you change anything cached (`index.html` or the
 | `manifest.webmanifest` | App name, icons and colours used when installing |
 | `sw.js` | Service worker that caches the app for offline use |
 | `icons/` | App and home-screen icons |
-| `tones/clean/`, `tones/od/` | Recorded clean and overdriven guitar: one MP3 per string (25 notes each) and `tone.json` with each note's measured pitch |
+| `tones/clean/` | Recorded clean guitar: one MP3 per string (25 notes each) and `tone.json` with each note's measured pitch |
 
 ## Credits
 

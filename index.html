@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Fretboard Lab</title>
-<meta name="claude:search" content="An interactive guitar learning app with a playable fretboard, clean and overdriven tones, and a left-handed mode. Explore scales (pentatonic, blues, modes, harmonic minor and more) in every position, chord diagrams, triads, arpeggios, diatonic chords and progressions in any key, and original licks with tab that play back with a moving cursor. Includes a note-finding quiz, chord change trainer, metronome and tuning reference.">
+<meta name="claude:search" content="An interactive guitar learning app with a playable fretboard that plays recorded clean electric guitar, and a left-handed mode. Explore scales (pentatonic, blues, modes, harmonic minor and more) in every position, chord diagrams, triads, arpeggios, diatonic chords and progressions in any key, and original licks with tab that play back with a moving cursor. Includes a note-finding quiz, chord change trainer, metronome and tuning reference.">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#3b241a">
 <link rel="icon" type="image/png" href="icons/favicon-64.png">
@@ -55,7 +55,7 @@ select{min-height:44px;font-size:16px;padding:6px 10px;border-radius:10px;border
 </div></nav>
 <div class="wrap set">
 <label>Key <select id="key" aria-label="Key"></select></label>
-<label>Tone <select id="tone" aria-label="Guitar tone"><option value="clean">Clean (your guitar)</option><option value="acoustic">Acoustic</option><option value="jazz">Warm jazz</option><option value="crunch">Crunch</option><option value="od">Overdrive (your guitar)</option><option value="lead">High-gain lead</option></select> <small id="toneSt" style="font-weight:400"></small></label>
+
 <label>Frets <select id="frets" aria-label="Number of frets"><option>17</option><option>21</option><option>22</option><option>24</option></select></label>
 <div class="chips" id="hand" role="group" aria-label="Handedness"></div>
 </div>
@@ -383,7 +383,7 @@ const IV=['R','♭2','2','♭3','3','4','♭5','5','♭6','6','♭7','7'];
 const pc=m=>((m%12)+12)%12;
 const st={get(k,d){try{const v=localStorage.getItem('fl.'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('fl.'+k,JSON.stringify(v))}catch(e){}}};
 const S=Object.assign({key:9,scale:'mpent',pos:1,lab:'int',fbShow:'all',fbNote:0,chCat:'maj',tq:'maj',tset:0,tsel:0,arp:'min',arWin:false,arStart:5,mode:'major',k7:false,kSel:0,lkStyle:'All',lkTech:'any',lick:0,trPer:4,mtBeats:4,coll:'ph',trI:0,rfI:0,rfSt:'All',wsS:'mpent',jP:'blues12',jC:'Am F C G',jSnd:'pent',jDen:'medium',jPos:'6',jRep:1,jSeed:12345,wsP:0,wsT:'ph',wsI:0,lkKey:'w',var:'orig',tone:'clean',left:false,mtTr:0,mtSec:0,mtRep:true,mtId:null,cgQ:'maj',cgSel:0,shape:'box',shJ:3,shD:'24',shL:'135',frets:22},st.get('S',{}));
-const save=()=>st.set('S',S);FR=[17,21,22,24].includes(S.frets)?S.frets:22;
+S.tone='clean';const save=()=>st.set('S',S);FR=[17,21,22,24].includes(S.frets)?S.frets:22;
 const nn=(p,minor)=>([1,3,5,8,10].includes(S.key)||(minor&&[0,2,5,7].includes(S.key))?FL:SH)[pc(p)];
 const both=p=>SH[p]===FL[p]?SH[p]:SH[p]+' / '+FL[p];
 
@@ -400,9 +400,9 @@ const cl=n(),clLp=bq('lowpass',7000),b1=bq('peaking',105,0,2),b2=bq('peaking',21
 const pre=n(),hp=bq('highpass',120),push=bq('peaking',1000,0,.8),sh=c.createWaveShaper(),hp2=bq('highpass',75),mid=bq('peaking',400,-4,1),lo=bq('peaking',110,3,1.2),pres=bq('peaking',2200,4,1),cab1=bq('lowpass',4800,null,.7),cab2=bq('lowpass',6500),post=n();sh.oversample='4x';
 out.connect(hp);hp.connect(push);push.connect(pre);pre.connect(sh);sh.connect(hp2);hp2.connect(lo);lo.connect(mid);mid.connect(pres);pres.connect(cab1);cab1.connect(cab2);cab2.connect(post);post.connect(mix);
 FX={cl,clLp,b1,b2,b3,b4,pre,push,sh,post,wet};setTone(S.tone);setTimeout(warmAll,300)}if(ctx.state==='suspended')ctx.resume();return ctx}
-const TONES={acoustic:{fam:'ac',cl:1.1,lp:12000,b:[5,3,3,2],od:0,wet:.18},clean:{fam:'el',cl:1,lp:7500,b:[1,0,2,1],od:0,wet:.16},jazz:{fam:'el',cl:1.2,lp:1700,b:[1,3,-2,-6],od:0,wet:.2},crunch:{fam:'el',cl:0,od:.4,drive:4,k:3,push:2,wet:.14},od:{fam:'el',cl:0,od:.28,drive:12,k:7,push:4,wet:.16},lead:{fam:'el',cl:0,od:.2,drive:34,k:16,push:7,wet:.24}};
+const TONES={clean:{fam:'el',cl:1,lp:7500,b:[1,0,2,1],od:0,wet:.16}};
 function setTone(t){S.tone=TONES[t]?t:'clean';rtStatus();if(RTUSE[S.tone])rtLoad(RTUSE[S.tone]);if(!FX)return;const p=TONES[S.tone],now=ctx.currentTime;FX.cl.gain.setTargetAtTime(p.cl,now,.02);FX.post.gain.setTargetAtTime(p.od,now,.02);FX.wet.gain.setTargetAtTime(p.wet,now,.02);if(p.lp){FX.clLp.frequency.value=p.lp;[FX.b1,FX.b2,FX.b3,FX.b4].forEach((f,i)=>f.gain.value=p.b[i])}
-if(p.od){FX.pre.gain.value=p.drive;FX.push.gain.value=p.push;const N=4096,cv=new Float32Array(N);for(let i=0;i<N;i++){const x=i/(N-1)*2-1;cv[i]=x>=0?Math.tanh(p.k*x)/Math.tanh(p.k):.9*Math.tanh(p.k*1.4*x)/Math.tanh(p.k*1.4)}FX.sh.curve=cv}setTimeout(warmAll,200);if(rtSet()&&['clean','od','lead'].includes(S.tone)){const ld=S.tone==='lead';FX.clLp.frequency.value=20000;[FX.b1,FX.b2,FX.b3,FX.b4].forEach((f,i)=>f.gain.value=ld?[0,1,3,0][i]:0);FX.cl.gain.setTargetAtTime(S.tone==='clean'?1.1:.95,now,.02);FX.post.gain.setTargetAtTime(0,now,.02);FX.wet.gain.setTargetAtTime(ld?.2:S.tone==='od'?.1:.09,now,.02)}}
+if(p.od){FX.pre.gain.value=p.drive;FX.push.gain.value=p.push;const N=4096,cv=new Float32Array(N);for(let i=0;i<N;i++){const x=i/(N-1)*2-1;cv[i]=x>=0?Math.tanh(p.k*x)/Math.tanh(p.k):.9*Math.tanh(p.k*1.4*x)/Math.tanh(p.k*1.4)}FX.sh.curve=cv}setTimeout(warmAll,200);if(rtSet()){const ld=S.tone==='lead';FX.clLp.frequency.value=20000;[FX.b1,FX.b2,FX.b3,FX.b4].forEach((f,i)=>f.gain.value=ld?[0,1,3,0][i]:0);FX.cl.gain.setTargetAtTime(S.tone==='clean'?1.1:.95,now,.02);FX.post.gain.setTargetAtTime(0,now,.02);FX.wet.gain.setTargetAtTime(ld?.2:S.tone==='od'?.1:.09,now,.02)}}
 function renderString(sr,m,o){
  const f0=440*2**((m-69)/12),len=Math.floor(sr*o.len),out=new Float32Array(len);
  const t60=Math.max(1.2,o.t60-(m-40)*o.t60k);
@@ -776,7 +776,7 @@ const RIFFS=[
 {n:'Off-beat breakdown',st:'Metal',k:'E minor',key:4,sc:'minor',bpm:100,tip:'Syncopated chugs that skip around the beat. Count sixteenths out loud at first.',t:'6:0m:.75 6:0m:.25 -:.5 6:0m:.5 P6@1:.75 6:0m:.25 -:.5 6:0m:.25 6:0m:.25 P6@3:1'},
 {n:'Galloping climb',st:'Metal',k:'A minor',key:9,sc:'minor',bpm:128,tip:'The gallop moves up the A string. Keep every “gallop” the same shape.',t:'5:0m:.5 5:0m:.25 5:0m:.25 P5@3:.5 5:0m:.25 5:0m:.25 P5@5:.5 5:0m:.25 5:0m:.25 P5@7:.5 P5@8:.5'},
 /* Grunge */
-{n:'Quiet-loud crunch',st:'Grunge',k:'F',key:5,sc:'mpent',bpm:96,tip:'Play it gently on a clean tone, then hit it hard on overdrive. Same notes, different song.',t:'P6@1:1 P6@3:.5 P6@1:.5 P6@0:1 -:1 P5@1:1 P5@3:.5 P5@1:.5 P6@3:1 -:1'},
+{n:'Quiet-loud crunch',st:'Grunge',k:'F',key:5,sc:'mpent',bpm:96,tip:'Play it gently first, then dig in hard. Same notes, different song.',t:'P6@1:1 P6@3:.5 P6@1:.5 P6@0:1 -:1 P5@1:1 P5@3:.5 P5@1:.5 P6@3:1 -:1'},
 {n:'Open-string drone',st:'Grunge',k:'A minor',key:9,sc:'dorian',bpm:100,tip:'The open A keeps droning while the D string moves. Let everything ring.',t:'5:0:.5 4:2:.5 5:0:.5 4:3:.5 5:0:.5 4:2:.5 5:0:.5 4:0v:.5'},
 {n:'Sludgy slide',st:'Grunge',k:'G minor',key:7,sc:'mpent',bpm:84,tip:'Big power chords a whole step apart. Lean into the second one a little late.',t:'P6@3:1 P6@5:1 P6@3:.5 P6@1:.5 P6@0:1 P6@3:2 -:2'},
 {n:'Chromatic grind',st:'Grunge',k:'E minor',key:4,sc:'minor',bpm:90,tip:'Muted open E, then single notes that wander chromatically. Heavy and loose.',t:'6:0m:.5 6:0m:.5 6:3:.5 6:2:.5 6:0m:.5 6:0m:.5 6:5:.5 6:3:.5'},
@@ -1085,7 +1085,7 @@ at(t0+L.total*spb-.3,()=>{if($('#jLoop').checked)go(t0+L.total*spb);else at(t0+L
 
 
 /* ---------- recorded tones (your own guitar) ---------- */
-const RT={clean:{dir:'tones/clean/',meta:null,bufs:null,loading:null},od:{dir:'tones/od/',meta:null,bufs:null,loading:null}},RTUSE={clean:'clean',jazz:'clean',crunch:'clean',od:'od',lead:'od'};
+const RT={clean:{dir:'tones/clean/',meta:null,bufs:null,loading:null}},RTUSE={clean:'clean'};
 const rtSet=()=>{const t=RT[RTUSE[S.tone]];return t&&t.bufs?t:null};
 function rtStatus(){const el=$('#toneSt');if(!el)return;const t=RT[RTUSE[S.tone]];el.textContent=t?(t.bufs?'· recorded':t.err?'(couldn’t load your recordings)':'loading…'):'· modelled'}
 function rtLoad(name){const t=RT[name];if(!t||t.bufs||t.err)return null;if(t.loading)return t.loading;rtStatus();
@@ -1279,7 +1279,7 @@ $('#tun').onclick=e=>{const b=e.target.closest('button');if(b)pluck(OPEN[+b.data
 $('#tunAll').onclick=e=>runBtn(e.currentTarget,()=>{const t=ac().currentTime+.1;OPEN.forEach((m,i)=>pluck(m,t+i*1.1,{dur:1.3,vol:.6}));at(t+6.8,resetBtns)});
 
 /* ---------- setup ---------- */
-$('#tone').value=S.tone;if(RTUSE[S.tone])rtLoad(RTUSE[S.tone]);$('#tone').onchange=e=>{S.tone=e.target.value;save();ac();setTone(S.tone);const t=ctx.currentTime+.05;['acoustic','clean','jazz'].includes(S.tone)?strum([0,2,2,1,0,0],t,.45):(strum([0,2,2,-1,-1,-1],t,.5),strum([0,2,2,-1,-1,-1],t+.45,.5))};
+S.tone='clean';rtLoad('clean');
 $('#frets').value=FR;$('#frets').onchange=e=>{S.frets=+e.target.value;FR=S.frets;TRADL=null;save();geom();WS.sig='';EFF.sig='';stopAll();R[view]()};
 const hand=()=>chips($('#hand'),[[0,'Right hand'],[1,'Left hand']],S.left?1:0,v=>{S.left=v==='1';save();hand();R[view]();if(view==='chords'){const n=$('#trNow').textContent;if(LIB[n])showTr(n)}});hand();
 $('#key').innerHTML=SH.map((n,i)=>`<option value="${i}">${both(i)}</option>`).join('');$('#key').value=S.key;
