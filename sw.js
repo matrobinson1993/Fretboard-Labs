@@ -1,5 +1,5 @@
 // Fretboard Lab service worker: works offline after the first visit.
-const VERSION = 'fretboard-lab-v4';
+const VERSION = 'fretboard-lab-v5';
 const CORE = [
   './', 'index.html', 'manifest.webmanifest',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png',

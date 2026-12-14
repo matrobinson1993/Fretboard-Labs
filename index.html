@@ -331,6 +331,7 @@ h3{font-size:24px;margin:36px 0 4px}
 <p class="tap" id="tbErr" role="alert"></p>
 <div id="tbView" hidden>
 <p class="tap" id="tbM" style="margin-top:0"></p>
+<p class="tap" id="tbHint" hidden style="background:var(--card);border-radius:12px;padding:8px 12px"></p>
 <div class="ctl"><label class="f">Track <select id="tbTr"></select></label><div class="f">Section<div class="chips" id="tbSec"></div></div></div>
 <div class="tabbox" id="tbTab"></div>
 <p class="key-note" style="margin-top:4px">Tap any note or symbol for an explanation.</p>
@@ -1194,13 +1195,17 @@ async tx(mode,fn){const db=this.db||await this.open();return new Promise(res=>{c
 all(){return this.tx('readonly',s=>s.getAll()).catch(()=>[])},put(o){return this.tx('readwrite',s=>s.put(o)).catch(()=>null)},del(id){return this.tx('readwrite',s=>s.delete(id)).catch(()=>null)}};
 let MT={lib:[],cur:null,song:null,L:null};
 const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function mtSections(tr){const out=[{n:'Whole song',a:0,b:tr.measures.length-1}];let cur=null;
-tr.measures.forEach((m,i)=>{const lab=m.marker||m.beats.map(b=>b.text).find(t=>t&&t.trim().length<=24);if(lab){if(cur)cur.b=i-1;cur={n:lab.trim(),a:i,b:tr.measures.length-1};out.push(cur)}});return out}
+function mtRole(tr){if(tr.strings!==6)return'';let nb=0,ch=0,fr=0,n_=0,bd=0;tr.measures.forEach(m=>m.beats.forEach(b=>{if(b.rest)return;const ns=b.notes.filter(n=>n.type!==2&&!n.dead);if(!ns.length)return;nb++;if(ns.length>=2)ch++;ns.forEach(n=>{fr+=n.fret||0;n_++;if(n.bend)bd++})}));
+if(!nb)return'';const cr=ch/nb,af=fr/Math.max(1,n_);return(bd>0&&af>=7)||(cr<.3&&af>=7)?'lead':cr>=.5||(af<7&&!bd)?'rhythm':''}
+const SECRE=/intro|verse|couplet|chorus|refrain|solo|bridge|pont|outro|fin|riff|break|pre/i;
+function mtStruct(g){let best=g.tracks[0],bn=-1;g.tracks.forEach(t=>{const n=t.measures.reduce((a,m)=>a+m.beats.filter(b=>b.text&&SECRE.test(b.text)).length+(m.marker?1:0),0);if(n>bn){bn=n;best=t}});return best}
+function mtSections(g){const tr=mtStruct(g),out=[{n:'Whole song',a:0,b:tr.measures.length-1}];let cur=null;
+tr.measures.forEach((m,i)=>{const lab=m.marker||m.beats.map(b=>b.text).find(t=>t&&t.trim().length<=24&&SECRE.test(t));if(lab){if(cur)cur.b=i-1;cur={n:lab.trim(),a:i,b:tr.measures.length-1};out.push(cur)}});return out}
 function mtOrder(tr,a,b,reps){const M=tr.measures,order=[];if(!reps){for(let i=a;i<=b;i++)order.push(i);return order}
 let i=a,start=a;const done={},pass={};while(i<=b&&order.length<5000){const m=M[i];if(m.repOpen&&done['o'+i]===undefined){start=i;done['o'+i]=1}
 const ps=(pass[start]||0)+1;if(m.alt&&!(MT.song.v5?(m.alt&(1<<(ps-1))):m.alt===ps)){i++;continue}order.push(i);
 if(m.repClose>0){const n=MT.song.v5?Math.max(1,m.repClose-1):Math.max(1,m.repClose);const k='c'+i;done[k]=(done[k]||0)+1;if(done[k]<=n){pass[start]=(pass[start]||0)+1;i=start;continue}done[k]=0;pass[start]=0}i++}return order}
-function mtBuild(){const g=MT.song,tr=g.tracks[S.mtTr]||g.tracks[0],secs=mtSections(tr),sec=secs[S.mtSec]||secs[0],order=mtOrder(tr,sec.a,sec.b,S.mtRep);
+function mtBuild(){const g=MT.song,tr=g.tracks[S.mtTr]||g.tracks[0],secs=mtSections(g),sec=secs[S.mtSec]||secs[0],order=mtOrder(tr,sec.a,sec.b,S.mtRep);
 const sc=tr.strings,T=tr.tuning.map(x=>x+(tr.capo||0)),tun=[];for(let st=1;st<=6;st++)tun[6-st]=T[st-1];
 const ev=[],bars=[],last={},pend={};let at=0;
 order.forEach(mi=>{const m=tr.measures[mi],ch=(m.beats.find(b=>b.chord)||{}).chord,txt=m.marker||(m.beats.find(b=>b.text)||{}).text;bars.push({at,name:`${mi+1}${ch?' '+ch.trim():''}${txt&&txt.trim().length<=24?' · '+txt.trim():''}`,mi});
@@ -1222,10 +1227,12 @@ function mtOpen(id){const r=MT.lib.find(x=>x.id===id);if(!r)return;stopAll();$('
 function renderMyTabs(){$('#tbErr').textContent='';if(!MT.lib.length&&!MT.loaded){MT.loaded=1;mtLoadLib().then(()=>{if(S.mtId&&MT.lib.some(r=>r.id===S.mtId))mtOpen(S.mtId)});return}
 mtLib();$('#tbView').hidden=!MT.song;if(!MT.song)return;const g=MT.song;
 $('#tbT').textContent=g.title||MT.cur.name;
-$('#tbTr').innerHTML=g.tracks.map((t,i)=>`<option value="${i}"${t.strings!==6?' disabled':''}>${esc(t.name)}${t.strings!==6?` (${t.strings}-string, not shown)`:''}</option>`).join('');$('#tbTr').value=S.mtTr;
-const tr=g.tracks[S.mtTr];const secs=mtSections(tr);if(S.mtSec>=secs.length)S.mtSec=0;
+g.tracks.forEach(t=>{if(t.role===undefined)t.role=mtRole(t)});$('#tbTr').innerHTML=g.tracks.map((t,i)=>`<option value="${i}"${t.strings!==6?' disabled':''}>${esc(t.name)}${t.strings!==6?` (${t.strings}-string, not shown)`:t.role?` · ${t.role}`:''}</option>`).join('');$('#tbTr').value=S.mtTr;
+const tr=g.tracks[S.mtTr];const secs=mtSections(g);if(S.mtSec>=secs.length)S.mtSec=0;
 chips($('#tbSec'),secs.map((x,i)=>[i,x.n]),S.mtSec,v=>{S.mtSec=+v;save();stopAll();renderMyTabs()});
 $('#tbRep').checked=S.mtRep;MT.L=mtBuild();const L=MT.L;
+{const sec=secs[S.mtSec],li=g.tracks.findIndex(t=>t.role==='lead'),h=$('#tbHint');const solo=sec&&/solo|lead/i.test(sec.n);
+if(li>=0&&li!==S.mtTr&&(solo||S.mtSec===0)&&tr.role!=='lead'){h.hidden=false;h.innerHTML=`${solo?'The solo is played on':'Looking for the solos? They’re on'} <b>${esc(g.tracks[li].name)}</b> (lead). <button class="chip" type="button" id="tbToLead">Show lead track</button>`;$('#tbToLead').onclick=()=>{S.mtTr=li;save();stopAll();renderMyTabs()}}else h.hidden=true}
 const std=L.tun.every((x,i)=>x===OPEN[i]),tn=L.tun.map(x=>SH[pc(x)]).join(' ');
 $('#tbM').textContent=`${g.artist?g.artist+' · ':''}${tr.measures.length} bars · ${g.tempo} BPM · ${std?'standard tuning':'tuning '+tn}${tr.capo?' · capo '+tr.capo:''} · ${L.ev.length} notes`;
 $('#tbTab').innerHTML=L.ev.length?tabSvg(L,'tbcur'):'<p class="tap" style="padding:10px">This part has no notes. Pick another track or section.</p>';$('#tbTab').scrollLeft=0;mtBoard(0);$('#tbSv').textContent=$('#tbSp').value+'%'}
