@@ -107,7 +107,7 @@ input[type=range]{width:170px;accent-color:var(--acc);min-height:30px}
 .gb .gbg{fill:#e9e9e9}.gb .gfr{stroke:#8a8a8a;stroke-width:4}.gb .gnut{stroke:#111;stroke-width:7}.gb .gst{stroke:#3a3a3a}.gb .gin{fill:#c2c2c2}
 .gb .gnum{font:500 11px Archivo,sans-serif;fill:#222;text-anchor:middle}
 .gb .hit{fill:transparent;cursor:pointer}
-.gb .gmk{fill:#1d4ed8;opacity:.14;stroke:#1d4ed8;stroke-width:1}.gb .gmkt{font:700 10px Archivo,sans-serif;fill:#1d4ed8;text-anchor:middle;dominant-baseline:central}
+.gb .gmkt{font:700 10px Archivo,sans-serif;text-anchor:middle;dominant-baseline:central}
 .gcard .sub{margin:-4px 0 10px;color:var(--mut);font-size:14px}
 .dot.g circle{fill:#111;stroke:none}.dot.g text{fill:#fff;font:700 9.5px Archivo,sans-serif}
 .dot.g.gr circle{fill:#e3201b}.dot.g.gbl circle{fill:#1d4ed8}
@@ -541,23 +541,27 @@ if(!ps.length)return[{t:`${nm} (whole neck)`,d:wholeDots(sc),whole:1}];
 if(ps.length===5){const SNM=['low E','A','D','G','B','high E'],mv=d=>{const lo=Math.min(...d.map(q=>q.f)),hi=Math.max(...d.map(q=>q.f));return lo===0&&hi+12<=FR?d.map(q=>({s:q.s,f:q.f+12})):d};
 const where=d=>{const lo=Math.min(...d.map(q=>q.f)),hi=Math.max(...d.map(q=>q.f)),o=[[lo,hi]];if(lo-12>=0)o.unshift([lo-12,hi-12]);if(hi+12<=FR)o.push([lo+12,hi+12]);return o};
 const sh=ps.map((b,k)=>{const d=mv(b),rs=[0,1,2,3,4,5].find(st=>{const fs=d.filter(q=>q.s===st).map(q=>q.f);return fs.length&&pc(OPEN[st]+Math.min(...fs)-S.key)===0})??[0,1,2,3,4,5].find(st=>d.some(q=>q.s===st&&pc(OPEN[st]+q.f-S.key)===0));return{k,d,rs,w:where(d)}});
-out.push({t:`All 5 shapes of the ${nm} across the neck`,d:wholeDots(sc),whole:1,marks:sh.flatMap(x=>x.w.map(([a,b])=>({a,b,l:String(x.k+1)})))});
-sh.forEach(x=>out.push({t:`Shape ${x.k+1} · ${nm} (${SNM[x.rs].replace('low ','').replace('high ','')} root)`,sub:`Found at frets ${x.w.map(([a,b])=>a+'–'+b).join(', and again at ')} · root on the ${SNM[x.rs]} string`,d:x.d,keep:1}));
-out.push({t:`Extended ${nm} (E root)`,sub:'Joins shapes 5, 1 and 2 into one run up the neck',d:pathShape(sc,4,[1,3,5])},{t:`Extended ${nm} (A root)`,sub:'Joins shapes 3, 4 and 5 into one run up the neck',d:pathShape(sc,2,[2,4])})}
+out.push({t:`All 5 shapes of the ${nm} across the neck`,sub:'Each colour is one shape. Where colours overlap, the shapes share those notes: that’s where one shape runs into the next. Each shape repeats 12 frets higher.',d:wholeDots(sc),whole:1,marks:sh.flatMap(x=>x.w.map(([a,b])=>({a,b,i:x.k,l:'Shape '+(x.k+1)})))});
+sh.forEach(x=>out.push({t:`Shape ${x.k+1} · ${nm} (${SNM[x.rs].replace('low ','').replace('high ','')} root)`,sub:`Found at frets ${x.w.map(([a,b])=>a+'–'+b).join(', and again at ')} · root on the ${SNM[x.rs]} string`,d:x.d,keep:1,ci:x.k,reps:x.w}));
+out.push({t:`Extended ${nm} (E root)`,sub:'Joins shapes 5, 1 and 2 into one run up the neck',d:pathShape(sc,4,[1,3,5]),ext:1},{t:`Extended ${nm} (A root)`,sub:'Joins shapes 3, 4 and 5 into one run up the neck',d:pathShape(sc,2,[2,4]),ext:1})}
 else out.push({t:`${nm} (E root)`,d:boxWin(sc,0)},{t:`${nm} (A root)`,d:boxWin(sc,1)});
 return out.filter(x=>x.d&&x.d.length).map(x=>{let d=x.d.map(q=>({s:q.s,f:q.f}));const lo=Math.min(...d.map(q=>q.f)),hi=Math.max(...d.map(q=>q.f));if(!x.whole&&!x.keep&&lo===0&&hi+12<=FR)d=d.map(q=>({s:q.s,f:q.f+12}));return{...x,d:d.filter(q=>q.f>=0&&q.f<=FR)}})}
-function gboard(el,dots,a,b,marks){const n=b-Math.max(a,1)+1,fw=46,ox=a===0?34:16,W=ox+n*fw+12,top=marks?54:14,sy=22,H=top+sy*5+30,X=x=>S.left?W-x:x,f1=Math.max(a,1);
-const fxg=f=>f===0?ox-17:ox+(f-f1+.5)*fw,syg=s=>top+(5-s)*sy;
-let h=`<svg class="gb" viewBox="0 0 ${W} ${H}" style="min-width:${Math.round(W*.82)}px" role="img" aria-label="Scale diagram, frets ${a} to ${b}"><rect class="gbg" x="${S.left?W-ox-n*fw:ox}" y="${top}" width="${n*fw}" height="${sy*5}"/>`;
+const SHC=['#fcd34d','#86efac','#93c5fd','#f9a8d4','#c4b5fd','#d4d4d8'],SHT=['#92400e','#166534','#1e40af','#9d174d','#5b21b6','#3f3f46'];
+function gboard(el,dots,a,b,marks){const f1=Math.max(a,1),xr=f=>1-Math.pow(2,-f/12),minW=32,k=minW/(xr(b)-xr(b-1)),ox=a===0?36:16,nw=k*(xr(b)-xr(f1-1)),W=ox+nw+12,top=marks?58:14,sy=22,H=top+sy*5+30,X=x=>S.left?W-x:x;
+const fl=f=>ox+k*(xr(f)-xr(f1-1)),fxg=f=>f===0?ox-18:(fl(f-1)+fl(f))/2,syg=s=>top+(5-s)*sy;
+let h=`<svg class="gb" viewBox="0 0 ${W} ${H}" style="min-width:${Math.round(W*.82)}px" role="img" aria-label="Guitar neck with real fret spacing, frets ${a} to ${b}"><rect class="gbg" x="${S.left?W-ox-nw:ox}" y="${top}" width="${nw}" height="${sy*5}"/>`;
+if(marks){marks.forEach(m=>{const x1=X(m.a===0?ox-34:fl(Math.max(m.a,f1)-1)),x2=X(fl(Math.min(m.b,b))),l=Math.min(x1,x2),r=Math.max(x1,x2);h+=`<rect x="${l}" y="${top-3}" width="${r-l}" height="${sy*5+6}" fill="${SHC[m.i%6]}" fill-opacity=".55" style="mix-blend-mode:multiply" rx="4"/>`});
+const rows=[];marks.slice().sort((p,q)=>p.a-q.a).forEach(m=>{const x1=X(m.a===0?ox-34:fl(Math.max(m.a,f1)-1)+2),x2=X(fl(Math.min(m.b,b))-2),l=Math.min(x1,x2),r=Math.max(x1,x2);let row=0;while(rows[row]!=null&&rows[row]>l-4)row++;rows[row]=r;const y=6+row*18;
+h+=`<rect x="${l}" y="${y}" width="${r-l}" height="15" rx="7.5" fill="${SHC[m.i%6]}"/><text class="gmkt" x="${(l+r)/2}" y="${y+7.5}" fill="${SHT[m.i%6]}">${m.l}</text>`})}
 [3,5,7,9,15,17,19,21].forEach(f=>{if(f>=f1&&f<=b)h+=`<circle class="gin" cx="${X(fxg(f))}" cy="${top+sy*2.5}" r="5"/>`});
 [12,24].forEach(f=>{if(f>=f1&&f<=b)h+=`<circle class="gin" cx="${X(fxg(f))}" cy="${top+sy*1.5}" r="5"/><circle class="gin" cx="${X(fxg(f))}" cy="${top+sy*3.5}" r="5"/>`});
-for(let i=0;i<=n;i++){const x=X(ox+i*fw);h+=`<line class="${i===0&&f1===1?'gnut':'gfr'}" x1="${x}" x2="${x}" y1="${top}" y2="${top+sy*5}"/>`}
-for(let s=0;s<6;s++)h+=`<line class="gst" x1="${X(a===0?ox-30:ox)}" x2="${X(ox+n*fw)}" y1="${syg(s)}" y2="${syg(s)}" stroke-width="${(.9+(5-s)*.25).toFixed(2)}"/>`;
+for(let f=f1-1;f<=b;f++){const x=X(fl(f));h+=`<line class="${f===0?'gnut':'gfr'}" x1="${x}" x2="${x}" y1="${top}" y2="${top+sy*5}"/>`}
+for(let s=0;s<6;s++)h+=`<line class="gst" x1="${X(a===0?ox-34:ox)}" x2="${X(ox+nw)}" y1="${syg(s)}" y2="${syg(s)}" stroke-width="${(.9+(5-s)*.25).toFixed(2)}"/>`;
 [3,5,7,9,12,15,17,19,21,24].forEach(f=>{if(f>=f1&&f<=b)h+=`<text class="gnum" x="${X(fxg(f))}" y="${H-8}">${f}fr.</text>`});
-if(marks)marks.sort((p,q)=>p.a-q.a).forEach((m,i)=>{const y=i%2?32:12,x1=X(m.a===0?ox-28:ox+(m.a-f1)*fw+3),x2=X(ox+(m.b-f1+1)*fw-3),l=Math.min(x1,x2),r=Math.max(x1,x2);h+=`<rect class="gmk" x="${l}" y="${y}" width="${r-l}" height="16" rx="8"/><text class="gmkt" x="${(l+r)/2}" y="${y+8}">Shape ${m.l}</text>`});
-for(let s=0;s<6;s++)for(let f=a;f<=b;f++)h+=`<rect class="hit" data-s="${s}" data-f="${f}" x="${X(fxg(f))-(f?fw/2:14)}" y="${syg(s)-sy/2}" width="${f?fw:28}" height="${sy}"/>`;
+for(let s=0;s<6;s++)for(let f=a;f<=b;f++){const x1=f?fl(f-1):ox-34,x2=f?fl(f):ox,l=Math.min(X(x1),X(x2));h+=`<rect class="hit" data-s="${s}" data-f="${f}" x="${l}" y="${syg(s)-sy/2}" width="${Math.abs(x2-x1)}" height="${sy}"/>`}
 dots.forEach(d=>{if(d.f<a||d.f>b)return;const x=X(fxg(d.f)),y=syg(d.s);h+=`<g class="dot g ${d.c||''}" data-k="${d.s}-${d.f}"><circle cx="${x}" cy="${y}" r="10"/><text x="${x}" y="${y}">${d.l}</text></g>`});
-el.innerHTML=h+'</svg>';el.onclick=e=>{const r=e.target.closest('.hit');if(!r)return;const s=+r.dataset.s,f=+r.dataset.f;pluck(OPEN[s]+f,ac().currentTime+.01,{s});flash(el,s,f,300)}}
+el.innerHTML=h+'</svg>';el._fx=f=>X(fxg(f))/W;el.onclick=e=>{const r=e.target.closest('.hit');if(!r)return;const s=+r.dataset.s,f=+r.dataset.f;pluck(OPEN[s]+f,ac().currentTime+.01,{s});flash(el,s,f,300)}}
+function gfocus(el,lo,hi){const bx=el.parentElement,svg=el.querySelector('svg');if(!bx||!svg||!el._fx)return;requestAnimationFrame(()=>{const w=svg.clientWidth,a=el._fx(lo)*w,b=el._fx(hi)*w;bx.scrollLeft=Math.max(0,(a+b)/2-bx.clientWidth/2)})}
 let GS=[];
 function shapeLick(sh,sc){const seen=new Set(),seq=sh.d.map(d=>({...d,m:OPEN[d.s]+d.f})).sort((x,y)=>x.m-y.m||x.s-y.s).filter(d=>!seen.has(d.m)&&seen.add(d.m));if(!seq.length)return null;
 const notes=seq.map(n=>({s:n.s,f:n.f,d:.5}));for(let i=seq.length-2;i>=0;i--)notes.push({s:seq[i].s,f:seq[i].f,d:i===0?1.5:.5,tech:i===0?'v':''});
@@ -566,9 +570,10 @@ function renderScales(){const sc=curScale(),mn=isMinor(sc.iv);$('#scSel').value=
 $('#scT').textContent=`${nn(S.key,mn)} ${sc.name}`;$('#scD').textContent=sc.desc;
 chips($('#scLab'),[['int','Intervals'],['note','Notes']],S.lab,v=>{S.lab=v;save();renderScales()});
 GS=guideShapes(sc);
-$('#scCards').innerHTML=GS.map((sh,i)=>`<article class="gcard"><h3>${sh.t}</h3>${sh.sub?`<p class="sub">${sh.sub}</p>`:''}<div class="boardbox gbox"><div id="gb${i}"></div></div><div class="tabbox" id="gt${i}" style="margin-top:8px"></div><div class="ctl"><button class="btn" type="button" data-play="${i}">Play</button></div></article>`).join('');
-GS.forEach((sh,i)=>{const fs=sh.d.map(d=>d.f),lo=Math.min(...fs),hi=Math.max(...fs);let a=sh.whole?0:Math.max(0,lo-2),b=sh.whole?FR:Math.min(FR,Math.max(hi+2,a+11));if(!sh.whole&&b-a<11)a=Math.max(0,b-11);
-gboard($('#gb'+i),sh.d.map(d=>{const iv=pc(OPEN[d.s]+d.f-S.key);return{...d,l:S.lab==='int'?glab(sc,iv):nn(OPEN[d.s]+d.f,mn),c:iv===0?'gr':sc.blue===iv?'gbl':''}}),a,b,sh.marks);
+$('#scCards').innerHTML=GS.map((sh,i)=>`<article class="gcard"${sh.ci!=null?` style="border-left:6px solid ${SHC[sh.ci]}"`:''}><h3>${sh.t}</h3>${sh.sub?`<p class="sub">${sh.sub}</p>`:''}<div class="boardbox gbox"><div id="gb${i}"></div></div><div class="tabbox" id="gt${i}" style="margin-top:8px"></div><div class="ctl"><button class="btn" type="button" data-play="${i}">Play</button></div></article>`).join('');
+GS.forEach((sh,i)=>{const fs=sh.d.map(d=>d.f),lo=Math.min(...fs),hi=Math.max(...fs);let disp=sh.d,marks=sh.marks;
+if(!sh.whole){const z=[-24,-12,0,12,24].filter(q=>lo+q>=0&&hi+q<=FR),ci=sh.ci??5,lab=sh.ci!=null?'Shape '+(sh.ci+1):sh.ext?'Extended':'This shape';disp=z.flatMap(q=>sh.d.map(d=>({s:d.s,f:d.f+q})));marks=z.map(q=>({a:lo+q,b:hi+q,i:ci,l:q?lab+(q>0?' · octave up':' · octave down'):lab}))}
+gboard($('#gb'+i),disp.map(d=>{const iv=pc(OPEN[d.s]+d.f-S.key);return{...d,l:S.lab==='int'?glab(sc,iv):nn(OPEN[d.s]+d.f,mn),c:iv===0?'gr':sc.blue===iv?'gbl':''}}),0,FR,marks);if(!sh.whole)gfocus($('#gb'+i),lo,hi);
 sh.L=sh.whole&&sh.marks?null:shapeLick(sh,sc);$('#gt'+i).innerHTML=sh.L?tabSvg(sh.L,'gc'+i):'';if(!sh.L){$('#gt'+i).hidden=true;const pb=document.querySelector(`[data-play="${i}"]`);if(pb)pb.closest('.ctl').hidden=true}});
 facts($('#scF'),[['Formula',sc.iv.map(i=>glab(sc,i)).join(' ')],['Notes',sc.iv.map(i=>nn(S.key+i,mn)).join(' ')],sc.id==='mpent'||sc.id==='minor'?['Relative major',nn(S.key+3,mn)]:sc.id==='Mpent'||sc.id==='major'?['Relative minor',nn(S.key+9)]:['Notes in the scale',sc.iv.length]]);
 }
