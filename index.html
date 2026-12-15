@@ -112,7 +112,7 @@ input[type=range]{width:170px;accent-color:var(--acc);min-height:30px}
 .gocc{margin-top:8px}.gocl{margin:0 0 4px;font-size:13px;font-weight:600;color:var(--mut)}
 .gcard .boardbox{overflow:hidden}
 .tabfit{background:#fff;border-radius:12px;padding:4px 2px}.tabfit svg{width:100%;height:auto;display:block}.tabfit .cur{display:none}
-.gsrow{padding:8px 0 4px;border-top:1px solid #e5e7eb;cursor:pointer}.gsrow:first-child{border-top:0}.gshd{display:flex;align-items:center;gap:8px;margin-bottom:3px}.gspill{font:700 12px Archivo,sans-serif;padding:2px 10px;border-radius:999px}.gsfr{font-size:12px;color:var(--mut);font-weight:600}.gstrip{display:block;width:100%;height:auto;background:#fff;border-radius:8px}.gstrip .gnum{font:600 8px Archivo,sans-serif;fill:#64748b;text-anchor:middle}.gtab{margin-top:4px}.gohd{display:flex;align-items:center;gap:8px}.gohd .gocl,.gohd h3{flex:1}.gohd h3{margin:0}.gobtn{padding:5px 14px;font-size:13px;margin-bottom:4px}.gbar{fill:#111}.ghbar{fill:#fcd34d;opacity:.75}.ghd{fill:#fde68a}.ghx{fill:none;stroke:#b45309;stroke-width:1.6}.gsn{font:700 12px Archivo,sans-serif;fill:#555;text-anchor:middle;dominant-baseline:central}.ginfo p{margin:6px 0;line-height:1.45}.ginfo details{margin-top:6px}.ginfo summary{font-weight:700;cursor:pointer;color:var(--acc)}.tset .gcard{margin-top:10px}.tset>.gcard:first-child{margin-top:22px}.gshd{flex-wrap:wrap}.gstrip .gsx{font:700 9px Archivo,sans-serif;fill:#475569;text-anchor:middle;dominant-baseline:central}.dot.g.op circle{fill:#fff;stroke:#111;stroke-width:2}.dot.g.op text{fill:#111}.dot.g.op.gr circle{fill:#fff;stroke:#e3201b}.dot.g.op.gr text{fill:#e3201b}.dot.g.op.gbl circle{fill:#fff;stroke:#1d4ed8}.dot.g.op.gbl text{fill:#1d4ed8}
+.gsrow{padding:8px 0 4px;border-top:1px solid #e5e7eb;cursor:pointer}.gsrow:first-child{border-top:0}.gshd{display:flex;align-items:center;gap:8px;margin-bottom:3px}.gspill{font:700 12px Archivo,sans-serif;padding:2px 10px;border-radius:999px}.gsfr{font-size:12px;color:var(--mut);font-weight:600}.gstrip{display:block;width:100%;height:auto;background:#fff;border-radius:8px}.gstrip .gnum{font:600 8px Archivo,sans-serif;fill:#64748b;text-anchor:middle}.gtab{margin-top:4px}.gohd{display:flex;align-items:center;gap:8px}.gohd .gocl,.gohd h3{flex:1}.gohd h3{margin:0}.gobtn{padding:5px 14px;font-size:13px;margin-bottom:4px}.gbar{fill:#111}.qzset{margin:10px 0}.dot.g.gok circle{fill:#14b8a6}.dot.g.gbad circle{fill:#e3201b;stroke:#fff;stroke-width:2}#qzBd .gnum{font-size:13px}.qzset h3{margin:0 0 4px}.qzbtns{display:flex;gap:8px;flex-basis:100%}#qzMsg{flex-basis:100%}.btn.ghost{background:var(--card);color:var(--ink);border:1px solid #d6d3d1}.ghbar{fill:#fcd34d;opacity:.75}.ghd{fill:#fde68a}.ghx{fill:none;stroke:#b45309;stroke-width:1.6}.gsn{font:700 12px Archivo,sans-serif;fill:#555;text-anchor:middle;dominant-baseline:central}.ginfo p{margin:6px 0;line-height:1.45}.ginfo details{margin-top:6px}.ginfo summary{font-weight:700;cursor:pointer;color:var(--acc)}.tset .gcard{margin-top:10px}.tset>.gcard:first-child{margin-top:22px}.gshd{flex-wrap:wrap}.gstrip .gsx{font:700 9px Archivo,sans-serif;fill:#475569;text-anchor:middle;dominant-baseline:central}.dot.g.op circle{fill:#fff;stroke:#111;stroke-width:2}.dot.g.op text{fill:#111}.dot.g.op.gr circle{fill:#fff;stroke:#e3201b}.dot.g.op.gr text{fill:#e3201b}.dot.g.op.gbl circle{fill:#fff;stroke:#1d4ed8}.dot.g.op.gbl text{fill:#1d4ed8}
 .gmute{font:700 15px Archivo,sans-serif;fill:#555;text-anchor:middle;dominant-baseline:central}
 .gmap{display:block;width:100%;height:auto;background:#fff;border-radius:12px}.gmap .gml{font:700 11px Archivo,sans-serif;fill:#222;dominant-baseline:central}
 .gmap .gmb{font:700 10px Archivo,sans-serif;text-anchor:middle;dominant-baseline:central}.gmap .gnum{font:500 10px Archivo,sans-serif;fill:#444;text-anchor:middle}.gmrow{cursor:pointer}
@@ -142,14 +142,19 @@ input[type=range]{width:170px;accent-color:var(--acc);min-height:30px}
 <div class="ctl">
 <div class="f">Show<div class="chips" id="fbShow"></div></div>
 <label class="f" id="fbNoteW">Note <select id="fbNote"></select></label>
-<button class="btn" id="qzGo" type="button">Start note quiz</button>
 </div>
+<div class="gcard qzset"><h3>Note quiz</h3>
+<div class="ctl"><div class="f">Game<div class="chips" id="qzMode"></div></div>
+<div class="f" id="qzRW">Area<div class="chips" id="qzR"></div></div>
+<label class="f">Note <select id="qzN"></select></label>
+<button class="btn" id="qzGo" type="button">Start</button></div></div>
 <div class="quiz" id="qz" hidden>
-<div><small>Tap a</small><span class="big" id="qzT"></span></div>
-<div><small>Right</small><b id="qzOk">0</b></div><div><small>Wrong</small><b id="qzBad">0</b></div><div><small>Streak</small><b id="qzSt">0</b></div>
+<div><small id="qzL">Tap a</small><span class="big" id="qzT"></span></div>
+<div id="qzA1"><small>Right</small><b id="qzOk">0</b></div><div><small>Wrong</small><b id="qzBad">0</b></div><div id="qzA3"><small>Streak</small><b id="qzSt">0</b></div>
 <div id="qzMsg"></div>
+<div class="qzbtns" id="qzBt" hidden><button class="btn ghost" id="qzHint" type="button">Hint</button><button class="btn" id="qzNext" type="button">Next note</button></div>
 </div>
-<div class="boardbox"><div id="fbBd"></div></div>
+<div class="boardbox"><div id="fbBd"></div></div><div id="qzBd" hidden></div>
 <p class="tap"></p>
 </div></section>
 
@@ -478,7 +483,7 @@ out.push({t:`Extended ${nm} (E root)`,sub:'Joins shapes 5, 1 and 2 into one run 
 else out.push({t:`${nm} (E root)`,d:boxWin(sc,0)},{t:`${nm} (A root)`,d:boxWin(sc,1)});
 return out.filter(x=>x.d&&x.d.length).map(x=>{let d=x.d.map(q=>({s:q.s,f:q.f}));const lo=Math.min(...d.map(q=>q.f)),hi=Math.max(...d.map(q=>q.f));if(!x.whole&&!x.keep&&lo===0&&hi+12<=FR)d=d.map(q=>({s:q.s,f:q.f+12}));return{...x,d:d.filter(q=>q.f>=0&&q.f<=FR)}})}
 const SHC=['#fcd34d','#86efac','#93c5fd','#f9a8d4','#c4b5fd','#d4d4d8'],SHT=['#92400e','#166534','#1e40af','#9d174d','#5b21b6','#3f3f46'];
-function gboard(el,dots,a,b,marks,bar,st,gh){const[sl,sh]=st||[0,5],NS=sh-sl,nm=!!st,mu=dots.filter(d=>d.f<0),f1=Math.max(a,1),fw=44,ox=(a===0?36:16+(mu.length?14:0))+(nm?16:0),nw=fw*(b-f1+1),W=ox+nw+12,top=marks?58:14,sy=22,H=top+sy*NS+30,X=x=>S.left?W-x:x;
+function gboard(el,dots,a,b,marks,bar,st,gh,sy0){const[sl,sh]=st||[0,5],NS=sh-sl,nm=!!st,mu=dots.filter(d=>d.f<0),f1=Math.max(a,1),fw=44,ox=(a===0?36:16+(mu.length?14:0))+(nm?16:0),nw=fw*(b-f1+1),W=ox+nw+12,top=marks?58:14,sy=sy0||22,H=top+sy*NS+30,X=x=>S.left?W-x:x;
 const fl=f=>ox+fw*(f-f1+1),fxg=f=>f===0?ox-18:(fl(f-1)+fl(f))/2,syg=s=>top+(sh-s)*sy;
 let h=`<svg class="gb" viewBox="0 0 ${W} ${H}" role="img" aria-label="Scale diagram, frets ${a} to ${b}"><rect class="gbg" x="${S.left?W-ox-nw:ox}" y="${top}" width="${nw}" height="${sy*NS}"/>`;
 if(marks){marks.forEach(m=>{const x1=X(m.a===0?ox-34:fl(Math.max(m.a,f1)-1)),x2=X(fl(Math.min(m.b,b))),l=Math.min(x1,x2),r=Math.max(x1,x2);h+=`<rect x="${l}" y="${top-3}" width="${r-l}" height="${sy*NS+6}" fill="${SHC[m.i%6]}" fill-opacity=".55" style="mix-blend-mode:multiply" rx="4"/>`});
@@ -555,20 +560,43 @@ const w0=Math.max(0,r-40-1);for(let m=r;m<=r+24;m++){if(!sc.iv.includes(pc(m-S.k
 return seq}
 
 /* ---------- fretboard explorer ---------- */
-const Q={on:false,t:0,ok:0,bad:0,st:0,lock:false};
+const Q={on:false,t:0,ok:0,bad:0,st:0,lock:false,found:new Set(),tm:0,t0:0,done:false};
 function fbDots(){const o=[];if(S.fbShow==='none')return o;for(let s=0;s<6;s++)for(let f=0;f<=FR;f++){const p=pc(OPEN[s]+f);
 if(S.fbShow==='nat'&&SH[p].length>1)continue;if(S.fbShow==='one'&&p!==+S.fbNote)continue;o.push({s,f,l:nn(p),c:p===S.key?'r':'x'})}return o}
+const qzAll=()=>S.qzMode!=='one',qzMax=()=>S.qzR==='all'?FR:12,qzSpots=t=>{const o=[];for(let s=0;s<6;s++)for(let f=0;f<=qzMax();f++)if(pc(OPEN[s]+f)===t)o.push(s+'-'+f);return o};
+const mmss=ms=>{const x=Math.round(ms/1000);return Math.floor(x/60)+':'+String(x%60).padStart(2,'0')};
 function renderFb(){
 chips($('#fbShow'),[['all','All notes'],['nat','Naturals'],['one','One note'],['none','Blank']],S.fbShow,v=>{S.fbShow=v;save();renderFb()});
+chips($('#qzMode'),[['all','Find them all'],['one','Quick hits']],qzAll()?'all':'one',v=>{S.qzMode=v;save();if(Q.on)qzStop();renderFb()});
+chips($('#qzR'),[['12','Frets 0–12'],['all',`Whole neck (0–${FR})`]],S.qzR==='all'?'all':'12',v=>{S.qzR=v;save();if(Q.on&&qzAll())quizNext(Q.t)});$('#qzRW').hidden=!qzAll();
+const qn=$('#qzN');if(!qn.options.length)qn.innerHTML='<option value="r">Random</option>'+SH.map((n,i)=>`<option value="${i}">${both(i)}</option>`).join('');qn.value=S.qzN??'r';
 $('#fbNoteW').hidden=S.fbShow!=='one';$('#fbNote').value=S.fbNote;
-$('#qz').hidden=!Q.on;$('#qzGo').textContent=Q.on?'End quiz':'Start note quiz';
-if(Q.on)board($('#fbBd'),[],quizTap);else board($('#fbBd'),fbDots());
+$('#qz').hidden=!Q.on;$('#qzGo').textContent=Q.on?'End quiz':'Start';$('#qzBt').hidden=!(Q.on&&qzAll());$('#qzA1').hidden=$('#qzA3').hidden=false;
+$('#fbBd').parentElement.hidden=Q.on;$('#qzBd').hidden=!Q.on;if(Q.on)qzDraw();else board($('#fbBd'),fbDots());
 }
-function quizNext(){let t;do{t=Math.floor(Math.random()*12)}while(t===Q.t);Q.t=t;Q.lock=false;$('#qzT').textContent=both(t);$('#qzMsg').textContent='';board($('#fbBd'),[],quizTap)}
+function qzStop(){Q.on=false;clearInterval(Q.tm)}
+function qzPick(prev){const n=$('#qzN').value;if(n!=='r')return+n;let t;do{t=Math.floor(Math.random()*12)}while(t===prev);return t}
+function qzShow(d){const rg=qzAll()&&qzMax()===12?[[0,12]]:[[0,11],[12,FR]],C={r:'gr',t:'gok',bad:'gbad'};const el=$('#qzBd');
+el.innerHTML=rg.map((r,i)=>`<div class="gocc">${rg.length>1?`<p class="gocl">Frets ${r[0]}–${r[1]}</p>`:''}<div class="boardbox gbox"><div id="qzb${i}"></div></div></div>`).join('');
+rg.forEach(([a,b],i)=>{const bx=$('#qzb'+i);gboard(bx,d.map(x=>({...x,c:C[x.c]||x.c})),a,b,null,null,[0,5],null,40);bx.onclick=e=>{const h=e.target.closest('.hit');if(h)quizTap(bx,+h.dataset.s,+h.dataset.f)}})}
+function qzDraw(flash){const d=[];if(qzAll()){Q.found.forEach(k=>{const[s,f]=k.split('-').map(Number);d.push({s,f,l:'✓',c:'t'})});if(flash)d.push(flash)}else if(flash)d.push(flash);qzShow(d)}
+function qzHud(){if(!qzAll())return;const n=qzSpots(Q.t).length;$('#qzL').textContent='Find every';$('#qzOk').textContent=Q.found.size+' / '+n;$('#qzBad').textContent=Q.bad;$('#qzSt').textContent=mmss((Q.done?Q.end:performance.now())-Q.t0);
+$$('#qzA1 small')[0].textContent='Found';$$('#qzA3 small')[0].textContent='Time'}
+function quizNext(prev){Q.t=qzPick(prev);Q.lock=false;Q.found=new Set();Q.bad=0;Q.done=false;Q.t0=performance.now();clearInterval(Q.tm);$('#qzT').textContent=both(Q.t);
+if(qzAll()){$('#qzMsg').textContent=`Tap every ${both(Q.t)} from fret 0 to ${qzMax()}, on all six strings.`;Q.tm=setInterval(qzHud,500);qzHud()}else{$('#qzL').textContent='Tap a';$$('#qzA1 small')[0].textContent='Right';$$('#qzA3 small')[0].textContent='Streak';$('#qzMsg').textContent='';quizScore()}
+qzDraw()}
 function quizScore(){$('#qzOk').textContent=Q.ok;$('#qzBad').textContent=Q.bad;$('#qzSt').textContent=Q.st}
-function quizTap(el,s,f){if(Q.lock)return;const m=OPEN[s]+f;pluck(m,ac().currentTime+.01);
-if(pc(m)===Q.t){Q.ok++;Q.st++;Q.lock=true;const d=[];for(let a=0;a<6;a++)for(let b=0;b<=FR;b++)if(pc(OPEN[a]+b)===Q.t)d.push({s:a,f:b,l:SH[Q.t],c:a===s&&b===f?'r':'t'});board(el,d,quizTap);$('#qzMsg').textContent='Yes! Here are all of them.';setTimeout(quizNext,1300)}
-else{Q.bad++;Q.st=0;board(el,[{s,f,l:SH[pc(m)],c:'bad'}],quizTap);$('#qzMsg').textContent=`That's ${both(pc(m))}.`}
+function quizTap(el,s,f){const m=OPEN[s]+f;pluck(m,ac().currentTime+.01,{s});
+if(qzAll()){if(Q.done)return;const k=s+'-'+f;if(Q.found.has(k))return;
+if(pc(m)===Q.t){if(f>qzMax()){$('#qzMsg').textContent=`Right note, but stay within frets 0–${qzMax()} (or pick Whole neck).`;return}
+Q.found.add(k);const n=qzSpots(Q.t).length;if(Q.found.size>=n){Q.done=true;Q.end=performance.now();clearInterval(Q.tm);const tm=Q.end-Q.t0,bk=Q.t+'|'+qzMax(),B=S.qzBest=S.qzBest||{},nb=!B[bk]||tm<B[bk].t||(tm===B[bk].t&&Q.bad<B[bk].m);if(nb){B[bk]={t:tm,m:Q.bad};save()}
+$('#qzMsg').innerHTML=`<b>All ${n} found</b> in ${mmss(tm)} with ${Q.bad} wrong tap${Q.bad===1?'':'s'}.${nb?' New best!':` Best: ${mmss(B[bk].t)}, ${B[bk].m} wrong.`}`;
+const d=qzSpots(Q.t).map(x=>{const[a,b]=x.split('-').map(Number);return{s:a,f:b,l:SH[Q.t],c:'t'}});qzShow(d)}else{$('#qzMsg').textContent=`${n-Q.found.size} to go.`;qzDraw()}}
+else{Q.bad++;$('#qzMsg').textContent=`That's ${both(pc(m))}. Keep looking for ${both(Q.t)}.`;qzDraw({s,f,l:SH[pc(m)],c:'bad'});setTimeout(()=>{if(Q.on&&!Q.done)qzDraw()},700)}
+qzHud();return}
+if(Q.lock)return;
+if(pc(m)===Q.t){Q.ok++;Q.st++;Q.lock=true;const d=[];for(let a=0;a<6;a++)for(let b=0;b<=FR;b++)if(pc(OPEN[a]+b)===Q.t)d.push({s:a,f:b,l:SH[Q.t],c:a===s&&b===f?'r':'t'});qzShow(d);$('#qzMsg').textContent='Yes! Here are all of them.';setTimeout(()=>quizNext(Q.t),1300)}
+else{Q.bad++;Q.st=0;qzShow([{s,f,l:SH[pc(m)],c:'bad'}]);$('#qzMsg').textContent=`That's ${both(pc(m))}.`}
 quizScore()}
 
 /* ---------- chords ---------- */
@@ -787,7 +815,10 @@ const hand=()=>chips($('#hand'),[[0,'Right hand'],[1,'Left hand']],S.left?1:0,v=
 $('#key').innerHTML=SH.map((n,i)=>`<option value="${i}">${both(i)}</option>`).join('');$('#key').value=S.key;
 $('#fbNote').innerHTML=SH.map((n,i)=>`<option value="${i}">${both(i)}</option>`).join('');
 $('#fbNote').onchange=e=>{S.fbNote=+e.target.value;save();renderFb()};
-$('#qzGo').onclick=()=>{Q.on=!Q.on;Q.ok=Q.bad=Q.st=0;quizScore();renderFb();if(Q.on)quizNext()};
+$('#qzGo').onclick=()=>{if(Q.on)qzStop();else Q.on=true;Q.ok=Q.bad=Q.st=0;quizScore();renderFb();if(Q.on){quizNext(-1);$('#qz').scrollIntoView({behavior:'smooth',block:'start'})}};
+$('#qzN').onchange=e=>{S.qzN=e.target.value;save();if(Q.on)quizNext(-1)};
+$('#qzNext').onclick=()=>quizNext(Q.t);
+$('#qzHint').onclick=()=>{if(!Q.on||Q.done)return;const left=qzSpots(Q.t).filter(k=>!Q.found.has(k));if(!left.length)return;const sN=+left[0].split('-')[0],n=left.filter(k=>+k.split('-')[0]===sN).length;Q.bad++;$('#qzMsg').textContent=`Hint: there ${n===1?'is one':'are '+n} left on the ${['low E','A','D','G','B','high E'][sN]} string. (Counts as a wrong tap.)`;qzHud()};
 const groups=[...new Set(SC.map(s=>s.grp))];
 $('#scSel').innerHTML=groups.map(g=>`<optgroup label="${g}">${SC.filter(s=>s.grp===g).map(s=>`<option value="${s.id}">${cap(s.name)}</option>`).join('')}</optgroup>`).join('');
 $('#scSel').onchange=e=>{S.scale=e.target.value;S.pos=0;save();stopAll();renderScales()};
