@@ -470,7 +470,10 @@ if(S.pos>0&&ps[S.pos-1])raw=ps[S.pos-1].d;else{raw=[];for(let s=0;s<6;s++)for(le
 return raw.map(d=>{const i=pc(OPEN[d.s]+d.f-S.key);return{...d,c:icls(sc,i)+(d.sl?' sl':''),l:S.lab==='int'?ilab(sc,i):nn(OPEN[d.s]+d.f,mn)}})}
 const GL={0:'R',1:'♭2',2:'2',3:'♭3',4:'Δ3',5:'p4',6:'♭5',7:'p5',8:'♭6',9:'6',10:'♭7',11:'Δ7'};
 const glab=(sc,i)=>(sc.lab&&sc.lab[i])||GL[i];
-function boxWin(sc,str){let r=pc(S.key-OPEN[str]);if(r<1)r+=12;const o=[],seen=new Set();for(let s=0;s<6;s++)for(let f=r-1;f<=r+2;f++){if(f<0||f>FR)continue;const m=OPEN[s]+f;if(sc.iv.includes(pc(m-S.key))&&!seen.has(m)){seen.add(m);o.push({s,f})}}return o}
+function boxWin(sc,str){let r=pc(S.key-OPEN[str]);if(r<1)r+=12;const lo=sc.iv.includes(3)?r:r-1,o=[],seen=new Set(),inS=m=>sc.iv.includes(pc(m-S.key));
+for(let s=0;s<6;s++)for(let f=lo;f<=lo+3;f++){if(f<0||f>FR)continue;const m=OPEN[s]+f;if(inS(m)&&!seen.has(m)){seen.add(m);o.push({s,f})}}
+if(o.length){const ms=[...seen],a=Math.min(...ms),b=Math.max(...ms);for(let m=a;m<=b;m++){if(!inS(m)||seen.has(m))continue;for(const f of(sc.iv.includes(3)?[lo-1,lo+4]:[lo+4,lo-1])){const s=[0,1,2,3,4,5].find(s=>OPEN[s]+f===m);if(s!=null&&f>=0&&f<=FR){seen.add(m);o.push({s,f});break}}}}
+return o.sort((x,y)=>x.s-y.s||x.f-y.f)}
 function wholeDots(sc){const o=[];for(let s=0;s<6;s++)for(let f=0;f<=FR;f++)if(sc.iv.includes(pc(OPEN[s]+f-S.key)))o.push({s,f});return o}
 function guideShapes(sc){const mn=isMinor(sc.iv),nm=`${nn(S.key,mn)} ${sc.name}`,ps=positions(sc),out=[];
 if(!ps.length)return[{t:`${nm} (whole neck)`,d:wholeDots(sc),whole:1}];
