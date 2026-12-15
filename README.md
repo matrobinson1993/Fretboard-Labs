@@ -9,9 +9,6 @@ An installable guitar practice app. It runs in the browser, installs to your pho
 - **Chords**: open and barre chord library with a chord-change trainer.
 - **Triads and arpeggios**: every inversion and shape, in any key.
 - **Keys**: the chords in any major or minor key, and common progressions to play along with.
-- **Jam**: pick a progression (or type your own) and the app writes a solo that targets the chord tones, with backing chords.
-- **Licks and riffs**: phrasing licks, 54 original riffs, a lick workshop with thousands of generated licks, and traditional public-domain tunes. Tap any tab symbol to learn what it means and how to play it.
-- **My tabs**: open your own Guitar Pro files (.gp3, .gp4, .gp5) and play them with a moving cursor, choose a track and section, loop and slow down. Tabs are stored only on your device.
 - **Tools**: metronome, tap tempo and a tuning reference.
 - Left-handed mode and 17 to 24 fret necks. Everything plays real recordings of the owner's clean electric guitar: every note from open to the 24th fret on all six strings (`tones/clean/`).
 
@@ -55,4 +52,4 @@ Edit `index.html` and push. When you change anything cached (`index.html` or the
 
 ## Credits
 
-The licks, riffs and generated exercises are original to this app. The traditional tunes are public-domain melodies arranged for guitar.
+The scale, chord and arpeggio exercises are original to this app.

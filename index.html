@@ -50,7 +50,7 @@ select{min-height:44px;font-size:16px;padding:6px 10px;border-radius:10px;border
 <header class="hero"><div class="wrap"><button class="btn" id="inst" type="button" hidden style="float:right;margin-left:12px">Install app</button><h1>Fretboard Lab</h1><p>Scales, chords, triads, arpeggios, keys and licks you can play. Tap any spot on the neck to hear it.</p></div></header>
 <nav class="bar"><div class="wrap">
 <div class="tabs scroll" id="tabs">
-<a href="#scales">Scales</a><a href="#fretboard">Fretboard</a><a href="#chords">Chords</a><a href="#triads">Triads</a><a href="#arpeggios">Arpeggios</a><a href="#keys">Keys</a><a href="#jam">Jam</a><a href="#licks">Licks</a><a href="#mytabs">My tabs</a><a href="#tools">Tools</a>
+<a href="#scales">Scales</a><a href="#fretboard">Fretboard</a><a href="#chords">Chords</a><a href="#triads">Triads</a><a href="#arpeggios">Arpeggios</a><a href="#keys">Keys</a><a href="#tools">Tools</a>
 </div>
 </div></nav>
 <div class="wrap set">
@@ -257,34 +257,7 @@ h3{font-size:24px;margin:36px 0 4px}
 .sheet .x{position:absolute;right:10px;top:10px;width:44px;height:44px;border-radius:50%;border:0;background:var(--card);font-size:22px;cursor:pointer}
 .sheet .ctx{color:var(--mut);font-size:14px}
 </style>
-<section class="view" id="licks" hidden><div class="wrap">
-<h2>Lick library</h2><p class="lead">Read the tab, hit play and follow the cursor. Slow it down, loop it, then bring it up to speed.</p>
-<div class="ctl"><div class="f">Collection<div class="chips" id="lkC"></div></div></div>
-<div class="ctl" id="lkPh" style="margin-top:0"><div class="f">Style<div class="chips" id="lkS"></div></div><div class="f">Technique<div class="chips" id="lkT"></div></div></div>
-<p class="lead" id="lkTr" style="margin-top:0">Public-domain melodies, centuries old, arranged as tab for this app. They’re great practice for reading tab and playing with feel. Use “Play in” to move them to another key.</p>
-<div class="ctl" id="lkRfW" style="margin-top:0"><div class="f">Riff style<div class="chips" id="lkRf"></div></div></div>
-<div id="lkWs"><p class="lead" style="margin-top:0">Original licks the app builds inside every pattern of seven scales, from two-bar ideas to four-bar question-and-answer phrases, in whatever key you pick at the top. Pattern 1 has the root on the low E string; each next pattern sits further up the neck. Each idea comes in a low and a high version. Phrases teach your fingers to move through a shape, loops build speed, and position shifts link one pattern to the next.</p>
-<div class="ctl"><div class="f">Scale<div class="chips" id="lkWS"></div></div></div><div class="ctl" style="margin-top:0"><div class="f">Pattern<div class="chips" id="lkWP"></div></div><div class="f">Type<div class="chips" id="lkWT"></div></div></div></div>
-<div class="lk">
-<div class="lkhead"><h3 id="lkN" style="margin:0"></h3><p class="tap" id="lkM" style="margin:4px 0 0"></p><p id="lkTip"></p></div>
-<div class="f">In this lick (tap one to learn it)<div class="chips" id="lkTech"></div></div>
-<div class="tabbox" id="lkTab"></div>
-<p class="key-note" style="margin-top:0">Tap any number or symbol in the tab to see what it means. Tab reads the same for left- and right-handed players: the top line is always the thinnest string.</p>
-<div class="ctl" style="margin:0">
-<button class="btn" id="lkGo" type="button">Play</button><button class="btn alt" id="lkNx" type="button">Next lick</button><button class="btn alt" id="lkRnd" type="button">Random</button>
-<div class="f">Tempo <b id="lkBv"></b><input type="range" id="lkB" min="30" max="180" value="80" aria-label="Lick tempo"></div>
-<div class="f">Speed<div class="chips" id="lkSp"></div></div>
-<div class="f" id="lkKw">Play in<div class="chips" id="lkK"></div></div><div class="f">Variation<div class="chips" id="lkV"></div></div>
-<label class="chk"><input type="checkbox" id="lkLoop" checked> Loop</label>
-<label class="chk"><input type="checkbox" id="lkMet"> Click</label>
-<button class="btn alt" id="lkSc" type="button">Open this scale</button>
-</div>
-<div class="boardbox"><div id="lkBd"></div></div>
-</div>
-<p class="key-note">All licks are original exercises written or generated for this app. To stretch any lick: change its rhythm, play it backwards, double the speed, move it to a new key, or add and remove slides and hammer-ons.</p>
-<h3 id="lkLh">All licks</h3>
-<div class="lklist" id="lkL"></div>
-</div></section>
+
 
 <style>
 .tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px;margin-top:18px}
@@ -304,51 +277,9 @@ h3{font-size:24px;margin:36px 0 4px}
 .chart button.on{background:var(--acc);color:#fff;border-color:var(--acc)}.chart button.on small{color:#fff}
 #jCustom{min-height:44px;font-size:16px;padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:var(--card);width:min(100%,320px)}
 </style>
-<section class="view" id="jam" hidden><div class="wrap">
-<h2 id="jT">Jam over chords</h2><p class="lead">Pick a chord progression and the app writes a solo for it. Notes on the strong beats land on the notes of the chord being played (chord tones), and the notes in between step toward the next target. Tap any note in the tab to see why it's there.</p>
-<div class="ctl">
-<label class="f">Progression <select id="jP"></select></label>
-<label class="f" id="jCw">Your chords (e.g. Am Dm E7 Am) <input id="jCustom" type="text" autocomplete="off" spellcheck="false"></label>
-</div>
-<div class="ctl" style="margin-top:0">
-<div class="f">Notes to use<div class="chips" id="jSnd"></div></div>
-<div class="f">Busyness<div class="chips" id="jDen"></div></div>
-<div class="f">Where on the neck<div class="chips" id="jPos"></div></div>
-<div class="f">Length<div class="chips" id="jRep"></div></div>
-</div>
-<div class="chart" id="jChart"></div>
-<p class="tap" id="jInfo" style="margin-top:0"></p>
-<div class="tabbox" id="jTab"></div>
-<div class="ctl">
-<button class="btn" id="jGo" type="button">Play</button>
-<button class="btn alt" id="jNew" type="button">New solo</button>
-<div class="f">Tempo <b id="jBv"></b><input type="range" id="jB" min="40" max="160" value="80" aria-label="Jam tempo"></div>
-<label class="chk"><input type="checkbox" id="jBack" checked> Backing chords</label>
-<label class="chk"><input type="checkbox" id="jSolo" checked> Solo</label>
-<label class="chk"><input type="checkbox" id="jLoop" checked> Loop</label>
-<label class="chk"><input type="checkbox" id="jMet"> Click</label>
-</div>
-<div class="boardbox"><div id="jBd"></div></div>
-<p class="key-note">The neck shows the notes you can use in this position: coloured dots are the current chord's tones (red root, teal 3rd, gold 5th and 7th), faded dots are the other scale notes. Every solo is generated fresh; press New solo for another.</p>
-</div></section>
 
-<section class="view" id="mytabs" hidden><div class="wrap">
-<h2 id="tbT">My tabs</h2><p class="lead">Open Guitar Pro files (.gp3, .gp4, .gp5) to play them with a moving cursor, loop a section and slow it down. Your tabs are saved only on this device and never leave it.</p>
-<div class="ctl"><label class="btn" for="tbF" style="display:inline-flex;align-items:center">Open a tab file</label><input type="file" id="tbF" accept=".gp3,.gp4,.gp5,.gtp" multiple hidden></div>
-<p class="tap" id="tbErr" role="alert"></p>
-<div id="tbView" hidden>
-<p class="tap" id="tbM" style="margin-top:0"></p>
-<p class="tap" id="tbHint" hidden style="background:var(--card);border-radius:12px;padding:8px 12px"></p>
-<div class="ctl"><label class="f">Track <select id="tbTr"></select></label><div class="f">Section<div class="chips" id="tbSec"></div></div></div>
-<div class="tabbox" id="tbTab"></div>
-<p class="key-note" style="margin-top:4px">Tap any note or symbol for an explanation.</p>
-<div class="ctl"><button class="btn" id="tbGo" type="button">Play</button>
-<div class="f">Speed <b id="tbSv"></b><input type="range" id="tbSp" min="25" max="125" step="5" value="100" aria-label="Playback speed"></div>
-<label class="chk"><input type="checkbox" id="tbLoop"> Loop</label><label class="chk"><input type="checkbox" id="tbRep" checked> Play repeats</label><label class="chk"><input type="checkbox" id="tbMet"> Click</label></div>
-<div class="boardbox"><div id="tbBd"></div></div>
-</div>
-<h3>Your library</h3><div class="lklist" id="tbLib"></div>
-</div></section>
+
+
 
 <section class="view" id="tools" hidden><div class="wrap">
 <h2>Practice tools</h2>
@@ -789,107 +720,6 @@ pc:{n:'Power chord',sym:'5',w:'A root note plus the note a fifth above it, somet
 ds:{n:'Double stop',sym:'⁵₅',w:'Two numbers stacked in the same spot are played at the same time.',h:'Fret both notes, often with one finger lying flat across both strings. Then strike both strings in one pick motion, or pinch them with your pick and middle finger.',y:'Two notes together sound fuller than one, like a mini chord. Double stops are a classic rock and roll and country sound.'}
 };
 const AMT={1:'½',2:'full',3:'1½'};
-const LICKS=[
-{n:'Bend, release, resolve',st:'Blues',k:'A minor pentatonic',key:9,sc:'mpent',bpm:80,tip:'Bend the G string at the 7th fret up a whole step, until it matches the pitch of the 9th fret.',t:'3:7b2:1 2:5:.5 1:5:.5 2:8:.5 2:5:.5 3:7:.5 3:5:.5 4:7v:2'},
-{n:'Bend and release cry',st:'Blues',k:'A minor pentatonic',key:9,sc:'mpent',bpm:72,tip:'Bend the B string at fret 8 up a whole step, hold it, then let it fall back. One pick stroke for the whole move.',t:'2:8B2:1.5 2:5:.5 3:7b2:.5 3:7r2:.5 3:5:.5 4:7v:2'},
-{n:'Slow-blues opener',st:'Blues',k:'A minor pentatonic',key:9,sc:'mpent',bpm:66,tip:'Wait through the rest, slide into the G string, bend it and let it fall. The space is part of the phrase.',t:'-:.5 3:7i:.5 3:7b2:1 3:7r2:.5 3:5:.5 4:7:.5 4:5:.5 5:7v:2'},
-{n:'Sing it out',st:'Blues',k:'A minor pentatonic',key:9,sc:'mpent',bpm:70,tip:'Few notes, lots of feel. Give the last note a slow, wide vibrato.',t:'1:8b2:1 1:8r2:.5 1:5:.5 2:8:.5 2:5:.5 1:5v:2.5'},
-{n:'Blue-note crawl',st:'Blues',k:'A blues scale',key:9,sc:'blues',bpm:85,tip:'The ♭5 on the A string, 6th fret, is a passing note. Keep it moving.',t:'5:5:.5 5:6:.5 5:7:.5 4:5:.5 4:7:.5 5:7:.5 5:5:.5 6:5v:2'},
-{n:'Double-stop shuffle',st:'Blues',k:'A minor pentatonic',key:9,sc:'mpent',bpm:100,tip:'Flatten your first finger across the B and E strings at fret 5 and slide in on the first hit. Then curl the G string up a half step.',t:'2:5i:0 1:5i:.5 2:5:0 1:5:.5 2:5:0 1:5:.5 2:5:0 1:5:.5 3:7b1:1 3:5:.5 4:7v:1.5'},
-{n:'Minor-to-major hammer',st:'Blues',k:'E blues scale',key:4,sc:'blues',bpm:92,tip:'Hammering from the ♭3 (G) to the major 3rd (G♯) is the classic blues rub between minor and major.',t:'4:0:.5 4:2h:.5 3:0:.5 3:1h:.25 3:2h:.25 3:0p:.5 4:2:.5 4:0:.5 5:2v:1.5'},
-{n:'Open-E blues descent',st:'Blues',k:'E blues scale',key:4,sc:'blues',bpm:90,tip:'Let the open strings ring into each other for a rootsy acoustic sound.',t:'3:0:.5 4:2:.5 4:0:.5 5:2:.5 5:1:.5 5:0:.5 6:3:.5 6:0v:2'},
-{n:'Slide up to box 2',st:'Rock',k:'A minor pentatonic',key:9,sc:'mpent',bpm:88,tip:'The slide on the G string carries you from box 1 into box 2. Finish with a bend on the high E.',t:'3:5:.5 3:7:.5 3:9s:.5 2:8:.5 2:10:.5 1:8:.5 1:10b2:1 1:8:.5 2:10v:1.5'},
-{n:'Raked bend',st:'Rock',k:'A minor pentatonic',key:9,sc:'mpent',bpm:84,tip:'Drag the pick across the muted strings in one motion, straight into the bend. The rake adds attack.',t:'4:7x:.125 3:7x:.125 2:8x:.125 1:8b2:1.125 1:5:.5 2:8:.5 2:5v:1.5'},
-{n:'Pull-off cascade',st:'Rock',k:'A minor pentatonic',key:9,sc:'mpent',bpm:80,tip:'Triplets: pick, then hammer or pull, then pick. Keep the pull-offs as loud as the picked notes.',t:'1:8:.333 1:5p:.333 2:8:.334 2:5:.333 2:8h:.333 2:5p:.334 3:7:.333 3:5:.333 3:7h:.334 3:5p:.333 4:7:.333 4:5:.334 5:7v:1.5'},
-{n:'Groups-of-three run',st:'Rock',k:'A minor pentatonic',key:9,sc:'mpent',bpm:90,tip:'Three notes per beat, stepping down one note each group. Use strict alternate picking.',t:'1:8:.333 1:5:.333 2:8:.334 1:5:.333 2:8:.333 2:5:.334 2:8:.333 2:5:.333 3:7:.334 2:5:.333 3:7:.333 3:5:.334 3:7:.333 3:5:.333 4:7v:1.5'},
-{n:'Hammer-pull trill',st:'Rock',k:'A minor pentatonic',key:9,sc:'mpent',bpm:85,tip:'Pick only the first note, then hammer on and pull off with your fretting hand.',t:'2:5:.25 2:8h:.25 2:5p:.25 2:8h:.25 2:5p:.25 2:8h:.25 2:5p:.25 3:7:.25 3:5:.5 3:7b2:1 4:7v:1.5'},
-{n:'Slide-down cascade',st:'Rock',k:'A Mixolydian',key:9,sc:'mixo',bpm:90,tip:'Each pair is one pick stroke: pick, then slide down two frets, working down the neck across the strings.',t:'1:12:.5 1:10s:.5 2:12:.5 2:10s:.5 3:11:.5 3:9s:.5 4:9:.5 4:7s:.5 5:7:.5 6:5v:1.5'},
-{n:'Major-pent bend climb',st:'Country',k:'A major pentatonic',key:9,sc:'Mpent',bpm:95,tip:'Bend the B (G string, 4th fret) up a whole step to C♯. It’s a classic country move.',t:'5:4:.5 4:2:.5 4:4:.5 3:2:.5 3:4b2:1 2:2:.5 2:5:.5 1:2:.5 1:5v:1.5'},
-{n:'Unison steel bend',st:'Country',k:'A major',key:9,sc:'major',bpm:76,tip:'Hold the B string at fret 5 while you bend the G string at fret 7 up to the same pitch: two strings merging like a pedal steel.',t:'3:4:.5 3:6:.5 3:7b2:0 2:5:1.5 2:7:.5 2:5:.5 3:6:.5 3:4:.5 4:7v:1.5'},
-{n:'Chicken pickin’',st:'Country',k:'A major',key:9,sc:'major',bpm:96,tip:'Mute straight after each note for that clucking sound. The x’s are the muted plucks.',t:'2:5:.25 2:5x:.25 2:7h:.25 2:5p:.25 3:6:.25 3:6x:.25 3:4:.25 4:7:.25 4:7x:.25 4:4:.25 4:7s:1.25'},
-{n:'Double-stop climb',st:'Country',k:'A major',key:9,sc:'major',bpm:80,tip:'Pinch the B and high E strings together, with pick and middle finger or two fingers.',t:'2:2i:0 1:2i:1 2:5:0 1:5:1 2:7:0 1:7:1 2:10:0 1:9v:1.5'},
-{n:'Open-position slide',st:'Country',k:'G major pentatonic',key:7,sc:'Mpent',bpm:100,tip:'Slide from the 2nd to the 4th fret on the G string without picking again.',t:'5:2:.5 4:0:.5 4:2:.5 3:0:.5 3:2:.25 3:4s:.75 2:3:.5 1:0:.5 1:3v:1.5'},
-{n:'Pedal-point riff',st:'Metal',k:'E natural minor',key:4,sc:'minor',bpm:100,tip:'Keep returning to the open low E. Palm-mute it and let the fretted notes ring.',t:'6:0m:.25 6:7:.25 6:0m:.25 6:5:.25 6:0m:.25 6:3:.25 6:0m:.25 6:2:.25 6:0m:.25 6:3:.25 6:0m:.25 6:5:.25 6:0m:.25 6:7:.25 6:0m:.25 6:8v:1'},
-{n:'Palm-muted gallop',st:'Metal',k:'E natural minor',key:4,sc:'minor',bpm:120,tip:'Gallop rhythm: one long, two short. Mute the low E and let the fretted notes ring out.',t:'6:0m:.5 6:0m:.25 6:0m:.25 6:3:.5 6:0m:.25 6:0m:.25 6:5:.5 6:0m:.25 6:0m:.25 6:3:.5 6:2:.5 6:0v:1'},
-{n:'Phrygian chug',st:'Metal',k:'E Phrygian',key:4,sc:'phrygian',bpm:110,tip:'The ♭2 at fret 1 is what makes this sound dark. Chug the open notes with your palm.',t:'6:0m:.25 6:0m:.25 6:1:.5 6:0m:.25 6:0m:.25 6:3:.5 6:0m:.25 6:0m:.25 6:1:.25 6:0m:.25 5:2v:1'},
-{n:'Neo-classical pull-offs',st:'Metal',k:'E harmonic minor',key:4,sc:'harm',bpm:80,tip:'Pick only the first note on each string; the other two are pull-offs. Start slowly and keep it even.',t:'1:12:.25 1:11p:.25 1:8p:.25 2:12:.25 2:10p:.25 2:8p:.25 3:11:.25 3:9p:.25 3:8p:.25 4:10:.25 4:9p:.25 4:7p:.25 5:7v:1.25'},
-{n:'Ghost-note groove',st:'Funk',k:'A Dorian',key:9,sc:'dorian',bpm:92,tip:'Keep your picking hand moving in steady sixteenths. The x’s are muted ghost notes between the real ones.',t:'5:7:.25 5:7x:.25 4:5:.25 4:7h:.25 4:7x:.25 4:7x:.25 3:5:.25 3:7h:.25 3:7x:.25 3:7x:.25 4:7:.25 4:5p:.25 5:7:.5 6:5v:1'},
-{n:'Dorian groove',st:'Funk',k:'A Dorian',key:9,sc:'dorian',bpm:95,tip:'The F♯ on the B string, 7th fret, is the Dorian flavour note. Lean on it.',t:'4:7:.5 4:9:.5 3:5:.5 3:7h:.5 2:7:.5 2:5:.5 3:7:.5 4:7v:1.5'},
-{n:'Mixolydian shuffle',st:'Funk',k:'A Mixolydian',key:9,sc:'mixo',bpm:90,tip:'Swing the eighths slightly. The G on the D string (♭7) gives it the dominant sound.',t:'5:4i:.5 4:2:.5 4:4:.5 4:5h:.5 4:7s:.5 3:6:.5 3:4:.5 4:7v:1.5'}
-];
-const RIFFS=[
-/* Hard rock */
-{n:'Open-E drive',st:'Hard rock',k:'E minor',key:4,sc:'mpent',bpm:120,tip:'Palm-mute the open E chugs and let the moving power chords ring. The contrast is the whole riff.',t:'P6@0m:.5 P6@0m:.5 P6@5:.5 P6@0m:.5 P6@0m:.5 P6@7:.5 P6@5:.5 P6@0m:.5 P6@0m:.5 P6@0m:.5 P6@3:.5 P6@5:.5 P6@3:1 P6@0v:1'},
-{n:'A-string gallop',st:'Hard rock',k:'A minor',key:9,sc:'mpent',bpm:110,tip:'Gallop rhythm: one eighth then two sixteenths. Keep your picking hand moving down-down-up.',t:'P5@0m:.5 P5@0m:.25 P5@0m:.25 P5@3:.5 P5@0m:.25 P5@0m:.25 P5@5:.5 P5@0m:.25 P5@0m:.25 P5@3:.5 P6@3:.5'},
-{n:'Stop-time stabs',st:'Hard rock',k:'A minor',key:9,sc:'mpent',bpm:104,tip:'The silences matter as much as the chords. Mute instantly by relaxing your fretting hand.',t:'P5@0:.5 -:.5 P5@0:.5 -:.5 P6@3:.5 P6@5:.5 -:.5 P5@0:1.5 -:.5 P5@3:.5 P5@5:.5 P5@3:.5 P5@0:1'},
-{n:'Octave bounce',st:'Hard rock',k:'A minor',key:9,sc:'mpent',bpm:112,tip:'Three-note power chords answered by a muted root. Keep the root finger planted.',t:'F5@0:.5 5:0m:.5 F5@0:.5 5:0m:.5 F6@3:.5 6:3m:.5 F6@5:.5 6:5m:.5'},
-{n:'Pedal and climb',st:'Hard rock',k:'E minor',key:4,sc:'minor',bpm:116,tip:'Alternate a muted open E with power chords that climb the low string.',t:'6:0m:.5 P6@2:.5 6:0m:.5 P6@3:.5 6:0m:.5 P6@5:.5 6:0m:.5 P6@7:.5 P6@5:1 P6@3:1 P6@0v:2'},
-{n:'Chug with a bend tail',st:'Hard rock',k:'E minor',key:4,sc:'dorian',bpm:100,tip:'Chug the low E, then answer with a bent note on the D string.',t:'6:0m:.25 6:0m:.25 6:3:.5 6:0m:.25 6:0m:.25 5:0:.5 4:2b2:1 4:0:.5 6:3:.5 6:0v:1.5'},
-{n:'Fifths walk',st:'Hard rock',k:'D major',key:2,sc:'mixo',bpm:108,tip:'Shift the same power-chord shape between strings without lifting it.',t:'P5@5:1 P5@3:.5 P5@5:.5 P6@5:1 P6@3:.5 P6@5:.5 P5@5:2'},
-{n:'Muted push',st:'Hard rock',k:'G major',key:7,sc:'Mpent',bpm:120,tip:'Two muted hits then an accented chord that “pushes” slightly ahead of the beat.',t:'P6@3m:.5 P6@3m:.5 P6@3:.25 P6@3:.75 P5@3m:.5 P5@3m:.5 P5@3:.25 P5@3:.75 P5@5:1 P6@5:1'},
-{n:'Hammer-on power',st:'Hard rock',k:'E minor',key:4,sc:'mpent',bpm:96,tip:'Single-note hammer-ons and pull-offs on the low E link the chords.',t:'P6@0:1 -:.5 6:0:.25 6:2h:.25 6:3h:.5 6:2p:.25 6:0p:.25 P6@5:1 P6@3:1'},
-/* Punk */
-{n:'Downstroke drive',st:'Punk',k:'D major',key:2,sc:'major',bpm:160,tip:'All downstrokes, eighth notes, no let-up. Use your wrist, not your arm.',t:'P5@5:.5 P5@5:.5 P5@5:.5 P5@5:.5 P6@5:.5 P6@5:.5 P6@3:.5 P6@3:.5'},
-{n:'Three-chord race',st:'Punk',k:'A major',key:9,sc:'major',bpm:170,tip:'Two hits per chord. Move the shape early so each change lands on the beat.',t:'P5@0:.5 P5@0:.5 P5@5:.5 P5@5:.5 P6@0:.5 P6@0:.5 P5@5:.5 P5@0:.5'},
-{n:'Chromatic slam',st:'Punk',k:'E minor',key:4,sc:'minor',bpm:150,tip:'Muted open chugs then two chords sliding up a fret at a time.',t:'P6@0m:.5 P6@0m:.5 P6@1:.5 P6@2:.5 P6@0m:.5 P6@0m:.5 P6@3:.5 P6@2:.5'},
-{n:'Muted then open',st:'Punk',k:'G major',key:7,sc:'major',bpm:150,tip:'Four fast palm-muted hits, then lift your palm and let the chord ring.',t:'P6@3m:.25 P6@3m:.25 P6@3m:.25 P6@3m:.25 P6@3:1 P5@3m:.25 P5@3m:.25 P5@3m:.25 P5@3m:.25 P5@3:1'},
-{n:'Pop-punk climb',st:'Punk',k:'C major',key:0,sc:'major',bpm:165,tip:'Four chords, two hits each. Keep the strumming hand moving even between changes.',t:'P5@3:.5 P5@3:.5 P6@3:.5 P6@3:.5 P6@5:.5 P6@5:.5 P5@1:.5 P5@1:.5'},
-{n:'Offbeat chops',st:'Punk',k:'A major',key:9,sc:'major',bpm:150,tip:'Chords only on the “and” of each beat. Mute on the beat with a light fretting-hand touch.',t:'-:.5 P5@0:.5 -:.5 P5@0:.5 -:.5 P5@5:.5 -:.5 P6@5:.5'},
-/* Blues rock */
-{n:'Shuffle boogie',st:'Blues rock',k:'A',key:9,sc:'mixo',bpm:100,tip:'The classic boogie shape: root plus a note that rocks between the 5th and 6th. Swing it.',t:'5:0:0 4:2:.667 5:0:0 4:2:.333 5:0:0 4:4:.667 5:0:0 4:4:.333 5:0:0 4:5:.667 5:0:0 4:5:.333 5:0:0 4:4:.667 5:0:0 4:4:.333'},
-{n:'Low-E boogie',st:'Blues rock',k:'E',key:4,sc:'mixo',bpm:104,tip:'The same boogie idea on the low strings, with a quick climb at the end.',t:'6:0:0 5:2:.667 6:0:0 5:2:.333 6:0:0 5:4:.667 6:0:0 5:4:.333 6:0:0 5:5:.667 6:0:0 5:4:.333 6:0:.333 6:2:.333 6:3:.334 5:0v:1'},
-{n:'Pentatonic hook',st:'Blues rock',k:'A minor pentatonic',key:9,sc:'mpent',bpm:96,tip:'A single-note riff straight out of the scale. Hit the low notes hard.',t:'5:0:.5 5:3:.5 4:0:.5 4:2:.5 5:3:.5 5:0:.5 6:3:.5 6:5v:1.5'},
-{n:'Hammer-on groove',st:'Blues rock',k:'E minor pentatonic',key:4,sc:'mpent',bpm:100,tip:'Hammer from open to the 2nd fret on each string, with the open low E as an anchor.',t:'6:0:.5 5:0:.25 5:2h:.25 6:0:.5 4:0:.25 4:2h:.25 6:0:.5 5:2:.5 5:0:.5 6:3:.5'},
-{n:'Blue-note slide',st:'Blues rock',k:'E blues scale',key:4,sc:'blues',bpm:92,tip:'Pass through the ♭5 on the A string and slide straight into the 5th.',t:'5:0:.5 5:1:.25 5:2s:.25 4:0:.5 4:2:.5 6:3:.5 6:0v:1.5'},
-{n:'Double-stop chop',st:'Blues rock',k:'A',key:9,sc:'mixo',bpm:108,tip:'Pinch the G and B strings together. Shuffle feel, short and punchy.',t:'3:2:0 2:2:.667 3:2:0 2:2:.333 3:2:0 2:3:.667 3:2:0 2:3:.333 3:2:0 2:2:.667 3:2:0 2:2:.333 5:0:1'},
-{n:'Bend and answer',st:'Blues rock',k:'A minor pentatonic',key:9,sc:'mpent',bpm:90,tip:'A riff on the low strings answered by a bent note on the G string.',t:'5:0:.5 5:3:.5 5:0:.5 6:5:.5 3:7b2:1 3:5:.5 4:7v:1.5'},
-{n:'Slow stomp',st:'Blues rock',k:'E',key:4,sc:'blues',bpm:76,tip:'Heavy, behind-the-beat feel. Let each power chord sit for its full length.',t:'P6@0:1.5 6:3:.5 P6@5:1 6:3:.25 6:2:.25 P6@0v:2'},
-/* Metal */
-{n:'Tremolo chug',st:'Metal',k:'E minor',key:4,sc:'minor',bpm:120,tip:'Constant palm-muted sixteenths with power-chord accents. Keep the pick small and fast.',t:'6:0m:.25 6:0m:.25 6:0m:.25 6:0m:.25 6:0m:.25 6:0m:.25 P6@1:.5 6:0m:.25 6:0m:.25 6:0m:.25 6:0m:.25 6:0m:.25 6:0m:.25 P6@3:.5'},
-{n:'Phrygian gallop',st:'Metal',k:'E Phrygian',key:4,sc:'phrygian',bpm:132,tip:'Gallop on the open E with the dark ♭2 (fret 1) as the hook.',t:'6:0m:.5 6:0m:.25 6:0m:.25 6:1:.5 6:0m:.25 6:0m:.25 6:3:.5 6:0m:.25 6:0m:.25 6:1:1'},
-{n:'Tritone stab',st:'Metal',k:'E minor',key:4,sc:'locrian',bpm:112,tip:'The power chord six frets up is a tritone away: the most unsettling interval there is.',t:'P6@0:.5 -:.25 6:0m:.25 P6@6:.5 6:0m:.25 6:0m:.25 P6@5:.5 P6@6:.5 6:0m:.5'},
-{n:'Thrash picking',st:'Metal',k:'E minor',key:4,sc:'minor',bpm:140,tip:'Alternate between the muted open string and fretted notes. Strict alternate picking.',t:'6:0m:.25 6:0m:.25 6:5:.25 6:0m:.25 6:6:.25 6:0m:.25 6:5:.25 6:0m:.25 6:3:.25 6:0m:.25 6:2:.25 6:0m:.25 P6@3:.5 P6@5:.5'},
-{n:'Harmonic minor run',st:'Metal',k:'E harmonic minor',key:4,sc:'harm',bpm:120,tip:'The D♯ (A string, fret 6) is the raised 7th that gives the neoclassical sound.',t:'6:0m:.25 6:0m:.25 6:3:.25 5:2:.25 6:0m:.25 6:0m:.25 5:3:.25 5:6:.25 5:7:.5 5:6:.25 5:3:.25 5:2:.5 6:0v:1'},
-{n:'Low doom',st:'Metal',k:'E minor',key:4,sc:'minor',bpm:66,tip:'Slow and heavy. Let the chords ring and add vibrato to the last one.',t:'P6@0:2 P6@3:1 P6@1:1 P6@0v:3 -:1'},
-{n:'Off-beat breakdown',st:'Metal',k:'E minor',key:4,sc:'minor',bpm:100,tip:'Syncopated chugs that skip around the beat. Count sixteenths out loud at first.',t:'6:0m:.75 6:0m:.25 -:.5 6:0m:.5 P6@1:.75 6:0m:.25 -:.5 6:0m:.25 6:0m:.25 P6@3:1'},
-{n:'Galloping climb',st:'Metal',k:'A minor',key:9,sc:'minor',bpm:128,tip:'The gallop moves up the A string. Keep every “gallop” the same shape.',t:'5:0m:.5 5:0m:.25 5:0m:.25 P5@3:.5 5:0m:.25 5:0m:.25 P5@5:.5 5:0m:.25 5:0m:.25 P5@7:.5 P5@8:.5'},
-/* Grunge */
-{n:'Quiet-loud crunch',st:'Grunge',k:'F',key:5,sc:'mpent',bpm:96,tip:'Play it gently first, then dig in hard. Same notes, different song.',t:'P6@1:1 P6@3:.5 P6@1:.5 P6@0:1 -:1 P5@1:1 P5@3:.5 P5@1:.5 P6@3:1 -:1'},
-{n:'Open-string drone',st:'Grunge',k:'A minor',key:9,sc:'dorian',bpm:100,tip:'The open A keeps droning while the D string moves. Let everything ring.',t:'5:0:.5 4:2:.5 5:0:.5 4:3:.5 5:0:.5 4:2:.5 5:0:.5 4:0v:.5'},
-{n:'Sludgy slide',st:'Grunge',k:'G minor',key:7,sc:'mpent',bpm:84,tip:'Big power chords a whole step apart. Lean into the second one a little late.',t:'P6@3:1 P6@5:1 P6@3:.5 P6@1:.5 P6@0:1 P6@3:2 -:2'},
-{n:'Chromatic grind',st:'Grunge',k:'E minor',key:4,sc:'minor',bpm:90,tip:'Muted open E, then single notes that wander chromatically. Heavy and loose.',t:'6:0m:.5 6:0m:.5 6:3:.5 6:2:.5 6:0m:.5 6:0m:.5 6:5:.5 6:3:.5'},
-{n:'Bent drone',st:'Grunge',k:'E minor',key:4,sc:'mpent',bpm:88,tip:'Bend the G string while the open B and high E ring above it.',t:'3:4b1:0 2:0:0 1:0:1 3:2:0 2:0:0 1:0:1 P6@0:1 P6@3:1'},
-/* Funk */
-{n:'Single-note pocket',st:'Funk',k:'E minor',key:4,sc:'dorian',bpm:96,tip:'Sixteenth notes with ghost notes (x) keeping the hand in time.',t:'4:2:.25 4:2x:.25 6:0:.25 4:2:.25 -:.25 5:2:.25 4:0:.25 4:2:.25 6:0:.25 6:0x:.25 6:3:.25 6:0:.25 5:2:.5 4:2:.5'},
-{n:'Octave pop',st:'Funk',k:'A minor',key:9,sc:'dorian',bpm:100,tip:'Octave shape: A string plus G string two frets up. Mute the D string with your first finger.',t:'5:0:0 3:2:.25 5:0x:.25 5:0:0 3:2:.25 -:.25 5:3:0 3:5:.25 5:3x:.25 5:5:0 3:7:.5 5:3:0 3:5:.25 5:3x:.25 5:0:0 3:2:.5'},
-{n:'Scratch groove',st:'Funk',k:'E',key:4,sc:'mixo',bpm:100,tip:'Muted scratches between notes. Your strumming hand never stops moving.',t:'4:2:.25 3:2x:.25 3:2x:.25 4:2:.25 6:0:.25 3:2x:.25 4:2:.25 4:4:.25 3:2x:.25 3:2x:.25 4:2:.25 6:0:.25'},
-{n:'Dorian vamp line',st:'Funk',k:'A Dorian',key:9,sc:'dorian',bpm:98,tip:'The F♯ (D string, fret 4) is the Dorian colour note.',t:'5:0:.25 5:0x:.25 4:2:.25 4:4:.25 5:0:.25 5:0x:.25 4:5:.25 4:4:.25 4:2:.5 5:3:.25 5:0:.25'},
-{n:'Hammer funk',st:'Funk',k:'A minor',key:9,sc:'mpent',bpm:96,tip:'Hammer quickly from fret 5 to 7 on the D string, then pop the octave.',t:'4:5:.25 4:7h:.25 4:5x:.25 6:5:.25 -:.25 6:5:.25 4:5:.25 4:7h:.25 5:5:.25 5:5x:.25 6:5:.5'},
-{n:'Sixteenth stabs',st:'Funk',k:'E',key:4,sc:'mixo',bpm:104,tip:'Short chord stabs on the B, G and D strings. Release pressure right after each one.',t:'4:2:0 3:1:0 2:3:.25 -:.5 4:2:0 3:1:0 2:3:.25 -:.25 4:2:0 3:1:0 2:3:.25 -:.5 4:0:0 3:1:0 2:3:.5'},
-/* Country */
-{n:'Boom-chick',st:'Country',k:'G major',key:7,sc:'major',bpm:110,tip:'Bass note on the beat, a chord on the “and”. Alternate bass notes on the low strings.',t:'6:3:.5 3:0:0 2:0:0 1:3:.5 5:2:.5 3:0:0 2:0:0 1:3:.5 4:0:.5 3:0:0 2:0:0 1:3:.5 5:2:.5 3:0:0 2:0:0 1:3:.5'},
-{n:'Twangy double stops',st:'Country',k:'A major',key:9,sc:'major',bpm:100,tip:'Slide into the G and B strings together and let them ring.',t:'3:2i:0 2:2i:.5 3:4:0 2:5:.5 3:6:0 2:7:1 3:4:0 2:5:.5 3:2:0 2:2:1.5'},
-{n:'Chicken cluck riff',st:'Country',k:'A major',key:9,sc:'major',bpm:110,tip:'Muted plucks (x) right after each note give the clucking sound.',t:'3:2:.25 3:2x:.25 3:4:.25 3:4x:.25 2:2:.25 2:2x:.25 3:4:.25 3:2:.25 4:4:.5 4:2:.5 5:4:.5 5:0v:.5'},
-{n:'Walking bass line',st:'Country',k:'G major',key:7,sc:'major',bpm:110,tip:'Walk the bass up to the next chord, one note per beat.',t:'6:3:1 5:0:1 5:2:1 5:3:1 4:0:1 4:2:1 5:2:1 6:3v:1'},
-/* Surf */
-{n:'Low-string tremolo',st:'Surf',k:'E minor',key:4,sc:'minor',bpm:90,tip:'Very fast alternate picking on each note, with a big wet reverb sound.',t:'6:0:.125 6:0:.125 6:0:.125 6:0:.125 6:0:.125 6:0:.125 6:0:.125 6:0:.125 6:3:.125 6:3:.125 6:3:.125 6:3:.125 6:5:.125 6:5:.125 6:5:.125 6:5:.125 6:3:.125 6:3:.125 6:3:.125 6:3:.125 6:0:.5'},
-{n:'Twangy slide-down',st:'Surf',k:'A minor',key:9,sc:'mpent',bpm:100,tip:'Slide down the A string from fret 12, then answer with low notes.',t:'5:12:.5 5:7s:.5 5:5:.5 5:3:.5 5:0:.5 6:3:.5 6:5:1'},
-{n:'Reverb drip',st:'Surf',k:'E minor',key:4,sc:'mpent',bpm:120,tip:'Staccato single notes. Pick hard near the bridge for the twang.',t:'6:0:.5 6:3:.5 5:0:.5 5:2:.5 4:0:.5 4:2:.5 5:2:.5 5:0:.5'},
-/* Indie / pop */
-{n:'Jangly arpeggio',st:'Indie & pop',k:'G major',key:7,sc:'major',bpm:110,tip:'Hold a G chord and pick across it. Let every note ring.',t:'6:3:.5 4:0:.5 3:0:.5 2:0:.5 1:3:.5 2:0:.5 3:0:.5 4:0:.5'},
-{n:'Single-string hook',st:'Indie & pop',k:'D major',key:2,sc:'major',bpm:120,tip:'A whole melody on the B string. Use one finger per fret and slide where marked.',t:'2:3:.5 2:5:.5 2:7:.5 2:5:.5 2:3:.5 2:5s:.5 2:7:1'},
-{n:'Octave lead',st:'Indie & pop',k:'A minor',key:9,sc:'mpent',bpm:108,tip:'Octaves on the D and B strings. Mute the G string with your first finger.',t:'4:7:0 2:10:.5 4:5:0 2:8:.5 4:7:0 2:10:.5 4:10:0 2:13:1 4:7:0 2:10:1.5'},
-{n:'Muted pulse',st:'Indie & pop',k:'E major',key:4,sc:'major',bpm:120,tip:'Steady palm-muted eighths with chord changes on top. Keep it even and quiet.',t:'P6@0m:.5 P6@0m:.5 P6@0m:.5 P6@0m:.5 P6@4m:.5 P6@4m:.5 P5@4m:.5 P5@4m:.5'},
-{n:'Hammer-on melody',st:'Indie & pop',k:'C major',key:0,sc:'major',bpm:100,tip:'Hammer onto each note from an open string for a light, flowing line.',t:'3:0:.5 3:2h:.5 2:0:.5 2:1h:.5 2:3h:.5 1:0:.5 1:1h:.5 1:0p:.5'}
-];
-
-RIFFS.forEach(parseLick);
-const TF=[['any','Any',null],['b','Bends','bBr'],['s','Slides','si'],['h','Hammer & pull','hp'],['v','Vibrato','v'],['m','Muting','mx'],['ds','Double stops','D']];
-function parseLick(L){if(L.ev)return L;let at=0;const last={};L.ev=[];
-L.t.split(' ').flatMap(tok=>{const p=tok.match(/^([PF])([56])@(\d+)([mv]?):([\d.]+)$/);if(!p)return[tok];const s0=+p[2],f=+p[3],t=p[4],d=p[5],o=[`${s0}:${f}${t}:0`,`${s0-1}:${f+2}${t}:${p[1]==='F'?0:d}`];if(p[1]==='F')o.push(`${s0-2}:${f+2}${t}:${d}`);return o}).forEach(tok=>{const rr=tok.match(/^-:([\d.]+)$/);if(rr){at+=+rr[1];return}const m=tok.match(/^(\d):(\d+)([bBhpsivrmx]?)(\d*):([\d.]+)$/);if(!m)return;
-const s=6-+m[1],f=+m[2],e={s,f,tech:m[3],amt:+m[4]||0,d:+m[5],at};if(e.tech==='s')e.slide=last[s]!=null?last[s]-f:-2;last[s]=f;at+=e.d;L.ev.push(e)});
-return fin(L)}
-LICKS.forEach(parseLick);
 function fin(L){L.total=L.ev.reduce((m,e)=>Math.max(m,e.at+e.d),0);L.ev.forEach((e,i)=>e.ds=e.d===0||(i>0&&L.ev[i-1].d===0));
 for(let i=0;i<L.ev.length;){let j=i;while(j<L.ev.length-1&&L.ev[j].d===0)j++;const g=L.ev.slice(i,j+1);if(g.length>1){const ms=g.map(e=>OPEN[e.s]+e.f),lo=Math.min(...ms);if(ms.every(m=>[0,7,12].includes(m-lo))&&ms.some(m=>m-lo===7))g.forEach(e=>e.pc=1)}i=j+1}
 const ts=[];L.ev.forEach(e=>{[e.tech,e.pc?'pc':e.ds?'ds':''].forEach(k=>{if(k&&!ts.includes(k))ts.push(k)})});L.techs=ts;return L}
@@ -900,107 +730,6 @@ if(e.tech==='s'){if(same&&e.f!==prev.f)e.slide=prev.f-e.f;else e.tech=''}
 if((e.tech==='b'||e.tech==='B')&&!e.amt){if(n.up===2||n.up===1)e.amt=n.up;else e.tech=''}
 if(e.tech==='r'){if(prev&&prev.s===e.s&&prev.f===e.f&&(prev.tech==='b'||prev.tech==='B'))e.amt=prev.amt;else e.tech=''}
 at+=e.d;ev.push(e);prev=e});return ev}
-/* original motifs: offsets are steps through the pattern's notes, low to high */
-const MOT={ph:[
-['Bend to the root','-1:1:b 0:.5 -1:.5 -2:.5 -3:.5 -2:.5 -3:.5 -5:2:v'],
-['Call and answer','0:.5 1:.5 2:1:b -:1 2:.5 1:.5 0:.5 -1:.5 0:2:v'],
-['Hammer climb','-3:.5 -2:.5:h -1:.5 0:.5:h 1:.5 2:.5:h 3:1:b 2:.5 0:2:v'],
-['Pull-off tumble','3:.5 2:.5:p 1:.5 0:.5:p -1:.5 -2:.5:p -3:.5 -4:.5:p -5:2:v'],
-['Slide and settle','0:.5 1:.5:s 2:.5 3:.5:s 2:1 1:.5 0:.5:p -1:.5 0:2:v'],
-['Repeat and resolve','2:.5 1:.5 2:.5 1:.5 0:.5 -1:.5 0:1 -2:.5 -1:.5 0:2:v'],
-['Octave leap','-5:.5 -4:.5 -3:.5 -2:.5 0:1 4:1:b 3:.5 2:.5 0:2:v'],
-['Bend-release sigh','4:1.5:B 3:.5 2:.5 1:.5 2:.5 0:2:v'],
-['Slide-in hook','1:.5:i 0:.5 -1:.5 0:.5 1:.5:i 0:.5 -2:1 -1:.5 -2:.5 -3:2:v'],
-['Climbing thirds','-2:.5 0:.5 -1:.5 1:.5 0:.5 2:.5 1:.5 3:.5 2:2:v'],
-['Falling thirds','3:.5 1:.5 2:.5 0:.5 1:.5 -1:.5 0:.5 -2:.5 -1:2:v'],
-['Bend, release, walk down','4:1:b 4:.5:r 3:.5 2:.5 3:.5 4:1:B 3:.5 2:2:v'],
-['Pickup to the bend','-:1 -2:.5 -1:.5 0:1:b 0:.5:r -1:.5 -2:1 -3:2:v'],
-['Sixteenth flurry','3:.25 2:.25 1:.25 0:.25 2:.25 1:.25 0:.25 -1:.25 1:.25 0:.25 -1:.25 -2:.25 0:2:v'],
-['Syncopated stabs','0:.75 0:.75 2:.5 -:.5 1:.75 1:.75 -1:.5 0:2:v'],
-['Unison echo','1:1:b 2:.5 1:1:b 2:.5 0:.5 -1:.5 0:2:v'],
-['Triplet descent','4:.333 3:.333 2:.334 3:.333 2:.333 1:.334 2:.333 1:.333 0:.334 1:.333 0:.333 -1:.334 0:2:v'],
-['Question with a rest','-2:.5 -1:.5 0:.5 2:1:b -:1.5 2:.5 1:.5 0:2:v'],
-['Wide intervals','-4:.5 0:.5 -3:.5 1:.5 -2:.5 2:.5 -1:.5 3:.5 0:2:v'],
-['Hammer-pull turn','0:.25 1:.25:h 0:.25:p -1:.25 0:1 2:.25 3:.25:h 2:.25:p 1:.25 2:1 0:2:v'],
-['Slow bend, fast fall','2:2:b 1:.25 0:.25 -1:.25 -2:.25 -3:.25 -4:.25 -5:.5 -5:1:v'],
-['Climb and hang','-5:.5 -4:.5 -3:.5 -2:.5 -1:.5 0:.5 1:.5 2:.5 3:2:v'],
-['Dotted rhythm','0:.75 1:.25 2:.75 1:.25 0:.75 -1:.25 -2:1 0:2:v'],
-['Repeated bend','2:.5:b 2:.5:b 2:.5:b 1:.5 0:1 -1:.5 0:2:v'],
-['Low-to-high sweep','-6:.5 -4:.5 -2:.5 0:.5 2:.5 4:1:b 3:.5 2:2:v'],
-['Answer down low','-3:.5 -2:.5:h -3:.5:p -4:.5 -5:1 -4:.5 -5:.5 -6:2:v'],
-['Grace-note slides','0:.5:i 1:.5 0:.5 -1:.5:i 0:.5 -1:.5 -2:1:i -3:2:v'],
-['Call, echo higher','-2:.5 -1:.5 0:1 -:.5 3:.5 4:.5 5:2:v'],
-['Pedal on top','3:.5 0:.5 3:.5 -1:.5 3:.5 -2:.5 3:.5 -3:.5 0:2:v'],
-['Bend into a run','1:1:b 2:.333 1:.333 0:.334 -1:.333 0:.333 -1:.334 -2:2:v'],
-['Swing feel','0:.667 1:.333 2:.667 1:.333 0:.667 -1:.333 0:.667 -2:.333 -1:2:v'],
-['Big finish','4:.5 3:.5 2:.5 4:.5 3:.5 2:.5 1:.5 3:.5 2:.5 1:.5 0:2:B'],],
-lp:[
-['Three-note cycle','0:.5 1:.5 2:.5 1:.5 2:.5 3:.5 2:.5 3:.5 4:.5 3:.5 4:.5 5:.5 4:.5 3:.5 2:.5 1:.5'],
-['Four-note groups down','5:.5 4:.5 3:.5 2:.5 4:.5 3:.5 2:.5 1:.5 3:.5 2:.5 1:.5 0:.5 2:.5 1:.5 0:.5 -1:.5'],
-['Triplet roll','2:.333 1:.333 0:.334 1:.333 0:.333 -1:.334 0:.333 -1:.333 -2:.334 -1:.333 -2:.333 -3:.334'],
-['Root pedal','0:.5 3:.5 0:.5 2:.5 0:.5 1:.5 0:.5 2:.5 0:.5 4:.5 0:.5 3:.5 0:.5 2:.5 1:.5 2:.5'],
-['Legato trill','0:.25 1:.25:h 0:.25:p 1:.25:h 0:.25:p 1:.25:h 0:.25:p -1:.25 0:.25 1:.25:h 0:.25:p 1:.25:h 0:.25:p 1:.25:h 0:.25:p -1:.25'],
-['Skip and return','0:.5 2:.5 1:.5 3:.5 2:.5 4:.5 3:.5 5:.5 4:.5 2:.5 3:.5 1:.5 2:.5 0:.5 1:.5 -1:.5'],
-['Bend loop','2:1:b 1:.5 0:.5 2:1:b 1:.5 -1:.5 0:1 -1:.5 0:.5 2:2:b'],
-['Zig-zag','0:.5 4:.5 1:.5 3:.5 2:.5 3:.5 1:.5 4:.5 0:.5 4:.5 1:.5 3:.5 2:1:v'],
-['Five-note waves','0:.5 1:.5 2:.5 3:.5 4:.5 3:.5 2:.5 1:.5'],
-['Sixes up','0:.25 1:.25 2:.25 3:.25 2:.25 1:.25 1:.25 2:.25 3:.25 4:.25 3:.25 2:.25 2:.25 3:.25 4:.25 5:.25'],
-['Sixes down','5:.25 4:.25 3:.25 2:.25 3:.25 4:.25 4:.25 3:.25 2:.25 1:.25 2:.25 3:.25 3:.25 2:.25 1:.25 0:.25'],
-['Up one, back two','0:.5 1:.5 -1:.5 1:.5 2:.5 0:.5 2:.5 3:.5 1:.5 3:.5 4:.5 2:.5'],
-['Fours climbing','0:.25 1:.25 2:.25 3:.25 1:.25 2:.25 3:.25 4:.25 2:.25 3:.25 4:.25 5:.25 3:.25 4:.25 5:.25 6:.25'],
-['Triplet climb','0:.333 1:.333 2:.334 1:.333 2:.333 3:.334 2:.333 3:.333 4:.334 3:.333 4:.333 5:.334'],
-['Pedal underneath','-2:.5 0:.5 -2:.5 1:.5 -2:.5 2:.5 -2:.5 3:.5'],
-['Hammer chain','-2:.25 -1:.25:h 0:.25 1:.25:h 2:.25 3:.25:h 4:.25 5:.25:h 4:.25 3:.25:p 2:.25 1:.25:p 0:.25 -1:.25:p -2:.5'],
-['Thirds cycle','0:.5 2:.5 1:.5 3:.5 2:.5 4:.5 3:.5 1:.5 2:.5 0:.5 1:.5 -1:.5'],
-['Bend and answer','1:1:b 0:.5 -1:.5 1:1:b 0:.5 -2:.5'],
-['Octave jumps','0:.5 5:.5 1:.5 6:.5 2:.5 7:.5 1:.5 6:.5'],
-['Slide shuttle','0:.5 1:.5:s 0:.5:s -1:.5 0:.5 1:.5:s 2:.5 1:.5'],]};
-function realize(box,str,tg=5){const toks=str.split(' ').map(t=>t.split(':')),offs=toks.filter(t=>t[0]!=='-').map(t=>+t[0]),lo=Math.min(...offs),hi=Math.max(...offs);
-let best=-1,bs=1e9;box.forEach((b,i)=>{if(i+lo<0||i+hi>=box.length)return;const sc=(pc(OPEN[b.s]+b.f-S.key)===0?0:6)+Math.abs(i-tg);if(sc<bs){bs=sc;best=i}});if(best<0)return null;
-return legal(toks.map(t=>{if(t[0]==='-')return{rest:+t[1]};const j=best+ +t[0],b=box[j],nx=box[j+1];return{s:b.s,f:b.f,d:+t[1],tech:t[2]||'',up:nx?OPEN[nx.s]+nx.f-OPEN[b.s]-b.f:0}}))}
-const srt=bx=>bx.map(x=>({...x})).sort((a,b)=>OPEN[a.s]+a.f-OPEN[b.s]-b.f||a.s-b.s);
-function shiftLick(ps,a,b,str,down){const A=srt(ps[a]);let B=srt(ps[b]);const mn=x=>Math.min(...x.map(y=>y.f)),mx=x=>Math.max(...x.map(y=>y.f));
-if(mn(B)<mn(A)){if(mx(B)+12<=FR)B.forEach(x=>x.f+=12);else return null}
-const ah=A.filter(x=>x.s===str).sort((x,y)=>y.f-x.f)[0],bh=B.filter(x=>x.s===str).sort((x,y)=>y.f-x.f)[0];if(!ah||!bh||bh.f<=ah.f||bh.f-ah.f>4)return null;
-const ia=A.findIndex(x=>x.s===ah.s&&x.f===ah.f),ib=B.findIndex(x=>x.s===bh.s&&x.f===bh.f);let n=[];
-if(!down){if(ia<3||ib<5)return null;n=[A[ia-3],A[ia-2],A[ia-1],A[ia]].map(x=>({...x,d:.5}));n.push({...bh,d:.5,tech:'s'});for(let k=1;k<=5;k++)n.push({...B[ib-k],d:k===5?2:.5,tech:k===5?'v':''})}
-else{if(ib+2>=B.length||ia<4)return null;n=[B[ib+2],B[ib+1],bh].map(x=>({...x,d:.5}));n.push({...ah,d:.5,tech:'s'});for(let k=1;k<=4;k++)n.push({...A[ia-k],d:k===4?2:.5,tech:k===4?'v':''})}
-return legal(n)}
-let WS={sig:''};
-const WSC=['mpent','Mpent','blues','minor','dorian','mixo','major'];
-const wsScale=()=>SC.find(x=>x.id===S.wsS)||SC[0];
-function wsMake(P,T){const sc=wsScale(),ps=positions(sc),mn=isMinor(sc.iv),kn=nn(S.key,mn),k=`${kn} ${sc.name} · pattern ${P+1}`,list=[],seen=new Set(),bx=srt(ps[P]||ps[0]);
-const add=(n,st,ev,tip,bpm)=>{if(!ev)return;const sg=ev.map(e=>e.s+'.'+e.f+e.tech+e.d).join();if(seen.has(sg))return;seen.add(sg);list.push(fin({n,st,k,key:S.key,sc:sc.id,pos:P+1,bpm,ev,tip}))};
-if(T==='lg'){const ph=MOT.ph;ph.forEach(([n1,s1],i)=>{const j=(i*7+5)%ph.length;if(j===i)return;const str=s1.replace(/:v$/,'')+' -:1 '+ph[j][1];[[.35,'low'],[.65,'high']].forEach(([f,lab])=>add(`${n1} + ${ph[j][0].toLowerCase()} · ${lab}`,'Four-bar phrase',realize(bx,str,Math.round(bx.length*f)),`A question and an answer: two ideas joined by a breath. Leave the rest silent; it makes the second half sound like a reply.`,84))})}
-else if(T!=='sh')MOT[T].forEach(([n,str])=>[[.3,'low'],[.68,'high']].forEach(([f,lab])=>add(`${n} · ${lab}`,T==='ph'?'Two-bar phrase':'Loop',realize(bx,str,Math.round(bx.length*f)),
-T==='ph'?`Played inside pattern ${P+1} of the ${sc.name}. Land the last note with vibrato, then try the phrase over a ${kn}${mn?'m':''} backing.`:'Loop it until it flows without thinking, then nudge the tempo up. Try starting from a different note of the cycle.',T==='lp'?100:86)));
-else{const nx=(P+1)%ps.length;[5,4,3,2,1].forEach(s=>[false,true].forEach(down=>add(`${down?'Down from':'Up into'} pattern ${nx+1}, ${SLONG[s]} string`,'Position shift',shiftLick(ps,P,nx,s,down),
-`The slide on the ${SLONG[s]} string carries your hand ${down?'back down into':'up into'} the ${down?'lower':'next'} pattern. Keep pressure on during the slide so the note keeps ringing.`,84)))}
-return list}
-function wsBuild(){const sig=[S.key,S.wsS,S.wsP,S.wsT,FR].join();if(WS.sig===sig)return WS.list;WS={sig,list:wsMake(S.wsP,S.wsT)};return WS.list}
-function wsTotal(){const sig=[S.key,S.wsS,FR].join();if(wsTotal.sig===sig)return wsTotal.n;let n=0;const np=positions(wsScale()).length;for(let P=0;P<np;P++)['ph','lg','lp','sh'].forEach(T=>n+=wsMake(P,T).length);wsTotal.sig=sig;wsTotal.n=n;return n}
-
-const TRAD=[
-{n:'Ode to Joy',k:'C major',key:0,sc:'major',bpm:100,win:[0,4],tip:'Beethoven’s famous melody from 1824, long in the public domain. Let each note ring into the next and use vibrato on the long ones.',m:'E4:1 E4:1 F4:1 G4:1 G4:1 F4:1 E4:1 D4:1 C4:1 C4:1 D4:1 E4:1 E4:1.5 D4:.5 D4:2 E4:1 E4:1 F4:1 G4:1 G4:1 F4:1 E4:1 D4:1 C4:1 C4:1 D4:1 E4:1 D4:1.5 C4:.5 C4:2 D4:1 D4:1 E4:1 C4:1 D4:1 E4:.5 F4:.5 E4:1 C4:1 D4:1 E4:.5 F4:.5 E4:1 D4:1 C4:1 D4:1 G3:2 E4:1 E4:1 F4:1 G4:1 G4:1 F4:1 E4:1 D4:1 C4:1 C4:1 D4:1 E4:1 D4:1.5 C4:.5 C4:2'},
-{n:'Greensleeves',k:'A minor',key:9,sc:'minor',bpm:110,win:[0,4],tip:'A traditional English tune from the 1500s. It’s in 3: count “1 2 3” and lean on beat 1. The G♯ is borrowed from harmonic minor.',m:'A3:1 C4:2 D4:1 E4:1.5 F4:.5 E4:1 D4:2 B3:1 G3:1.5 A3:.5 B3:1 C4:2 A3:1 A3:1.5 G#3:.5 A3:1 B3:2 G#3:1 E3:2 A3:1 C4:2 D4:1 E4:1.5 F4:.5 E4:1 D4:2 B3:1 G3:1.5 A3:.5 B3:1 C4:1.5 B3:.5 A3:1 G#3:1.5 F#3:.5 G#3:1 A3:3'},
-{n:'When the Saints Go Marching In',k:'C major',key:0,sc:'major',bpm:120,win:[0,5],tip:'A traditional spiritual and a New Orleans jazz standard. Hold the long notes for their full length; the gaps are where a band would answer.',m:'C4:1 E4:1 F4:1 G4:5 C4:1 E4:1 F4:1 G4:5 C4:1 E4:1 F4:1 G4:2 E4:2 C4:2 E4:2 D4:5 E4:1 E4:1 D4:1 C4:3 C4:1 E4:2 G4:2 G4:1 F4:4 E4:1 F4:1 G4:2 E4:2 C4:2 D4:2 C4:4'},
-{n:'Frère Jacques',k:'C major',key:0,sc:'major',bpm:110,win:[0,5],tip:'A traditional French round. Once you know it, loop it: it fits over a single C chord the whole way through.',m:'C4:1 D4:1 E4:1 C4:1 C4:1 D4:1 E4:1 C4:1 E4:1 F4:1 G4:2 E4:1 F4:1 G4:2 G4:.5 A4:.5 G4:.5 F4:.5 E4:1 C4:1 G4:.5 A4:.5 G4:.5 F4:.5 E4:1 C4:1 C4:1 G3:1 C4:2 C4:1 G3:1 C4:2'},
-{n:'Twinkle, Twinkle, Little Star',k:'C major',key:0,sc:'major',bpm:110,win:[0,5],tip:'A traditional French melody. A great first tune for reading tab: every note is a quarter or a half note.',m:'C4:1 C4:1 G4:1 G4:1 A4:1 A4:1 G4:2 F4:1 F4:1 E4:1 E4:1 D4:1 D4:1 C4:2 G4:1 G4:1 F4:1 F4:1 E4:1 E4:1 D4:2 G4:1 G4:1 F4:1 F4:1 E4:1 E4:1 D4:2 C4:1 C4:1 G4:1 G4:1 A4:1 A4:1 G4:2 F4:1 F4:1 E4:1 E4:1 D4:1 D4:1 C4:2'}];
-function tradBuild(t){const nm=x=>{const m=x.match(/^([A-G])(#?)(\d)$/);return 12*(+m[3]+1)+SH.indexOf(m[1])+(m[2]?1:0)};let pf=(t.win[0]+t.win[1])/2,ps=3;
-const notes=t.m.split(' ').map(tok=>{const [p,d]=tok.split(':'),m=nm(p);let best=null;for(let s=0;s<6;s++){const f=m-OPEN[s];if(f<0||f>FR)continue;const inW=f>=t.win[0]&&f<=t.win[1];const sc=(inW?0:20+Math.abs(f-pf))+Math.abs(f-pf)*.6+Math.abs(s-ps)*.4;if(!best||sc<best.sc)best={s,f,sc}}
-pf=best.f;ps=best.s;return{s:best.s,f:best.f,d:+d,tech:+d>=2?'v':''}});return fin({...t,st:'Traditional tune',ev:legal(notes)})}
-let TRADL=null;const tradList=()=>TRADL||(TRADL=TRAD.map(tradBuild));
-let EFF={sig:''};
-function curLick(){const ws=S.coll==='ws',tr=S.coll==='tr',rf=S.coll==='rf',lst=ws?wsBuild():tr?tradList():rf?RIFFS:LICKS,bi=ws?Math.min(S.wsI,lst.length-1):tr?Math.min(S.trI,lst.length-1):rf?Math.min(S.rfI,lst.length-1):S.lick,base=lst[bi]||LICKS[0];
-const sig=[S.coll,WS.sig,bi,FR,ws?'':S.lkKey==='cur'?S.key:'w',S.var].join('|');if(EFF.sig===sig)return EFF.L;
-let ev=base.ev.map(e=>({...e})),key=base.key;
-if(!ws&&S.lkKey==='cur'&&pc(S.key-base.key)){let sh=pc(S.key-base.key);if(sh>6)sh-=12;const fs=ev.map(e=>e.f);if(Math.min(...fs)+sh<0)sh+=12;if(Math.max(...fs)+sh>FR)sh-=12;if(Math.min(...fs)+sh>=0){ev.forEach(e=>e.f+=sh);key=S.key}}
-let notes=[],t=0;ev.forEach(e=>{if(e.at>t+.001)notes.push({rest:e.at-t});notes.push(e);t=e.at+e.d});
-if(S.var==='rev'){const g=[];notes.forEach(n=>{const last=g[g.length-1];if(last&&last.open)last.items.push(n);else g.push({items:[n]});const L2=g[g.length-1];L2.open=n.rest==null&&n.d===0});
-const sw={h:'p',p:'h'};notes=[];g.reverse().forEach(x=>{const its=x.items,dur=its[its.length-1].rest??its[its.length-1].d;its.forEach((n,j)=>notes.push(n.rest!=null?{rest:n.rest}:{...n,amt:n.tech==='b'||n.tech==='B'?n.amt:0,tech:sw[n.tech]||(n.tech==='v'||n.tech==='r'?'':n.tech),d:j===its.length-1?dur:0}))});
-const lastN=[...notes].reverse().find(n=>n.rest==null);if(lastN&&!lastN.tech)lastN.tech='v'}
-if(S.var==='dbl')notes.forEach(n=>{if(n.rest!=null)n.rest/=2;else n.d/=2});
-const L=fin({...base,key,k:key!==base.key?base.k.replace(/^[A-G][♯♭]?/,nn(key)):base.k,ev:legal(notes)});EFF={sig,L};return L}
 const techLabel=e=>({b:'↑'+(AMT[e.amt]||'full'),B:'↑↓',r:'↓',h:'h',p:'p',s:e.slide>0?'\\':'/',i:'/',v:'~',m:'P.M.'})[e.tech]||'';
 function noteOpts(e,d,spb,end){const o={dur:end?2.2:Math.max(1.4,d*spb*1.15),vol:.5,s:e.s,hum:1};
 switch(e.tech){case'h':case'p':o.vol=.4;o.soft=1;break;case's':o.slide=e.slide;o.vol=.4;o.soft=1;break;case'i':o.slide=-2;o.slideT=.13;break;
@@ -1014,154 +743,21 @@ L.ev.forEach((e,i)=>{const x=50+e.at*BX,y=ty(5-e.s),tx=e.tech==='x'?'x':String(e
 h+=`<g class="nt" data-i="${i}"><rect class="hitn" x="${x-15}" y="${y-(tl&&!(e.ds&&!top)?28:10)}" width="30" height="${tl?38:20}"/><rect class="tb" x="${x-w/2}" y="${y-8}" width="${w}" height="16" rx="3"/><text class="tf" x="${x}" y="${y}">${tx}</text>${tl&&(!e.ds||e.d>0)?`<text class="tt" x="${x+(e.tech==='b'?10:0)}" y="${y-12}">${tl}</text>`:''}</g>`});
 if(L.bars)L.bars.forEach((b,i)=>{const x=50+b.at*BX-17;h+=`<line class="tl" x1="${x}" x2="${x}" y1="${ty(0)}" y2="${ty(5)}" style="opacity:1;stroke-width:2"/><text class="tch" x="${x+6}" y="16" data-bar="${i}">${b.name}</text>`});
 return h+`<line id="${cid}" class="cur" x1="50" x2="50" y1="${T0-18}" y2="${H-12}"/></svg>`}
-function lickPass(L){return(S.lkStyle==='All'||L.st===S.lkStyle)&&(S.lkTech==='any'||L.techs.some(t=>S.lkTech==='ds'?t==='ds':(TF.find(x=>x[0]===S.lkTech)[2]||'').includes(t)))}
-function renderLicks(){
-if(!['ph','rf','ws','tr'].includes(S.coll))S.coll='ph';chips($('#lkC'),[['ph','Phrasing licks'],['rf','Riffs'],['ws','Lick workshop'],['tr','Traditional tunes']],S.coll,v=>{S.coll=v;save();stopAll();$('#shX').click();renderLicks()});
-$('#lkPh').hidden=S.coll!=='ph';$('#lkRfW').hidden=S.coll!=='rf';const RST=['All',...new Set(RIFFS.map(r=>r.st))];chips($('#lkRf'),RST.map(x=>[x,x]),S.rfSt,v=>{S.rfSt=v;save();renderLicks()});$('#lkTr').hidden=S.coll!=='tr';$('#lkWs').hidden=S.coll!=='ws';$('#lkKw').hidden=S.coll==='ws';
-if(!WSC.includes(S.wsS))S.wsS='mpent';chips($('#lkWS'),WSC.map(id=>[id,cap(SC.find(x=>x.id===id).name)]),S.wsS,v=>{S.wsS=v;S.wsP=0;S.wsI=0;save();stopAll();renderLicks()});
-const npat=positions(wsScale()).length;if(S.wsP>=npat)S.wsP=0;chips($('#lkWP'),[...Array(npat).keys()].map(i=>[i,'Pattern '+(i+1)]),S.wsP,v=>{S.wsP=+v;S.wsI=0;save();stopAll();renderLicks()});
-chips($('#lkWT'),[['ph','Two-bar phrases'],['lg','Four-bar phrases'],['lp','Loops'],['sh','Position shifts']],S.wsT,v=>{S.wsT=v;S.wsI=0;save();stopAll();renderLicks()});
-chips($('#lkK'),[['w','Written key'],['cur',`Current key (${nn(S.key)})`]],S.lkKey,v=>{S.lkKey=v;save();stopAll();renderLicks()});
-chips($('#lkV'),[['orig','As written'],['rev','Reversed'],['dbl','Double time']],S.var,v=>{S.var=v;save();stopAll();renderLicks()});
-chips($('#lkS'),['All','Blues','Rock','Country','Metal','Funk'].map(x=>[x,x]),S.lkStyle,v=>{S.lkStyle=v;save();renderLicks()});
-chips($('#lkT'),TF.map(x=>[x[0],x[1]]),S.lkTech,v=>{S.lkTech=v;save();renderLicks()});
-const L=curLick();
-$('#lkN').textContent=L.n;$('#lkM').textContent=`${L.st} · ${L.k} · suggested ${L.bpm} BPM`;$('#lkTip').textContent=L.tip;
-chips($('#lkTech'),L.techs.map(t=>[t,TECH[t].sym+'  '+TECH[t].n]),'',t=>{const i=L.ev.findIndex(e=>t==='pc'?e.pc:t==='ds'?e.ds&&!e.pc:e.tech===t);selNote(i,L,'#lkTab','#lkBd',t)});
-$('#lkTab').innerHTML=tabSvg(L);
-{const id=S.coll+S.lick+'.'+S.wsI+S.wsP+S.wsT;if($('#lkB').dataset.for!==id){$('#lkB').value=L.bpm;$('#lkB').dataset.for=id}}
-$('#lkBv').textContent=$('#lkB').value;
-chips($('#lkSp'),[[.5,'50%'],[.75,'75%'],[1,'100%']],'',v=>{$('#lkB').value=Math.round(L.bpm*v);$('#lkBv').textContent=$('#lkB').value});
-const seen=new Set(),dots=[];if(S.coll==='ws')(positions(wsScale())[S.wsP]||[]).forEach(d=>{const i=pc(OPEN[d.s]+d.f-L.key);if(!L.ev.some(e=>e.s===d.s&&e.f===d.f)){seen.add(d.s+'-'+d.f);dots.push({...d,l:IV[i],c:(i?'x':'r')+' dim'})}});L.ev.forEach(e=>{const k=e.s+'-'+e.f;if(seen.has(k))return;seen.add(k);const i=pc(OPEN[e.s]+e.f-L.key);dots.push({s:e.s,f:e.f,l:e.tech==='x'?'x':IV[i],c:e.tech==='x'?'x dim':i===0?'r':(i===3||i===4)?'t':'x'})});
-board($('#lkBd'),dots);if(L.ev.length)focusFr($('#lkBd'),Math.min(...L.ev.map(e=>e.f)),Math.max(...L.ev.map(e=>e.f)));
-const rfOk=x=>S.rfSt==='All'||x.st===S.rfSt;const list=S.coll==='rf'?RIFFS.map((x,i)=>rfOk(x)?`<button class="lkc" type="button" data-i="${i}" aria-pressed="${i===S.rfI}"><b>${x.n}</b><span>${x.st} · ${x.k}</span><i>${x.techs.map(t=>TECH[t].n).join(' · ')}</i></button>`:'').join(''):S.coll==='tr'?tradList().map((x,i)=>`<button class="lkc" type="button" data-i="${i}" aria-pressed="${i===S.trI}"><b>${x.n}</b><span>${x.st} · ${x.k}</span><i>${Math.round(x.total)} beats</i></button>`).join(''):S.coll==='ws'?wsBuild().map((x,i)=>`<button class="lkc" type="button" data-i="${i}" aria-pressed="${i===Math.min(S.wsI,wsBuild().length-1)}"><b>${x.n}</b><span>${x.st}</span><i>${x.techs.map(t=>TECH[t].n).join(' · ')}</i></button>`).join(''):LICKS.map((x,i)=>lickPass(x)?`<button class="lkc" type="button" data-i="${i}" aria-pressed="${i===S.lick}"><b>${x.n}</b><span>${x.st} · ${x.k}</span><i>${x.techs.map(t=>TECH[t].n).join(' · ')}</i></button>`:'').join('');
-$('#lkLh').textContent=S.coll==='rf'?`${RIFFS.filter(rfOk).length} riffs`:S.coll==='tr'?'Traditional tunes':S.coll==='ws'?`${wsBuild().length} licks here · ${wsTotal().toLocaleString()} in the ${nn(S.key,isMinor(wsScale().iv))} ${wsScale().name} on a ${FR}-fret neck`:`All phrasing licks`;
-$('#lkL').innerHTML=list||'<p class="lead">No licks match both filters. Try another style or technique.</p>';
-}
 let SEL=null;
-function selNote(i,L=curLick(),tab='#lkTab',bd='#lkBd',force){const e=L.ev[i];if(!e)return;$$(tab+' .nt').forEach(n=>n.classList.toggle('sel',+n.dataset.i===i));SEL={L,i,bd};
+function selNote(i,L,tab='#lkTab',bd='#lkBd',force){const e=L.ev[i];if(!e)return;$$(tab+' .nt').forEach(n=>n.classList.toggle('sel',+n.dataset.i===i));SEL={L,i,bd};
 const k=force||e.tech||(e.pc?'pc':e.ds?'ds':'num'),T=TECH[k],m=(L.tun||OPEN)[e.s]+e.f,nm=x=>both(pc(x))+(L.key==null?'':` (${IV[pc(x-L.key)]})`);
 $('#shSym').textContent=k==='num'?String(e.f):k==='ds'?'stacked':k==='pc'?nn(OPEN[e.s]+e.f)+'5':T.sym;$('#shN').textContent=T.n;$('#shW').textContent=T.w;$('#shH').textContent=T.h;$('#shY').textContent=T.y;
 let c=`${L.st==='Scale'?'Here':L.st==='Tab'?'In this tab':'In this lick'}: ${e.tech==='x'?'muted':'fret '+e.f} on the ${SLONG[e.s]} string`;if(e.tech!=='x')c+=`, the note ${nm(m)}`;
 if(e.tech==='b'||e.tech==='B')c+=`, bent up to ${nm(m+(e.amt||2))}`;if(e.tech==='r')c+=`, released from ${nm(m+(e.amt||2))}`;
 if((e.tech==='h'||e.tech==='p'||e.tech==='s')&&i>0)c+=`, coming from fret ${L.ev.slice(0,i).reverse().find(x=>x.s===e.s)?.f??'below'}`;
 $('#shC').textContent=c+'.'+(e.why?' '+e.why:'');$('#sheet').hidden=false}
-function hearSel(){if(!SEL)return;const {L,i}=SEL,e=L.ev[i],c=ac(),spb=60/Math.min(+$('#lkB').value,90),t=c.currentTime+.08;stopAll();
+function hearSel(){if(!SEL)return;const {L,i}=SEL,e=L.ev[i],c=ac(),spb=60/90,t=c.currentTime+.08;stopAll();
 let grp=[e];if(e.ds){const j=e.d===0?i+1:i-1;if(L.ev[j])grp.push(L.ev[j])}
 let t1=t;if('hps'.includes(e.tech||'#')||e.tech==='r'){const pv=L.ev.slice(0,i).reverse().find(x=>x.s===e.s);if(pv){const po=noteOpts(pv,.75,spb,false);po.dur=.75*spb;pluck((L.tun||OPEN)[pv.s]+pv.f,t,po);at(t,()=>flash($(SEL.bd),pv.s,pv.f,300));t1=t+.75*spb}}
 grp.forEach(g=>{pluck((L.tun||OPEN)[g.s]+g.f,t1,noteOpts(g,1.5,spb,true));at(t1,()=>flash($(SEL.bd),g.s,g.f,500))})}
-$('#lkTab').onclick=e=>{const g=e.target.closest('.nt');if(g)selNote(+g.dataset.i)};
 $('#shX').onclick=()=>{$('#sheet').hidden=true;$$('#lkTab .nt.sel').forEach(n=>n.classList.remove('sel'))};
 $('#shPlay').onclick=hearSel;
 addEventListener('keydown',e=>{if(e.key==='Escape')$('#shX').click()});
-$('#lkL').onclick=e=>{const b=e.target.closest('.lkc');if(!b)return;stopAll();$('#shX').click();if(S.coll==='ws')S.wsI=+b.dataset.i;else if(S.coll==='rf')S.rfI=+b.dataset.i;else if(S.coll==='tr')S.trI=+b.dataset.i;else S.lick=+b.dataset.i;save();renderLicks();$('#licks').scrollIntoView({behavior:'smooth'})};
-$('#lkB').oninput=e=>$('#lkBv').textContent=e.target.value;
-const pickLick=()=>{stopAll();$('#shX').click();save();renderLicks()};
-$('#lkNx').onclick=()=>{if(S.coll==='rf'){const ok=RIFFS.map((x,i)=>S.rfSt==='All'||x.st===S.rfSt?i:-1).filter(i=>i>=0);S.rfI=ok[(ok.indexOf(S.rfI)+1)%ok.length]??0}else if(S.coll==='tr'){S.trI=(S.trI+1)%tradList().length}else if(S.coll==='ws'){const n=wsBuild().length;S.wsI=(Math.min(S.wsI,n-1)+1)%n}else{const ok=LICKS.map((x,i)=>lickPass(x)?i:-1).filter(i=>i>=0);S.lick=ok[(ok.indexOf(S.lick)+1)%ok.length]??0}pickLick()};
-$('#lkRnd').onclick=()=>{const r=n=>Math.floor(Math.random()*n);if(S.coll==='rf'){const ok=RIFFS.map((x,i)=>S.rfSt==='All'||x.st===S.rfSt?i:-1).filter(i=>i>=0);S.rfI=ok[r(ok.length)]}else if(S.coll==='tr'){S.trI=r(tradList().length)}else if(S.coll==='ws'){S.wsP=r(positions(wsScale()).length);S.wsT=['ph','lg','lg','lp','sh'][r(5)];S.wsI=r(wsBuild().length)}else{const ok=LICKS.map((x,i)=>lickPass(x)?i:-1).filter(i=>i>=0);S.lick=ok[r(ok.length)]}pickLick()};
-$('#lkSc').onclick=()=>{const L=curLick();S.key=L.key;S.scale=L.sc;S.pos=L.pos||1;save();$('#key').value=S.key;location.hash='#scales'};
-$('#lkGo').onclick=e=>runBtn(e.currentTarget,()=>{const L=curLick(),box=$('#lkTab');
-warm(L.ev.map(e=>[OPEN[e.s]+e.f,'hpsr'.includes(e.tech||'#')]));const go=ts=>{const c=ac(),spb=60/+$('#lkB').value,t0=ts??c.currentTime+.15,bd=$('#lkBd');
-if($('#lkMet').checked)for(let b=0;b<Math.ceil(L.total);b++)click(t0+b*spb,b%4===0);
-L.ev.forEach((e,i)=>{let d=e.d;if(!d){const nx=L.ev.slice(i).find(x=>x.d>0);d=nx?nx.d:1}const t=t0+e.at*spb,end=i>=L.ev.length-1||(e.d===0&&i===L.ev.length-2);
-pluck(OPEN[e.s]+e.f,t,noteOpts(e,d,spb,end));at(t,()=>flash(bd,e.s,e.f,Math.max(140,d*spb*900)))});
-const endB=Math.max(1,Math.ceil(L.total-1e-6)),cur=$('#cur');cancelAnimationFrame(P.raf);
-const tick=()=>{let r=(c.currentTime-t0)/spb;if(r<0)r+=endB;const b=Math.max(0,Math.min(L.total,r)),x=50+b*L.bx;if(cur){cur.setAttribute('x1',x);cur.setAttribute('x2',x)}if(x>box.scrollLeft+box.clientWidth-40||x<box.scrollLeft)box.scrollLeft=x-60;P.raf=requestAnimationFrame(tick)};tick();
-at(t0+endB*spb-.3,()=>{if($('#lkLoop').checked)go(t0+endB*spb);else at(t0+endB*spb,resetBtns)})};go()});
-
-/* ---------- jam ---------- */
-Object.assign(QI,{sus4:[0,5,7],sus2:[0,2,7],dim:[0,3,6]});Object.assign(QN,{sus4:'sus4',sus2:'sus2'});Object.assign(SHAPES,{sus4:{E:[0,2,2,2,0,0],A:[-1,0,2,2,3,0]},sus2:{A:[-1,0,2,2,0,0]}});
-const JP=[
-{id:'blues12',n:'12-bar blues',m:'blues',ch:[[0,'7'],[0,'7'],[0,'7'],[0,'7'],[5,'7'],[5,'7'],[0,'7'],[0,'7'],[7,'7'],[5,'7'],[0,'7'],[7,'7']]},
-{id:'qc',n:'Quick-change blues',m:'blues',ch:[[0,'7'],[5,'7'],[0,'7'],[0,'7'],[5,'7'],[5,'7'],[0,'7'],[0,'7'],[7,'7'],[5,'7'],[0,'7'],[7,'7']]},
-{id:'mblues',n:'Minor blues',m:'minor',ch:[[0,'m7'],[0,'m7'],[0,'m7'],[0,'m7'],[5,'m7'],[5,'m7'],[0,'m7'],[0,'m7'],[8,'7'],[7,'7'],[0,'m7'],[7,'7']]},
-{id:'pop',n:'I – V – vi – IV',m:'major',ch:[[0,'maj'],[7,'maj'],[9,'m'],[5,'maj']]},
-{id:'fifties',n:'I – vi – IV – V',m:'major',ch:[[0,'maj'],[9,'m'],[5,'maj'],[7,'maj']]},
-{id:'rock',n:'I – IV – V – IV',m:'major',ch:[[0,'maj'],[5,'maj'],[7,'maj'],[5,'maj']]},
-{id:'251',n:'ii – V – I (jazz)',m:'major',ch:[[2,'m7'],[7,'7'],[0,'maj7'],[0,'maj7']]},
-{id:'minpop',n:'i – VI – III – VII',m:'minor',ch:[[0,'m'],[8,'maj'],[3,'maj'],[10,'maj']]},
-{id:'minrock',n:'i – VII – VI – VII',m:'minor',ch:[[0,'m'],[10,'maj'],[8,'maj'],[10,'maj']]},
-{id:'andal',n:'i – VII – VI – V',m:'minor',ch:[[0,'m'],[10,'maj'],[8,'maj'],[7,'maj']]},
-{id:'dorvamp',n:'i – IV vamp (Dorian)',m:'dorian',ch:[[0,'m7'],[0,'m7'],[5,'7'],[5,'7']]},
-{id:'mini45',n:'i – iv – v – i',m:'minor',ch:[[0,'m'],[5,'m'],[7,'m'],[0,'m']]},
-{id:'mini4V',n:'i – iv – V – i (harmonic)',m:'minor',ch:[[0,'m'],[5,'m'],[7,'7'],[0,'m']]},
-{id:'minep',n:'i – VI – VII – i (epic)',m:'minor',ch:[[0,'m'],[8,'maj'],[10,'maj'],[0,'m']]},
-{id:'mincyc',n:'i – iv – VII – III',m:'minor',ch:[[0,'m'],[5,'m'],[10,'maj'],[3,'maj']]},
-{id:'minjazz',n:'iiø – V7 – i (minor jazz)',m:'minor',ch:[[2,'m7b5'],[7,'7'],[0,'m7'],[0,'m7']]},
-{id:'minballad',n:'i – v – VI – iv',m:'minor',ch:[[0,'m'],[7,'m'],[8,'maj'],[5,'m']]},
-{id:'custom',n:'Your own chords',m:null}];
-const MS={major:[0,2,4,5,7,9,11],minor:[0,2,3,5,7,8,10],dorian:[0,2,3,5,7,9,10],blues:[0,3,5,6,7,10]};
-const MP={major:[0,2,4,7,9],minor:[0,3,5,7,10],dorian:[0,3,5,7,10],blues:[0,3,5,6,7,10]};
-const RH={
-sparse:{call:[[1,1,2],['r1',1,2],[1.5,.5,2],['r2',1,1]],end:[[4],[2,'r2'],[1,3]],res:[[2,2],[1,3],[4]]},
-medium:{call:[[.5,.5,1,.5,.5,1],['r.5',.5,.5,.5,1,1],[1,.5,.5,1,1],[.5,.5,.5,.5,2]],end:[[1,3],[.5,.5,3],[1.5,.5,2],['r1',1,2]],res:[[.5,.5,1,2],[1,1,2],['r.5',.5,1,2]]},
-busy:{call:[[.5,.5,.5,.5,.5,.5,1],[.25,.25,.5,.5,.5,.5,.5,1],[.333,.333,.334,.5,.5,1,1],[.5,.25,.25,.5,.5,.5,.5,1]],end:[[.5,.5,.5,.5,2],[.333,.333,.334,.5,.5,2],[.25,.25,.5,1,2]],res:[[.5,.5,.5,.5,1,1],[.25,.25,.25,.25,.5,.5,2]]}};
-const ROLEN={0:'root',1:'♭9',2:'9th',3:'♭3rd',4:'3rd',5:'4th',6:'♭5th',7:'5th',8:'♭6th',9:'6th',10:'♭7th',11:'7th'};
-function rng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
-function parseChords(txt){const Qm={'':'maj',m:'m',min:'m','-':'m','7':'7',maj7:'maj7',M7:'maj7',m7:'m7',min7:'m7',m7b5:'m7b5','ø':'m7b5',dim:'dim','°':'dim','5':'5',sus4:'sus4',sus:'sus4',sus2:'sus2'};
-return txt.split(/[\s,|]+/).map(t=>t.trim()).filter(Boolean).map(t=>{const m=t.match(/^([A-Ga-g])([#b♯♭]?)(.*)$/);if(!m)return null;let r=SH.indexOf(m[1].toUpperCase());if(m[2]==='#'||m[2]==='♯')r++;if(m[2]==='b'||m[2]==='♭')r--;return{r:pc(r),q:Qm[m[3]]||(m[3].startsWith('m')?'m':'maj')}}).filter(Boolean).slice(0,16)}
-function jamProg(){const p=JP.find(x=>x.id===S.jP)||JP[0];if(p.id!=='custom')return{key:S.key,m:p.m,ch:p.ch.map(([d,q])=>({r:pc(S.key+d),q}))};
-const ch=parseChords(S.jC);if(!ch.length)return{key:S.key,m:'major',ch:[{r:S.key,q:'maj'}]};const k=ch[0].r,mn=['m','m7','m7b5','dim'].includes(ch[0].q),bl=ch.every(c=>c.q==='7');return{key:k,m:bl?'blues':mn?'minor':'major',ch}}
-const cname=c=>nn(c.r,['m','m7','m7b5','dim'].includes(c.q))+QN[c.q];
-function jamWin(key){const r6=pc(key-4),r5=pc(key-9);let w=S.jPos==='5'?r5:S.jPos==='hi'?r6+12:r6;if(S.jPos==='hi'&&w>FR-4)w=r5+12>FR-4?r6:r5+12;return[Math.max(0,w-1),Math.min(FR,w+4)]}
-function jamPool(P,c){const base=(S.jSnd==='pent'?MP:MS)[P.m].map(i=>pc(P.key+i)),ct=QI[c.q].map(i=>pc(c.r+i));
-const keep=P.m==='blues'?base:base.filter(p=>!ct.some(x=>[1,11].includes(pc(p-x))));return{pool:[...new Set([...keep,...ct])],ct}}
-function jamNotes(P,c,win){const {pool,ct}=jamPool(P,c),by=new Map(),mid=(win[0]+win[1])/2;
-for(let s=0;s<6;s++)for(let f=win[0];f<=win[1];f++){const m=OPEN[s]+f;if(!pool.includes(pc(m)))continue;const o=by.get(m);if(!o||Math.abs(f-mid)<Math.abs(o.f-mid))by.set(m,{s,f,m})}
-return{lst:[...by.values()].sort((a,b)=>a.m-b.m),ct,pool}}
-let JL=null;
-function genSolo(){const P=jamProg(),R=rng(S.jSeed),win=jamWin(P.key),den=RH[S.jDen]||RH.medium,bars=[];for(let k=0;k<S.jRep;k++)P.ch.forEach(c=>bars.push(c));
-let first=jamNotes(P,bars[0],win).lst,cur=first[Math.floor(first.length/2)]?.m||60,dir=R()<.5?1:-1,motif=null;const notes=[],barInfo=[];
-bars.forEach((c,bi)=>{const {lst,ct}=jamNotes(P,c,win),role=bi%4,last=bi===bars.length-1,nm=cname(c);barInfo.push({at:bi*4,name:nm,r:c.r,q:c.q});
-const pick=a=>a[Math.floor(R()*a.length)];let rh=last?pick(den.res):role===0?pick(den.call):role===1?pick(den.end):role===2?(motif&&R()<.6?motif:pick(den.call)):pick(den.res);if(role===0)motif=rh;
-let sum=rh.reduce((a,d)=>a+(typeof d==='string'?+d.slice(1):d),0);let b=0;
-rh.forEach((d0,k)=>{if(typeof d0==='string'){notes.push({rest:+d0.slice(1)});b+=+d0.slice(1);return}const d=k===rh.length-1?d0+(4-sum):d0;
-const strong=Math.abs(b-Math.round(b))<.01&&Math.round(b)%2===0,isLast=k===rh.length-1,target=strong||d>=1||isLast;if(!lst.length){notes.push({rest:d});b+=d;return}
-let i=0,bd=1e9;lst.forEach((n,j)=>{const x=Math.abs(n.m-cur);if(x<bd){bd=x;i=j}});
-if(target){let best=null;lst.forEach((n,j)=>{if(!ct.includes(pc(n.m)))return;const dj=(j-i)*dir,sc=Math.abs(j-i)+(dj<0?1.5:0)+((isLast&&(role===1||role===3)&&pc(n.m)!==c.r)?.8:0)+(j===i&&!strong?1:0);if(!best||sc<best.sc)best={j,sc}});if(best)i=best.j}
-else{const st=R()<.2?2:1;i+=dir*st;if(i<1||i>lst.length-2){dir*=-1;i=Math.max(0,Math.min(lst.length-1,i))}if(R()<.15)dir*=-1}
-const n=lst[i],iv=pc(n.m-c.r),isCt=ct.includes(pc(n.m));cur=n.m;
-const why=target&&isCt?`Over ${nm} this is the ${ROLEN[iv]}, a chord tone, so it sounds settled on a ${strong?'strong beat':'long note'}.`:isCt?`Over ${nm} this is the ${ROLEN[iv]}, a chord tone passed through on the way.`:`A passing note (the ${ROLEN[iv]} against ${nm}) that steps toward the next chord tone.`;
-let nt={s:n.s,f:n.f,d,why,tech:''};
-if(target&&isCt&&d>=1&&n.s>=3&&n.f-2>=Math.max(0,win[0]-1)&&R()<.3){nt={...nt,f:n.f-2,tech:'b',amt:2,why:`Bent up a whole step to land on the ${ROLEN[iv]} of ${nm}. Bending into a chord tone makes the arrival sing.`}}
-else if(d>=1.5)nt.tech='v';
-notes.push(nt);b+=d});
-if(role===1||role===3){const ln=[...notes].reverse().find(x=>x.rest==null);if(ln&&!ln.tech&&ln.d>=1)ln.tech='v'}});
-// legato and slides between neighbours
-let prev=null;notes.forEach((n,k)=>{if(n.rest!=null){prev=null;return}if(prev&&!n.tech&&prev.s===n.s&&n.d<=.5&&prev.d<=.5){if(n.f>prev.f&&R()<.45)n.tech='h';else if(n.f<prev.f&&R()<.45)n.tech='p'}
-else if(prev&&!n.tech&&prev.s===n.s&&Math.abs(n.f-prev.f)<=4&&n.f!==prev.f&&R()<.18)n.tech='s';else if(!prev&&!n.tech&&k>0&&R()<.3)n.tech='i';prev=n});
-const L=fin({n:'Solo',st:'Jam',k:'',key:P.key,sc:'',bpm:+$('#jB').value,ev:legal(notes),tip:''});L.bars=barInfo;L.win=win;L.P=P;L.blues=P.m==='blues';L.total=Math.max(L.total,bars.length*4);return L}
-function jamBoard(bi){const L=JL,b=L.bars[bi]||L.bars[0],c={r:b.r,q:b.q},{lst,ct}=jamNotes(L.P,c,L.win),ci=QI[c.q];
-board($('#jBd'),lst.map(n=>{const j=ci.indexOf(pc(n.m-c.r));return{s:n.s,f:n.f,l:j>=0?['R','3','5','7'][j]||'':nn(n.m),c:j<0?'x dim':['r','t','f','f'][j]||'f'}}).map(d=>{const iv=pc(OPEN[d.s]+d.f-c.r);if(d.c!=='x dim')d.l=IV[iv];return d}));
-$$('#jChart button').forEach((x,i)=>x.classList.toggle('on',i===bi));focusFr($('#jBd'),L.win[0],L.win[1])}
-function renderJam(){
-const sel=$('#jP');if(!sel.options.length){const G=[['Blues',p=>p.m==='blues'||p.id==='mblues'],['Major keys',p=>p.m==='major'],['Minor keys',p=>(p.m==='minor'||p.m==='dorian')&&p.id!=='mblues'],['Custom',p=>!p.m]];sel.innerHTML=G.map(([g,f])=>`<optgroup label="${g}">${JP.filter(f).map(p=>`<option value="${p.id}">${p.n}</option>`).join('')}</optgroup>`).join('')}sel.value=S.jP;$('#jCw').hidden=S.jP!=='custom';$('#jCustom').value=S.jC;
-chips($('#jSnd'),[['pent','Pentatonic + chord tones'],['full','Full scale + chord tones']],S.jSnd,v=>{S.jSnd=v;save();stopAll();renderJam()});
-chips($('#jDen'),[['sparse','Sparse'],['medium','Medium'],['busy','Busy']],S.jDen,v=>{S.jDen=v;save();stopAll();renderJam()});
-chips($('#jPos'),[['6','Root on 6th string'],['5','Root on 5th string'],['hi','Higher up']],S.jPos,v=>{S.jPos=v;save();stopAll();renderJam()});
-chips($('#jRep'),[[1,'Once through'],[2,'Twice'],[3,'Three times']],S.jRep,v=>{S.jRep=+v;save();stopAll();renderJam()});
-JL=genSolo();const P=JL.P,mn=P.m!=='major';
-$('#jT').textContent=`Jam in ${nn(P.key,mn)} ${P.m==='blues'?'blues':P.m==='dorian'?'Dorian':P.m}`;
-$('#jChart').innerHTML=JL.bars.slice(0,P.ch.length).map((b,i)=>`<button type="button" data-i="${i}"><small>Bar ${i+1}</small>${b.name}</button>`).join('');
-const nts=JL.ev.length,ct=JL.ev.filter(e=>e.why&&!e.why.startsWith('A passing')).length;
-$('#jInfo').textContent=`${JL.bars.length} bars · ${nts} notes · ${ct} land on chord tones · frets ${JL.win[0]}–${JL.win[1]} · using ${S.jSnd==='pent'?(P.m==='major'?'major pentatonic':P.m==='blues'?'the blues scale':'minor pentatonic'):(P.m==='blues'?'the blues scale':P.m==='dorian'?'Dorian':P.m==='major'?'the major scale':'natural minor')} plus each chord's own notes`;
-$('#jTab').innerHTML=tabSvg(JL,'jcur');jamBoard(0);$('#jBv').textContent=$('#jB').value;
-}
-$('#jP').onchange=e=>{S.jP=e.target.value;save();stopAll();renderJam()};
-$('#jCustom').onchange=e=>{S.jC=e.target.value;save();stopAll();renderJam()};
-$('#jNew').onclick=()=>{S.jSeed=Math.floor(Math.random()*1e9);save();stopAll();renderJam()};
-$('#jB').oninput=e=>$('#jBv').textContent=e.target.value;
-$('#jChart').onclick=e=>{const b=e.target.closest('button');if(b)jamBoard(+b.dataset.i%JL.P.ch.length)};
-$('#jTab').onclick=e=>{const g=e.target.closest('.nt');if(g)selNote(+g.dataset.i,JL,'#jTab','#jBd')};
-$('#jGo').onclick=e=>runBtn(e.currentTarget,()=>{const L=JL,box=$('#jTab');warm(L.ev.map(x=>[OPEN[x.s]+x.f,'hpsr'.includes(x.tech||'#')]));
-const go=ts=>{const c=ac(),spb=60/+$('#jB').value,t0=ts??c.currentTime+.2,bd=$('#jBd');
-L.bars.forEach((b,bi)=>{if($('#jBack').checked){const fr=voicing(b.r,b.q),pat=L.blues?[[0,.42,0],[.667,.2,1],[1,.3,0],[1.667,.2,1],[2,.36,0],[2.667,.2,1],[3,.3,0],[3.667,.2,1]]:[[0,.4,0],[1.5,.22,1],[2,.34,0],[3,.22,0],[3.5,.2,1]];pat.forEach(([bt,v,up])=>strum(fr,t0+(b.at+bt)*spb,v*.55,up,'bk'))}
-at(t0+b.at*spb,()=>jamBoard(bi%L.P.ch.length));if($('#jMet').checked)for(let k=0;k<4;k++)click(t0+(b.at+k)*spb,k===0)});
-if($('#jSolo').checked)L.ev.forEach((e,i)=>{let d=e.d||.5;const t=t0+e.at*spb,o=noteOpts(e,d,spb,i===L.ev.length-1);o.vol=(o.vol||.5)*1.15;pluck(OPEN[e.s]+e.f,t,o);at(t,()=>flash(bd,e.s,e.f,Math.max(140,d*spb*900)))});
-const cur=$('#jcur');cancelAnimationFrame(P.raf);const tick=()=>{let r=(c.currentTime-t0)/spb;if(r<0)r+=L.total;const b=Math.max(0,Math.min(L.total,r)),x=50+b*L.bx;if(cur){cur.setAttribute('x1',x);cur.setAttribute('x2',x)}if(x>box.scrollLeft+box.clientWidth-60||x<box.scrollLeft)box.scrollLeft=x-60;P.raf=requestAnimationFrame(tick)};tick();
-at(t0+L.total*spb-.3,()=>{if($('#jLoop').checked)go(t0+L.total*spb);else at(t0+L.total*spb,resetBtns)})};go()});
-
-
 /* ---------- recorded tones (your own guitar) ---------- */
 const RT={clean:{dir:'tones/clean/',meta:null,bufs:null,loading:null}},RTUSE={clean:'clean'};
 const rtSet=()=>{const t=RT[RTUSE[S.tone]];return t&&t.bufs?t:null};
@@ -1174,178 +770,6 @@ t.meta=meta;t.bufs=bufs;if(FX)setTone(S.tone)}catch(e){t.err=1}finally{t.loading
 const srcFor=(m,soft,s)=>{const t=rtSet();if(!t)return[buf(m,soft),1,0,undefined];const st=t.meta.strings,pick=i=>{const f=Math.round(m-st[i].open);if(f<0||f>24)return null;const n=st[i].notes[f];return n?{i,n}:null};
 let b=s!=null&&s>=0&&s<6?pick(s):null;if(!b){let bd=1e9;for(let i=0;i<6;i++){const c=pick(i);if(c&&Math.abs(c.n.f-5)<bd){bd=Math.abs(c.n.f-5);b=c}}}
 if(!b){const lo=m<st[0].open,i=lo?0:5;b={i,n:st[i].notes[lo?0:24]}}const sk=soft?.012:0;return[t.bufs[b.i],2**((m-b.n.midi)/12),b.n.off+sk,b.n.end-b.n.off-sk]};
-/* Guitar Pro 3/4/5 reader: returns {title, artist, tempo, tracks:[{name, tuning, strings, measures:[{num,den,marker,beats:[{dur,rest,notes:[{str,fret,type,bend,hammer,slide,vib,pm,dead,ghost}],vib,chord,text,tempo}]}]}]} */
-function parseGP(buf){
-  const dv=new DataView(buf instanceof ArrayBuffer?buf:buf.buffer.slice(buf.byteOffset,buf.byteOffset+buf.byteLength));let p=0;
-  const u8=()=>dv.getUint8(p++),i8=()=>dv.getInt8(p++),i16=()=>{const v=dv.getInt16(p,true);p+=2;return v},i32=()=>{const v=dv.getInt32(p,true);p+=4;return v},skip=n=>{p+=n},bool=()=>u8()!==0;
-  const dec=new TextDecoder('latin1');
-  const str=(size,len)=>{const n=size>=0?size:len;const s=dec.decode(new Uint8Array(dv.buffer,p,Math.min(len,n)));p+=n;return s};
-  const bss=size=>{const len=u8();return str(size,len)};
-  const ibss=()=>{const d=i32()-1;return bss(d)};
-  const iss=()=>{const n=i32();return str(n,n)};
-  const ver=bss(30);const m=ver.match(/v(\d)\.(\d+)/);if(!m)throw new Error('Not a Guitar Pro 3, 4 or 5 file');
-  const V=+m[1],v5x=V===5&&+m[2]>0;if(V<3||V>5)throw new Error('Unsupported Guitar Pro version '+V);
-  const info={};['title','subtitle','artist','album','words'].concat(V===5?['music']:[]).concat(['copyright','tab','instructions']).forEach(k=>info[k]=ibss());
-  const nn=i32();for(let i=0;i<nn;i++)ibss();
-  if(V<5)bool();
-  if(V>=4){i32();for(let i=0;i<5;i++){i32();iss()}}
-  if(V===5){if(v5x){i32();i32();skip(11)}
-    skip(28);i16();for(let i=0;i<10;i++)ibss();ibss()}
-  const tempo=i32();
-  if(v5x)bool();
-  if(V===3)i32();else{i8();skip(4)}
-  skip(64*12);
-  if(V===5){skip(38);i32()}
-  const mc=i32(),tc=i32();
-  const heads=[];let num=4,den=4;
-  for(let i=0;i<mc;i++){
-    if(V===5&&i>0)skip(1);
-    const f=u8(),h={};
-    if(f&1)num=i8();if(f&2)den=i8();h.num=num;h.den=den;
-    if(f&4)h.repOpen=true;
-    if(f&8)h.repClose=i8();
-    if(V<5&&(f&16))h.alt=u8();
-    if(f&32){h.marker=ibss();skip(4)}
-    if(f&64){i8();i8()}
-    if(V===5){if(f&16)h.alt=u8();if(f&3)skip(4);if(!(f&16))skip(1);u8()}
-    heads.push(h)}
-  const tracks=[];
-  for(let t=0;t<tc;t++){
-    if(V===5&&(t===0||!v5x))skip(1);
-    u8();const name=bss(40),sc=i32(),tun=[];for(let i=0;i<7;i++)tun.push(i32());
-    i32();i32();i32();const frets=i32(),capo=i32();skip(4);
-    if(V===5){i16();u8();u8();u8();skip(12);skip(12);i32();i32();i32();if(v5x){i32();skip(4);ibss();ibss()}else{i16();skip(1)}}
-    tracks.push({name:name.trim()||('Track '+(t+1)),strings:sc,tuning:tun.slice(0,sc),frets,capo,measures:[]})}
-  if(V===5)skip(v5x?1:2);
-  const readChord=(sc)=>{
-    if(V===5){skip(17);const name=bss(21);skip(4);i32();skip(28);skip(32);return name}
-    const nf=bool();
-    if(!nf){const name=ibss();const ff=i32();if(ff)skip(24);return name}
-    if(V===3){bool();skip(3);i32();i32();i32();i32();i32();bool();const name=bss(22);i32();i32();i32();i32();skip(24);i32();skip(24);skip(7);skip(1);return name}
-    bool();skip(3);u8();u8();u8();i32();i32();bool();const name=bss(22);u8();u8();u8();i32();skip(28);u8();skip(15);skip(7);skip(1);skip(7);bool();return name};
-  const readBend=()=>{const type=i8();i32();const n=i32(),pts=[];for(let i=0;i<n;i++){const pos=i32(),val=i32();bool();pts.push([pos,val])}return{type,pts}};
-  const readBeatFx=b=>{
-    if(V===3){const f=u8();if(f&3)b.vib=true;if(f&32){const e=u8();i32()}if(f&64){u8();u8()}return}
-    const f1=u8(),f2=u8();if(f1&3)b.vib=true;if(f1&32)i8();if(f2&4)readBend();if(f1&64){i8();i8()}if(f2&2)i8()};
-  const readMix=b=>{
-    const ins=i8();
-    if(V===5){i32();i32();i32();if(v5x)i32();else{i16();skip(1)}if(!v5x)skip(1)}
-    const vals=[];for(let i=0;i<6;i++)vals.push(i8());
-    if(V===5)ibss();
-    const tp=i32();
-    vals.forEach(v=>{if(v>=0)i8()});
-    if(tp>=0){i8();if(v5x)bool();b.tempo=tp}
-    if(V>=4)i8();
-    if(V===5){i8();if(v5x){ibss();ibss()}}};
-  const readNoteFx=n=>{
-    if(V===3){const f=u8();if(f&1)n.bend=readBend();if(f&2)n.hammer=true;if(f&4)n.slide=1;if(f&16)skip(4);return}
-    const f1=u8(),f2=u8();
-    if(f1&1)n.bend=readBend();if(f1&2)n.hammer=true;
-    if(f1&16)skip(V===5?5:4);
-    if(f2&2)n.pm=true;if(f2&64)n.vib=true;
-    if(f2&4)i8();
-    if(f2&8){const s=V===5?u8():i8();n.slide=V===5?s:(s>0&&s<3?1:s===3?4:s===4?16:0)}
-    if(f2&16){const ht=i8();if(V===5){if(ht===2){u8();i8();u8()}else if(ht===3)u8()}}
-    if(f2&32){i8();i8()}};
-  const readNote=(n)=>{
-    const f=u8();n.ghost=!!(f&4);
-    if(f&32)n.type=u8();
-    if(V<5&&(f&1)){i8();i8()}
-    if(f&16)i8();
-    if(f&32)n.fret=i8();
-    if(f&128){i8();i8()}
-    if(V===5){if(f&1)skip(8);u8()}
-    if(f&8)readNoteFx(n);
-    if(n.type===3)n.dead=true;return n};
-  const readBeat=(tr)=>{
-    const f=u8(),b={notes:[]};
-    if(f&64){const st=u8();b.rest=st===0||st===2;b.empty=st===0}
-    const dv_=i8();let dur=4/Math.pow(2,dv_+2);if(f&1)dur*=1.5;
-    if(f&32){const tu=i32();const T={3:2,5:4,6:4,7:4,9:8,10:8,11:8,12:8,13:8}[tu];if(T)dur=dur*T/tu}
-    b.dur=dur;
-    if(f&2)b.chord=readChord(tr.strings);
-    if(f&4)b.text=ibss();
-    if(f&8)readBeatFx(b);
-    if(f&16)readMix(b);
-    const sf=u8();
-    for(let s=1;s<=7;s++){if(sf&(1<<(7-s))){const n=readNote({str:s});if(s<=tr.strings)b.notes.push(n)}}
-    if(!b.notes.length&&!(f&64))b.rest=true;
-    if(V===5){const f2=i16();if(f2&0x800)u8()}
-    return b};
-  for(let i=0;i<mc;i++){
-    for(let t=0;t<tc;t++){
-      const tr=tracks[t],meas={num:heads[i].num,den:heads[i].den,marker:heads[i].marker,repOpen:heads[i].repOpen,repClose:heads[i].repClose,beats:[]};
-      const voices=V===5?2:1;
-      for(let v=0;v<voices;v++){const bc=i32();for(let k=0;k<bc;k++){const b=readBeat(tr);if(v===0)meas.beats.push(b)}}
-      if(V===5)u8();
-      tr.measures.push(meas)}}
-  return{version:ver,title:info.title.trim(),artist:info.artist.trim(),tempo,tracks,bytesRead:p,size:dv.byteLength}}
-/* ---------- my tabs: Guitar Pro import ---------- */
-const TDB={db:null,open(){return new Promise((res,rej)=>{try{const r=indexedDB.open('fretlab-tabs',1);r.onupgradeneeded=()=>r.result.createObjectStore('tabs',{keyPath:'id'});r.onsuccess=()=>{this.db=r.result;res(r.result)};r.onerror=()=>rej(r.error)}catch(e){rej(e)}})},
-async tx(mode,fn){const db=this.db||await this.open();return new Promise(res=>{const t=db.transaction('tabs',mode),q=fn(t.objectStore('tabs'));t.oncomplete=()=>res(q&&q.result);t.onerror=()=>res(null)})},
-all(){return this.tx('readonly',s=>s.getAll()).catch(()=>[])},put(o){return this.tx('readwrite',s=>s.put(o)).catch(()=>null)},del(id){return this.tx('readwrite',s=>s.delete(id)).catch(()=>null)}};
-let MT={lib:[],cur:null,song:null,L:null};
-const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function mtRole(tr){if(tr.strings!==6)return'';let nb=0,ch=0,fr=0,n_=0,bd=0;tr.measures.forEach(m=>m.beats.forEach(b=>{if(b.rest)return;const ns=b.notes.filter(n=>n.type!==2&&!n.dead);if(!ns.length)return;nb++;if(ns.length>=2)ch++;ns.forEach(n=>{fr+=n.fret||0;n_++;if(n.bend)bd++})}));
-if(!nb)return'';const cr=ch/nb,af=fr/Math.max(1,n_);return(bd>0&&af>=7)||(cr<.3&&af>=7)?'lead':cr>=.5||(af<7&&!bd)?'rhythm':''}
-const SECRE=/intro|verse|couplet|chorus|refrain|solo|bridge|pont|outro|fin|riff|break|pre/i;
-function mtStruct(g){let best=g.tracks[0],bn=-1;g.tracks.forEach(t=>{const n=t.measures.reduce((a,m)=>a+m.beats.filter(b=>b.text&&SECRE.test(b.text)).length+(m.marker?1:0),0);if(n>bn){bn=n;best=t}});return best}
-function mtSections(g){const tr=mtStruct(g),out=[{n:'Whole song',a:0,b:tr.measures.length-1}];let cur=null;
-tr.measures.forEach((m,i)=>{const lab=m.marker||m.beats.map(b=>b.text).find(t=>t&&t.trim().length<=24&&SECRE.test(t));if(lab){if(cur)cur.b=i-1;cur={n:lab.trim(),a:i,b:tr.measures.length-1};out.push(cur)}});return out}
-function mtOrder(tr,a,b,reps){const M=tr.measures,order=[];if(!reps){for(let i=a;i<=b;i++)order.push(i);return order}
-let i=a,start=a;const done={},pass={};while(i<=b&&order.length<5000){const m=M[i];if(m.repOpen&&done['o'+i]===undefined){start=i;done['o'+i]=1}
-const ps=(pass[start]||0)+1;if(m.alt&&!(MT.song.v5?(m.alt&(1<<(ps-1))):m.alt===ps)){i++;continue}order.push(i);
-if(m.repClose>0){const n=MT.song.v5?Math.max(1,m.repClose-1):Math.max(1,m.repClose);const k='c'+i;done[k]=(done[k]||0)+1;if(done[k]<=n){pass[start]=(pass[start]||0)+1;i=start;continue}done[k]=0;pass[start]=0}i++}return order}
-function mtBuild(){const g=MT.song,tr=g.tracks[S.mtTr]||g.tracks[0],secs=mtSections(g),sec=secs[S.mtSec]||secs[0],order=mtOrder(tr,sec.a,sec.b,S.mtRep);
-const sc=tr.strings,T=tr.tuning.map(x=>x+(tr.capo||0)),tun=[];for(let st=1;st<=6;st++)tun[6-st]=T[st-1];
-const ev=[],bars=[],last={},pend={};let at=0;
-order.forEach(mi=>{const m=tr.measures[mi],ch=(m.beats.find(b=>b.chord)||{}).chord,txt=m.marker||(m.beats.find(b=>b.text)||{}).text;bars.push({at,name:`${mi+1}${ch?' '+ch.trim():''}${txt&&txt.trim().length<=24?' · '+txt.trim():''}`,mi});
-m.beats.forEach(b=>{const notes=b.rest?[]:b.notes.filter(n=>n.str<=6&&n.fret!=null&&n.fret>=0);const live=[];
-notes.forEach(n=>{const s=6-n.str;if(n.type===2){if(last[s])last[s].hold=(last[s].hold||last[s].d||0)+b.dur;return}
-let tech='',amt=0,slide;if(n.dead)tech='x';else if(n.bend){const pts=n.bend.pts,mx=Math.max(...pts.map(q=>q[1])),st=Math.min(3,Math.max(1,Math.round(mx/25)));amt=st;if(pts.length&&pts[0][1]>0)tech='r';else if(pts.length&&pts[pts.length-1][1]<mx)tech='B';else tech='b'}
-else if(pend[s]&&pend[s].slide&&pend[s].f!==n.fret){tech='s';slide=pend[s].f-n.fret}else if(pend[s]&&pend[s].hammer&&pend[s].f!==n.fret)tech=n.fret>pend[s].f?'h':'p';
-else if(n.slide&(16|32))tech='i';else if(n.pm)tech='m';else if(n.vib||b.vib)tech='v';
-const e={s,f:n.fret,tech,amt,slide,at,d:0,ghost:n.ghost};live.push(e);pend[s]={f:n.fret,hammer:n.hammer,slide:n.slide&&(n.slide&3)};last[s]=e});
-if(live.length){live.sort((x,y)=>x.s-y.s);live.forEach((e,k)=>{e.d=k===live.length-1?b.dur:0;ev.push(e)})}at+=b.dur});
-const want=4*m.num/m.den;if(Math.abs(m.beats.reduce((x,y)=>x+y.dur,0)-want)>.01)at=bars[bars.length-1].at+want});
-const L=fin({n:g.title||MT.cur.name,st:'Tab',k:'',key:null,sc:'',bpm:g.tempo,ev,tip:''});L.total=at;L.bars=bars;L.tun=tun;L.secs=secs;L.track=tr;return L}
-function mtBoard(bi){const L=MT.L;if(!L)return;const b=L.bars[bi],nx=L.bars[bi+1],a=b?b.at:0,z=nx?nx.at:L.total,seen=new Set(),o=[];
-L.ev.forEach(e=>{if(e.at<a-1e-6||e.at>=z-1e-6||e.tech==='x')return;const k=e.s+'-'+e.f;if(seen.has(k))return;seen.add(k);o.push({s:e.s,f:e.f,l:nn(L.tun[e.s]+e.f),c:'x'})});
-board($('#tbBd'),o,(el,s,f)=>{pluck(L.tun[s]+f,ac().currentTime+.01);flash(el,s,f,300)});if(o.length)focusFr($('#tbBd'),Math.min(...o.map(x=>x.f)),Math.max(...o.map(x=>x.f)))}
-async function mtLoadLib(){MT.lib=((await TDB.all())||[]).sort((a,b)=>b.t-a.t);mtLib()}
-function mtLib(){$('#tbLib').innerHTML=MT.lib.length?MT.lib.map(r=>`<div class="lkc" style="display:flex;gap:8px;align-items:center"><button type="button" data-open="${esc(r.id)}" style="flex:1;text-align:left;background:none;border:0;padding:0;color:inherit;cursor:pointer;min-height:44px"><b>${esc(r.title||r.name)}</b><span>${esc(r.name)}${r.err?' · couldn’t read':''}</span></button><button type="button" class="chip" data-del="${esc(r.id)}" aria-label="Remove ${esc(r.name)}">Remove</button></div>`).join(''):'<p class="tap">No tabs yet. Open a Guitar Pro file to add one.</p>'}
-function mtOpen(id){const r=MT.lib.find(x=>x.id===id);if(!r)return;stopAll();$('#shX').click();try{const g=parseGP(r.data);g.v5=/v5/.test(g.version);MT.song=g;MT.cur=r;S.mtId=id;S.mtSec=0;const i6=g.tracks.findIndex(t=>t.strings===6);S.mtTr=i6<0?0:i6;save();renderMyTabs()}catch(e){r.err=1;mtLib();$('#tbErr').textContent=`Couldn’t read “${r.name}”: ${e.message}. Guitar Pro 3, 4 and 5 files (.gp3, .gp4, .gp5) are supported.`}}
-function renderMyTabs(){$('#tbErr').textContent='';if(!MT.lib.length&&!MT.loaded){MT.loaded=1;mtLoadLib().then(()=>{if(S.mtId&&MT.lib.some(r=>r.id===S.mtId))mtOpen(S.mtId)});return}
-mtLib();$('#tbView').hidden=!MT.song;if(!MT.song)return;const g=MT.song;
-$('#tbT').textContent=g.title||MT.cur.name;
-g.tracks.forEach(t=>{if(t.role===undefined)t.role=mtRole(t)});$('#tbTr').innerHTML=g.tracks.map((t,i)=>`<option value="${i}"${t.strings!==6?' disabled':''}>${esc(t.name)}${t.strings!==6?` (${t.strings}-string, not shown)`:t.role?` · ${t.role}`:''}</option>`).join('');$('#tbTr').value=S.mtTr;
-const tr=g.tracks[S.mtTr];const secs=mtSections(g);if(S.mtSec>=secs.length)S.mtSec=0;
-chips($('#tbSec'),secs.map((x,i)=>[i,x.n]),S.mtSec,v=>{S.mtSec=+v;save();stopAll();renderMyTabs()});
-$('#tbRep').checked=S.mtRep;MT.L=mtBuild();const L=MT.L;
-{const sec=secs[S.mtSec],li=g.tracks.findIndex(t=>t.role==='lead'),h=$('#tbHint');const solo=sec&&/solo|lead/i.test(sec.n);
-if(li>=0&&li!==S.mtTr&&(solo||S.mtSec===0)&&tr.role!=='lead'){h.hidden=false;h.innerHTML=`${solo?'The solo is played on':'Looking for the solos? They’re on'} <b>${esc(g.tracks[li].name)}</b> (lead). <button class="chip" type="button" id="tbToLead">Show lead track</button>`;$('#tbToLead').onclick=()=>{S.mtTr=li;save();stopAll();renderMyTabs()}}else h.hidden=true}
-const std=L.tun.every((x,i)=>x===OPEN[i]),tn=L.tun.map(x=>SH[pc(x)]).join(' ');
-$('#tbM').textContent=`${g.artist?g.artist+' · ':''}${tr.measures.length} bars · ${g.tempo} BPM · ${std?'standard tuning':'tuning '+tn}${tr.capo?' · capo '+tr.capo:''} · ${L.ev.length} notes`;
-$('#tbTab').innerHTML=L.ev.length?tabSvg(L,'tbcur'):'<p class="tap" style="padding:10px">This part has no notes. Pick another track or section.</p>';$('#tbTab').scrollLeft=0;mtBoard(0);$('#tbSv').textContent=$('#tbSp').value+'%'}
-$('#tbF').onchange=async e=>{const fs=[...e.target.files];e.target.value='';let lastId=null;
-for(const f of fs){const data=await f.arrayBuffer();let title='';try{title=parseGP(data).title}catch(err){$('#tbErr').textContent=`Couldn’t read “${f.name}”: ${err.message}. Guitar Pro 3, 4 and 5 files (.gp3, .gp4, .gp5) are supported.`;continue}
-const r={id:'tab-'+Date.now()+'-'+Math.random().toString(36).slice(2,7),name:f.name,title,data,t:Date.now()};MT.lib.unshift(r);await TDB.put(r);lastId=r.id}
-mtLib();if(lastId)mtOpen(lastId)};
-$('#tbLib').onclick=async e=>{const o=e.target.closest('[data-open]'),d=e.target.closest('[data-del]');if(o)mtOpen(o.dataset.open);
-if(d){const id=d.dataset.del;MT.lib=MT.lib.filter(r=>r.id!==id);await TDB.del(id);if(MT.cur&&MT.cur.id===id){stopAll();MT.song=null;MT.cur=null;MT.L=null;S.mtId=null;save()}renderMyTabs()}};
-$('#tbTr').onchange=e=>{S.mtTr=+e.target.value;S.mtSec=0;save();stopAll();renderMyTabs()};
-$('#tbRep').onchange=e=>{S.mtRep=e.target.checked;save();stopAll();renderMyTabs()};
-$('#tbSp').oninput=e=>$('#tbSv').textContent=e.target.value+'%';
-$('#tbTab').onclick=e=>{const g=e.target.closest('.nt');if(g&&MT.L)selNote(+g.dataset.i,MT.L,'#tbTab','#tbBd')};
-$('#tbGo').onclick=e=>runBtn(e.currentTarget,()=>{const L=MT.L;if(!L||!L.ev.length)return resetBtns();const box=$('#tbTab'),bd=$('#tbBd'),cur=$('#tbcur');
-const go=ts=>{const c=ac(),spb=60/(L.bpm*(+$('#tbSp').value/100)),t0=ts??c.currentTime+.25,len=Math.ceil(L.total-1e-6);let k=0,bi=0;
-if($('#tbMet').checked)L.bars.forEach(b=>{for(let q=0;q<4;q++)click(t0+(b.at+q)*spb,q===0)});
-const pump=()=>{const lim=c.currentTime+.8;while(k<L.ev.length&&t0+L.ev[k].at*spb<lim){const e=L.ev[k],t=t0+e.at*spb;let d=e.d;if(!d){const nx=L.ev.slice(k).find(x=>x.d>0);d=nx?nx.d:1}
-const o=noteOpts(e,Math.max(d,e.hold||0),spb,false);if(e.hold)o.dur=Math.max(o.dur,e.hold*spb*1.05);if(e.ghost)o.vol=(o.vol||.5)*.6;pluck(L.tun[e.s]+e.f,t,o);at(t,()=>flash(bd,e.s,e.f,Math.max(120,d*spb*900)));k++}
-while(bi<L.bars.length&&t0+L.bars[bi].at*spb<lim){const j=bi;at(t0+L.bars[j].at*spb,()=>mtBoard(j));bi++}};
-pump();const id=setInterval(pump,120);P.stops.push(()=>clearInterval(id));
-cancelAnimationFrame(P.raf);const tick=()=>{let r=(c.currentTime-t0)/spb;if(r<0)r+=len;const b=Math.max(0,Math.min(L.total,r)),x=50+b*L.bx;if(cur){cur.setAttribute('x1',x);cur.setAttribute('x2',x)}if(x>box.scrollLeft+box.clientWidth-80||x<box.scrollLeft)box.scrollLeft=x-80;P.raf=requestAnimationFrame(tick)};tick();
-at(t0+len*spb-.4,()=>{clearInterval(id);if($('#tbLoop').checked)go(t0+len*spb);else at(t0+len*spb,resetBtns)})};go()});
 /* ---------- tools ---------- */
 const setMt=v=>{v=Math.max(30,Math.min(240,v));$('#mtB').value=v;$('#mtV').textContent=v};
 function renderTools(){chips($('#mtBeats'),[[2,'2'],[3,'3'],[4,'4'],[6,'6']],S.mtBeats,v=>{S.mtBeats=+v;save();renderTools()});lights($('#mtL'),S.mtBeats,-1);
@@ -1358,7 +782,7 @@ $('#tunAll').onclick=e=>runBtn(e.currentTarget,()=>{const t=ac().currentTime+.1;
 
 /* ---------- setup ---------- */
 S.tone='clean';rtLoad('clean');
-$('#frets').value=FR;$('#frets').onchange=e=>{S.frets=+e.target.value;FR=S.frets;TRADL=null;save();geom();WS.sig='';EFF.sig='';stopAll();R[view]()};
+$('#frets').value=FR;$('#frets').onchange=e=>{S.frets=+e.target.value;FR=S.frets;save();geom();stopAll();R[view]()};
 const hand=()=>chips($('#hand'),[[0,'Right hand'],[1,'Left hand']],S.left?1:0,v=>{S.left=v==='1';save();hand();R[view]();if(view==='chords'){const n=$('#trNow').textContent;if(LIB[n])showTr(n)}});hand();
 $('#key').innerHTML=SH.map((n,i)=>`<option value="${i}">${both(i)}</option>`).join('');$('#key').value=S.key;
 $('#fbNote').innerHTML=SH.map((n,i)=>`<option value="${i}">${both(i)}</option>`).join('');
@@ -1379,7 +803,7 @@ const names=Object.keys(LIB);['#trA','#trB'].forEach((id,i)=>{$(id).innerHTML=na
 $('#trA').onchange=()=>showTr($('#trA').value);
 const tb=()=>$('#trBv').textContent=$('#trBpm').value+' BPM';$('#trBpm').oninput=tb;tb();
 const kb=()=>$('#kBv').textContent=$('#kB').value+' BPM';$('#kB').oninput=kb;kb();
-const R={scales:renderScales,fretboard:renderFb,chords:()=>{renderCaged();renderChords();renderTrainer()},triads:renderTriads,arpeggios:renderArps,keys:renderKeys,licks:renderLicks,mytabs:renderMyTabs,jam:renderJam,tools:renderTools};
+const R={scales:renderScales,fretboard:renderFb,chords:()=>{renderCaged();renderChords();renderTrainer()},triads:renderTriads,arpeggios:renderArps,keys:renderKeys,tools:renderTools};
 let view='scales';
 function show(){const h=location.hash.slice(1);view=R[h]?h:'scales';stopAll();$('#sheet').hidden=true;$$('.view').forEach(x=>x.hidden=x.id!==view);$$('#tabs a').forEach(a=>{const on=a.getAttribute('href')==='#'+view;a.setAttribute('aria-current',on?'page':'false');if(on)a.scrollIntoView({block:'nearest',inline:'nearest'})});R[view]()}
 $('#key').onchange=e=>{S.key=+e.target.value;save();stopAll();R[view]()};
