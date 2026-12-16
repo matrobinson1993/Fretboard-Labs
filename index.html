@@ -47,10 +47,10 @@ button,select,input{font:inherit;color:inherit}
 .keysel{flex:none;display:flex;align-items:center;gap:6px;font-weight:600;font-size:14px;color:var(--mut)}
 select{min-height:44px;font-size:16px;padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:var(--card)}
 </style>
-<header class="hero"><div class="wrap"><button class="btn" id="inst" type="button" hidden style="float:right;margin-left:12px">Install app</button><h1>Fretboard Lab</h1><p>Scales, chords, triads, arpeggios, keys and licks you can play. Tap any spot on the neck to hear it.</p></div></header>
+<header class="hero"><div class="wrap"><button class="btn" id="inst" type="button" hidden style="float:right;margin-left:12px">Install app</button><h1>Fretboard Lab</h1><p>Scales, chords, triads, arpeggios, keys and soloing over chords. Tap any spot on the neck to hear it.</p></div></header>
 <nav class="bar"><div class="wrap">
 <div class="tabs scroll" id="tabs">
-<a href="#scales">Scales</a><a href="#fretboard">Fretboard</a><a href="#chords">Chords</a><a href="#triads">Triads</a><a href="#arpeggios">Arpeggios</a><a href="#keys">Keys</a><a href="#tools">Tools</a>
+<a href="#scales">Scales</a><a href="#fretboard">Fretboard</a><a href="#chords">Chords</a><a href="#triads">Triads</a><a href="#arpeggios">Arpeggios</a><a href="#keys">Keys</a><a href="#soloing">Soloing</a><a href="#tools">Tools</a>
 </div>
 </div></nav>
 <div class="wrap set">
@@ -112,7 +112,8 @@ input[type=range]{width:170px;accent-color:var(--acc);min-height:30px}
 .gocc{margin-top:8px}.gocl{margin:0 0 4px;font-size:13px;font-weight:600;color:var(--mut)}
 .gcard .boardbox{overflow:hidden}
 .tabfit{background:#fff;border-radius:12px;padding:4px 2px}.tabfit svg{width:100%;height:auto;display:block}.tabfit .cur{display:none}
-.gsrow{padding:8px 0 4px;border-top:1px solid #e5e7eb;cursor:pointer}.gsrow:first-child{border-top:0}.gshd{display:flex;align-items:center;gap:8px;margin-bottom:3px}.gspill{font:700 12px Archivo,sans-serif;padding:2px 10px;border-radius:999px}.gsfr{font-size:12px;color:var(--mut);font-weight:600}.gstrip{display:block;width:100%;height:auto;background:#fff;border-radius:8px}.gstrip .gnum{font:600 8px Archivo,sans-serif;fill:#64748b;text-anchor:middle}.gtab{margin-top:4px}.gohd{display:flex;align-items:center;gap:8px}.gohd .gocl,.gohd h3{flex:1}.gohd h3{margin:0}.gobtn{padding:5px 14px;font-size:13px;margin-bottom:4px}.gbar{fill:#111}.dot.g.gk0 circle{fill:#92400e}.dot.g.gk1 circle{fill:#166534}.dot.g.gk2 circle{fill:#1e40af}.dot.g.gk3 circle{fill:#9d174d}.dot.g.gk4 circle{fill:#5b21b6}.dot.g.gk5 circle{fill:#3f3f46}.dot.g.gshare circle{fill:#111;stroke:#f59e0b;stroke-width:3}.dot.g.gpass circle{fill:#fff;stroke:#eab308;stroke-width:3}.dot.g.gpass text{fill:#57534e;font-weight:700}.dot.g.gct circle{fill:#111;stroke:#16a34a;stroke-width:3.5}.spr{color:#dc2626}.spc{color:#15803d}.spp{color:#a16207}.chip.spt[aria-pressed=false]{opacity:.45;text-decoration:line-through}.chip.spt.tr[aria-pressed=true]{background:#dc2626;color:#fff;border-color:#dc2626}.chip.spt.tc[aria-pressed=true]{background:#fff;color:#15803d;border:2px solid #16a34a}.chip.spt.tp[aria-pressed=true]{background:#fff;color:#a16207;border:2px solid #eab308}.spk{display:inline-block;color:#fff;font-weight:700;font-size:12px;padding:2px 9px;border-radius:999px;margin:0 4px 4px 0}.gcard.gnow{box-shadow:0 0 0 3px var(--acc)}.qzset{margin:10px 0}.dot.g.gok circle{fill:#14b8a6}.dot.g.gbad circle{fill:#e3201b;stroke:#fff;stroke-width:2}#qzBd .gnum{font-size:13px}.qzset h3{margin:0 0 4px}.qzbtns{display:flex;gap:8px;flex-basis:100%}#qzMsg{flex-basis:100%}.btn.ghost{background:var(--card);color:var(--ink);border:1px solid #d6d3d1}.ghbar{fill:#fcd34d;opacity:.75}.ghd{fill:#fde68a}.ghx{fill:none;stroke:#b45309;stroke-width:1.6}.gsn{font:700 12px Archivo,sans-serif;fill:#555;text-anchor:middle;dominant-baseline:central}.ginfo p{margin:6px 0;line-height:1.45}.ginfo details{margin-top:6px}.ginfo summary{font-weight:700;cursor:pointer;color:var(--acc)}.tset .gcard{margin-top:10px}.tset>.gcard:first-child{margin-top:22px}.gshd{flex-wrap:wrap}.gstrip .gsx{font:700 9px Archivo,sans-serif;fill:#475569;text-anchor:middle;dominant-baseline:central}.dot.g.op circle{fill:#fff;stroke:#111;stroke-width:2}.dot.g.op text{fill:#111}.dot.g.op.gr circle{fill:#fff;stroke:#e3201b}.dot.g.op.gr text{fill:#e3201b}.dot.g.op.gbl circle{fill:#fff;stroke:#1d4ed8}.dot.g.op.gbl text{fill:#1d4ed8}
+.gsrow{padding:8px 0 4px;border-top:1px solid #e5e7eb;cursor:pointer}.gsrow:first-child{border-top:0}.gshd{display:flex;align-items:center;gap:8px;margin-bottom:3px}.gspill{font:700 12px Archivo,sans-serif;padding:2px 10px;border-radius:999px}.gsfr{font-size:12px;color:var(--mut);font-weight:600}.gstrip{display:block;width:100%;height:auto;background:#fff;border-radius:8px}.gstrip .gnum{font:600 8px Archivo,sans-serif;fill:#64748b;text-anchor:middle}.gtab{margin-top:4px}.gohd{display:flex;align-items:center;gap:8px}.gohd .gocl,.gohd h3{flex:1}.gohd h3{margin:0}.gobtn{padding:5px 14px;font-size:13px;margin-bottom:4px}.gbar{fill:#111}.dot.g.gk0 circle{fill:#92400e}.dot.g.gk1 circle{fill:#166534}.dot.g.gk2 circle{fill:#1e40af}.dot.g.gk3 circle{fill:#9d174d}.dot.g.gk4 circle{fill:#5b21b6}.dot.g.gk5 circle{fill:#3f3f46}.dot.g.gshare circle{fill:#111;stroke:#f59e0b;stroke-width:3}.dot.g.gpass circle{fill:#fff;stroke:#eab308;stroke-width:3}.dot.g.gpass text{fill:#57534e;font-weight:700}.dot.g.gct circle{fill:#111;stroke:#16a34a;stroke-width:3.5}.spr{color:#dc2626}.spc{color:#15803d}.spp{color:#a16207}.chip.spt[aria-pressed=false]{opacity:.45;text-decoration:line-through}.chip.spt.tr[aria-pressed=true]{background:#dc2626;color:#fff;border-color:#dc2626}.chip.spt.tc[aria-pressed=true]{background:#fff;color:#15803d;border:2px solid #16a34a}.chip.spt.tp[aria-pressed=true]{background:#fff;color:#a16207;border:2px solid #eab308}.spk{display:inline-block;color:#fff;font-weight:700;font-size:12px;padding:2px 9px;border-radius:999px;margin:0 4px 4px 0}.soseq{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:10px 0}.sochip{display:flex;flex-direction:column;align-items:center;min-width:64px;padding:6px 10px;border-radius:12px;border:1px solid var(--line);background:#fff;cursor:pointer;font:inherit}.sochip b{font-size:15px}.sochip span{font-size:13px}.sochip small{font-size:11px;color:var(--mut)}.sochip.on{border:2px solid var(--acc);box-shadow:0 0 0 2px #fde68a}.soar{color:var(--mut)}.soed{background:#fff;border-radius:12px;padding:10px;margin:6px 0;border:1px solid var(--line)}.soed .f{margin:6px 0}.chips.sm .chip{min-height:36px;padding:4px 10px;font-size:13px}.soadd .chip{font-size:14px}.sochg{padding:8px 0;border-top:1px solid #e7e5e4}.sochg>b{display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin-bottom:4px}.sochg small{color:var(--mut)}
+.gcard.gnow{box-shadow:0 0 0 3px var(--acc)}.qzset{margin:10px 0}.dot.g.gok circle{fill:#14b8a6}.dot.g.gbad circle{fill:#e3201b;stroke:#fff;stroke-width:2}#qzBd .gnum{font-size:13px}.qzset h3{margin:0 0 4px}.qzbtns{display:flex;gap:8px;flex-basis:100%}#qzMsg{flex-basis:100%}.btn.ghost{background:var(--card);color:var(--ink);border:1px solid #d6d3d1}.ghbar{fill:#fcd34d;opacity:.75}.ghd{fill:#fde68a}.ghx{fill:none;stroke:#b45309;stroke-width:1.6}.gsn{font:700 12px Archivo,sans-serif;fill:#555;text-anchor:middle;dominant-baseline:central}.ginfo p{margin:6px 0;line-height:1.45}.ginfo details{margin-top:6px}.ginfo summary{font-weight:700;cursor:pointer;color:var(--acc)}.tset .gcard{margin-top:10px}.tset>.gcard:first-child{margin-top:22px}.gshd{flex-wrap:wrap}.gstrip .gsx{font:700 9px Archivo,sans-serif;fill:#475569;text-anchor:middle;dominant-baseline:central}.dot.g.op circle{fill:#fff;stroke:#111;stroke-width:2}.dot.g.op text{fill:#111}.dot.g.op.gr circle{fill:#fff;stroke:#e3201b}.dot.g.op.gr text{fill:#e3201b}.dot.g.op.gbl circle{fill:#fff;stroke:#1d4ed8}.dot.g.op.gbl text{fill:#1d4ed8}
 .gmute{font:700 15px Archivo,sans-serif;fill:#555;text-anchor:middle;dominant-baseline:central}
 .gmap{display:block;width:100%;height:auto;background:#fff;border-radius:12px}.gmap .gml{font:700 11px Archivo,sans-serif;fill:#222;dominant-baseline:central}
 .gmap .gmb{font:700 10px Archivo,sans-serif;text-anchor:middle;dominant-baseline:central}.gmap .gnum{font:500 10px Archivo,sans-serif;fill:#444;text-anchor:middle}.gmrow{cursor:pointer}
@@ -237,12 +238,24 @@ h3{font-size:24px;margin:36px 0 4px}
 <h3>Common progressions</h3>
 <div class="ctl"><div class="f">Tempo <b id="kBv"></b><input type="range" id="kB" min="50" max="160" value="90" aria-label="Progression tempo"></div></div>
 <div class="prog" id="kProg"></div>
-<h3 style="margin-top:26px">Solo over a progression</h3>
-<p class="lead">Pick a progression and an area of the neck. You'll see every chord's shape in that area, which notes they share, the chord tones to land on, and the passing tones in between.</p>
-<div class="ctl"><label class="f">Progression <select id="spP"></select></label>
-<div class="f">Area<div class="chips" id="spA"></div></div>
+</div></section>
+<section class="view" id="soloing" hidden><div class="wrap">
+<h2 id="soT">Soloing over chords</h2><p class="lead">Build any chord progression, then see where every chord sits in one area of the neck, which notes they share, the chord tones to land on and the passing tones in between.</p>
+<article class="gcard"><h3>Your progression</h3>
+<div class="ctl"><div class="f">Key type<div class="chips" id="soMode"></div></div><label class="f">Start from <select id="soPre"></select></label><button class="btn ghost" id="soClr" type="button">Clear</button></div>
+<div class="soseq" id="soSeq"></div>
+<div id="soEd"></div>
+<p class="gocl" style="margin-top:12px">Add a chord from the key</p>
+<div class="ctl"><div class="f">Add as<div class="chips" id="so7"></div></div></div>
+<div class="chips soadd" id="soAdd"></div>
+<button class="btn ghost" id="soAny" type="button" style="margin-top:8px">+ Any other chord</button>
+<p class="sub" id="soFit"></p>
+</article>
+<div class="ctl"><div class="f">Area<div class="chips" id="spA"></div></div>
 <div class="f">Show<div class="chips" id="spL"></div></div>
+<div class="f">Tempo <b id="soBv"></b><input type="range" id="soB" min="50" max="180" value="90" aria-label="Play-along tempo"></div>
 <button class="btn" id="spGo" type="button">Play along</button></div>
+<div id="soCh"></div>
 <div id="spG"></div>
 </div></section>
 
@@ -733,7 +746,7 @@ $('#kT').textContent=`Chords in ${nn(S.key,S.mode==='minor')} ${S.mode}`;
 chips($('#kMode'),[['major','Major'],['minor','Minor']],S.mode,v=>{S.mode=v;save();stopAll();renderKeys()});
 chips($('#k7'),[[0,'Triads'],[1,'7th chords']],S.k7?1:0,v=>{S.k7=v==='1';save();renderKeys()});
 renderKeyCards();renderKeyBoard(S.key+M.iv[S.kSel],kq(S.kSel));
-renderSolo();$('#kProg').innerHTML=M.pr.map((p,i)=>`<div class="prow"><div><b>${p[0]}</b><span>${p[1].map(d=>kName(S.key+M.iv[d],p[2]||kq(d))).filter((x,j,a)=>p[1].length<8||j===0||x!==a[j-1]).join(' – ')}</span></div><button class="btn" type="button" data-p="${i}">Play</button></div>`).join('');
+$('#kProg').innerHTML=M.pr.map((p,i)=>`<div class="prow"><div><b>${p[0]}</b><span>${p[1].map(d=>kName(S.key+M.iv[d],p[2]||kq(d))).filter((x,j,a)=>p[1].length<8||j===0||x!==a[j-1]).join(' – ')}</span></div><button class="btn" type="button" data-p="${i}">Play</button></div>`).join('');
 }
 $('#kCards').onclick=e=>{const b=e.target.closest('.card');if(!b)return;S.kSel=+b.dataset.d;save();const M=MODES[S.mode],r=S.key+M.iv[S.kSel],q=kq(S.kSel);renderKeyCards();renderKeyBoard(r,q);strum(voicing(r,q),ac().currentTime+.02,.45)};
 $('#kProg').onclick=e=>{const btn=e.target.closest('[data-p]');if(!btn)return;const pr=MODES[S.mode].pr[+btn.dataset.p];
@@ -741,33 +754,75 @@ runBtn(btn,()=>{const M=MODES[S.mode],spb=60/+$('#kB').value,t0=ac().currentTime
 pr[1].forEach((d,bar)=>{const q=pr[2]||kq(d),r=S.key+M.iv[d],fr=voicing(r,q);for(let b=0;b<8;b++)strum(fr,t0+(bar*4+b/2)*spb,b===0?.42:b%2?.18:.26,b%2===1);at(t0+bar*4*spb,()=>{S.kSel=d;renderKeyCards();renderKeyBoard(r,q)})});
 at(t0+pr[1].length*4*spb,resetBtns)})};
 
-/* ---------- solo over a progression ---------- */
+/* ---------- soloing over chords ---------- */
 const PL=['R','♭2','2','♭3','3','4','♭5','5','♭6','6','♭7','7'],PP=['R','♭2','2','♭3','3','4','♯4','5','♭6','6','♭7','7'],SPS=[[3,4,5],[2,3,4],[1,2,3],[0,1,2]];let SP=null;
-function spGrip(root,ci,a,b){const tri=ci.slice(0,3),c=(a+b)/2;let best=null,bs=1e9;SPS.forEach((set,si)=>{for(let f0=a;f0<=b;f0++)for(let f1=a;f1<=b;f1++)for(let f2=a;f2<=b;f2++){const fr=[f0,f1,f2],ps=fr.map((f,i)=>pc(OPEN[set[i]]+f-root));if(!ps.every(x=>tri.includes(x))||new Set(ps).size<3)continue;const mx=Math.max(...fr),mn=Math.min(...fr);if(mx-mn>3)continue;const sc=Math.abs((mx+mn)/2-c)+si*.35;if(sc<bs){bs=sc;best={set,fr}}}});
+const SQI={...QI,sus2:[0,2,7],sus4:[0,5,7],add9:[0,4,7,2],aug:[0,4,8]},SQ=[['maj','maj'],['m','m'],['7','7'],['maj7','maj7'],['m7','m7'],['dim','dim'],['m7b5','m7♭5'],['sus2','sus2'],['sus4','sus4'],['add9','add9'],['aug','aug'],['5','5']];
+const sqN=q=>QN[q]??(q==='aug'?'+':q),soM=()=>S.soMode==='minor'?'minor':'major',soMn=()=>soM()==='minor';
+const soName=c=>nn(S.key+c.iv,soMn())+sqN(c.q);
+function soRN(c){const M=MODES[soM()],d=M.iv.indexOf(pc(c.iv));if(d>=0){if(M.t[d]===c.q)return M.n[d];if(M.s[d]===c.q)return M.n7[d]}
+const B=['I','♭II','II','♭III','III','IV','♯IV','V','♭VI','VI','♭VII','VII'][pc(c.iv)],lo=['m','m7','dim','m7b5'].includes(c.q),n=lo?B.toLowerCase():B;return n+({dim:'°',m7b5:'ø7','7':'7',maj7:'maj7',m7:'7',sus2:'sus2',sus4:'sus4',add9:'add9',aug:'+','5':'5'}[c.q]||'')}
+function soVoice(r,q){if(SHAPES[q])return voicing(r,q);const v=cagedList(r,q).sort((a,b)=>a.hi-b.hi)[0];return v?v.fr:voicing(r,'maj')}
+function soSeq(){if(S.soSeq===undefined)S.soSeq=[[0,'maj',1],[7,'maj',1],[9,'m',1],[5,'maj',1]];return(S.soSeq||[]).map(([iv,q,bars])=>({iv,q,bars}))}
+function soSave(seq){S.soSeq=seq.map(c=>[c.iv,c.q,c.bars]);save()}
+function spGrip(root,ci,a,b){const tri=ci.slice(0,3),c=(a+b)/2;let best=null,bs=1e9;if(new Set(tri).size<3)return null;SPS.forEach((set,si)=>{for(let f0=a;f0<=b;f0++)for(let f1=a;f1<=b;f1++)for(let f2=a;f2<=b;f2++){const fr=[f0,f1,f2],ps=fr.map((f,i)=>pc(OPEN[set[i]]+f-root));if(!ps.every(x=>tri.includes(x))||new Set(ps).size<3)continue;const mx=Math.max(...fr),mn=Math.min(...fr);if(mx-mn>3)continue;const sc=Math.abs((mx+mn)/2-c)+si*.35;if(sc<bs){bs=sc;best={set,fr}}}});
 if(!best)return null;const o=[-1,-1,-1,-1,-1,-1];best.set.forEach((st,i)=>o[st]=best.fr[i]);return o}
 let spCur=-1;const spLy=()=>Object.assign({r:1,c:1,p:1},S.spL||{}),spKind=(iv,ci)=>iv===0?'r':ci.includes(iv)?'c':'p';
-function renderSolo(){const L=spLy(),lb=$('#spL');lb.innerHTML=[['r','Roots','tr'],['c','Chord tones','tc'],['p','Passing tones','tp']].map(([k,n,c])=>`<button type="button" class="chip spt ${c}" data-l="${k}" aria-pressed="${!!L[k]}">${n}</button>`).join('');
-lb.onclick=e=>{const b=e.target.closest('[data-l]');if(!b)return;const L2=spLy();L2[b.dataset.l]=L2[b.dataset.l]?0:1;S.spL=L2;save();renderSolo()};
-const M=MODES[S.mode],mn=S.mode==='minor',pr=M.pr,pi=Math.min(S.spP||0,pr.length-1),P=pr[pi];
-const sel=$('#spP');sel.innerHTML=pr.map((p,i)=>`<option value="${i}">${p[0]}</option>`).join('');sel.value=pi;
+function soBuilder(){const seq=soSeq(),M=MODES[soM()],mn=soMn(),sel=S.soSel??-1;
+chips($('#soMode'),[['major','Major'],['minor','Minor']],soM(),v=>{S.soMode=v;save();stopAll();renderSoloing()});
+$('#soPre').innerHTML='<option value="">Pick a preset…</option>'+M.pr.map((p,i)=>`<option value="${i}">${p[0]}</option>`).join('');
+$('#soSeq').innerHTML=seq.length?seq.map((c,i)=>`<button type="button" class="sochip${i===sel?' on':''}" data-i="${i}"><b>${soRN(c)}</b><span>${soName(c)}</span><small>${c.bars} bar${c.bars>1?'s':''}</small></button>`).join('<span class="soar">→</span>'):'<p class="sub">No chords yet. Add some below.</p>';
+const c=seq[sel];$('#soEd').innerHTML=c?`<div class="soed"><div class="gohd"><p class="gocl">Edit chord ${sel+1}: <b>${soRN(c)} · ${soName(c)}</b></p><button class="btn ghost gobtn" data-e="done" type="button">Done</button></div>
+<div class="f">Root<div class="chips sm">${Array.from({length:12},(_,k)=>`<button type="button" class="chip" data-e="r" data-v="${k}" aria-pressed="${pc(c.iv)===k}">${nn(S.key+k,mn)}</button>`).join('')}</div></div>
+<div class="f">Type<div class="chips sm">${SQ.map(([q,n])=>`<button type="button" class="chip" data-e="q" data-v="${q}" aria-pressed="${c.q===q}">${n}</button>`).join('')}</div></div>
+<div class="f">Length<div class="chips sm">${[1,2,4].map(b=>`<button type="button" class="chip" data-e="b" data-v="${b}" aria-pressed="${c.bars===b}">${b} bar${b>1?'s':''}</button>`).join('')}</div></div>
+<div class="ctl"><button class="btn ghost" data-e="l" type="button">◀ Move</button><button class="btn ghost" data-e="rt" type="button">Move ▶</button><button class="btn ghost" data-e="dup" type="button">Duplicate</button><button class="btn ghost" data-e="x" type="button">Remove</button></div></div>`:(seq.length?'<p class="sub">Tap a chord above to change its root, type or length, move or remove it.</p>':'');
+chips($('#so7'),[['0','Triads'],['1','7th chords']],S.so7?'1':'0',v=>{S.so7=v==='1';save();soBuilder()});
+$('#soAdd').innerHTML=M.iv.map((iv,d)=>{const q=S.so7?M.s[d]:M.t[d];return`<button type="button" class="chip" data-iv="${iv}" data-q="${q}"><b>${S.so7?M.n7[d]:M.n[d]}</b> ${nn(S.key+iv,mn)}${sqN(q)}</button>`}).join('');
+// best-fit key hint
+const fitIn=(k,mo)=>{const sc=MODES[mo].iv;let t=0,n=0;seq.forEach(c=>(SQI[c.q]||QI.maj).forEach(x=>{n+=c.bars;if(sc.includes(pc(S.key+c.iv+x-k)))t+=c.bars}));return n?t/n:1};
+const cur=fitIn(S.key,soM());let best=[S.key,soM(),cur];for(let k=0;k<12;k++)for(const mo of['major','minor']){const f=fitIn(k,mo);if(f>best[2]+.001)best=[k,mo,f]}
+const out=[...new Set(seq.flatMap(c=>(SQI[c.q]||QI.maj).map(x=>pc(S.key+c.iv+x))))].filter(x=>!M.iv.includes(pc(x-S.key)));
+$('#soFit').innerHTML=!seq.length?'':(out.length?`Notes outside ${nn(S.key,mn)} ${soM()}: <b>${out.map(x=>nn(x,mn)).join(', ')}</b> (borrowed or chromatic chords are fine; they're shown as chord tones on their own chord). `:`Every chord fits ${nn(S.key,mn)} ${soM()}. `)+(best[2]>=cur+.1&&best[2]>.95?`<button class="btn ghost gobtn" type="button" id="soKey" data-k="${best[0]}" data-m="${best[1]}">Fits ${nn(best[0],best[1]==='minor')} ${best[1]} better: switch key</button>`:'')}
+function renderSoloing(){const L=spLy();soBuilder();const seq=soSeq(),M=MODES[soM()],mn=soMn();
+$('#soT').textContent=`Soloing over chords in ${nn(S.key,mn)} ${soM()}`;
+const bv=()=>$('#soBv').textContent=$('#soB').value+' BPM';$('#soB').oninput=bv;bv();
+$('#spL').innerHTML=[['r','Roots','tr'],['c','Chord tones','tc'],['p','Passing tones','tp']].map(([k,n,c])=>`<button type="button" class="chip spt ${c}" data-l="${k}" aria-pressed="${!!L[k]}">${n}</button>`).join('');
 const ps=positions(SC.find(x=>x.id===(mn?'mpent':'Mpent'))).map((d,k)=>{let lo=Math.min(...d.map(q=>q.f)),hi=Math.max(...d.map(q=>q.f));if(lo===0&&hi+12<=FR){lo+=12;hi+=12}return{k,lo,hi}}),ai=Math.min(S.spA||0,4),A=ps[ai];
-chips($('#spA'),ps.map((x,k)=>[k,`Shape ${k+1} · ${x.lo}–${x.hi}`]),ai,v=>{S.spA=+v;save();stopAll();renderSolo()});
-const[a,b]=gwin(A.lo,A.hi),seen=[],ch=[];P[1].forEach(d=>{const q=P[2]||kq(d),key=d+q;if(!seen.includes(key)){seen.push(key);ch.push({d,q,r:S.key+M.iv[d]})}});
-ch.forEach((c,i)=>{c.i=i;c.ci=QI[c.q]||QI.maj;c.nm=kName(c.r,c.q);c.rn=(S.k7||P[2]?M.n7:M.n)[c.d];if(P[2])c.rn=M.n[c.d]+(P[2]==='7'?'7':'');c.col=SHT[i%6]});
+chips($('#spA'),ps.map((x,k)=>[k,`Shape ${k+1} · ${x.lo}–${x.hi}`]),ai,v=>{S.spA=+v;save();stopAll();renderSoloing()});
+if(!seq.length){$('#spG').innerHTML='';$('#soCh').innerHTML='';SP=null;return}
+const[a,b]=gwin(A.lo,A.hi),ch=[];seq.forEach(c=>{if(!ch.some(x=>x.iv===c.iv&&x.q===c.q))ch.push({iv:c.iv,q:c.q})});
+ch.forEach((c,i)=>{c.i=i;c.r=S.key+c.iv;c.ci=SQI[c.q]||QI.maj;c.nm=soName(c);c.rn=soRN(c);c.col=SHT[i%6]});
 const inK=m=>M.iv.includes(pc(m-S.key)),notes=[];for(let st=0;st<6;st++)for(let f=a;f<=b;f++){const m=OPEN[st]+f;if(inK(m)||ch.some(c=>c.ci.includes(pc(m-c.r))))notes.push({s:st,f,m})}
-SP={ch,a,b,notes,P,mn};
-const cards=ch.map(c=>{const d=notes.map(n=>{const iv=pc(n.m-c.r),k=spKind(iv,c.ci);return L[k]?{s:n.s,f:n.f,l:k==='p'?PP[iv]:PL[iv],c:k==='r'?'gr':k==='c'?'gct':'gpass'}:null}).filter(Boolean),fr=spGrip(c.r,c.ci,a,b),occ={d,lab:`${c.rn} · ${c.nm} · land on ${c.ci.map(x=>PL[x]).join(' ')}`};if(fr){occ.fr=fr;occ.ghost=1;occ.btn='Strum'}
+SP={ch,a,b,notes,mn,seq};
+const cards=ch.map(c=>{const d=notes.map(n=>{const iv=pc(n.m-c.r),k=spKind(iv,c.ci);if(k==='p'&&!inK(n.m))return null;return L[k]?{s:n.s,f:n.f,l:k==='p'?PP[iv]:PL[iv],c:k==='r'?'gr':k==='c'?'gct':'gpass'}:null}).filter(Boolean),fr=spGrip(c.r,c.ci,a,b),occ={d,lab:`${c.rn} · ${c.nm} · land on ${c.ci.map(x=>PL[x]).join(' ')}`};if(fr){occ.fr=fr;occ.ghost=1;occ.btn='Strum'}else{occ.fr=soVoice(c.r,c.q);occ.btn='Strum';occ.nohalo=1}
 const pass=M.iv.map(x=>pc(S.key+x-c.r)).filter(x=>!c.ci.includes(x)).map(x=>PP[x]);
-return{t:`${c.rn} · ${c.nm}`,ci:c.i,bc:c.col,sub:`<b class="spr">Root</b> ${nn(c.r,mn)} · <b class="spc">Chord tones</b> ${c.ci.slice(1).map(x=>nn(c.r+x,mn)+' '+PL[x]).join(', ')} · <b class="spp">Passing</b> ${pass.join(' ')}. Move through passing tones, but land on a root or chord tone when the chord changes. Amber halo = a triad grip you can strum here.`,occ:[occ]}});
-const head=`<article class="gcard" id="spOvC"><h3>${P[0]} in ${nn(S.key,mn)} ${S.mode} · frets ${A.lo}–${A.hi}</h3><p class="sub" id="spNow">${ch.map(c=>`<span class="spk" style="background:${c.col}">${c.rn} ${c.nm}</span>`).join(' ')}<br>Each chord's notes are in its colour. <b>Black with a gold ring</b> = shared by two or more chords: a safe note across the change. <b>Hollow</b> = passing tones from the key. During Play along it switches to the playing chord: red roots, green-ringed chord tones, yellow-ringed passing tones.</p><div class="boardbox gbox"><div id="spOv"></div></div></article>`;
-guide($('#spG'),'sp',cards,{head});spOver(spCur)}
-function spOver(cur){if(!SP)return;spCur=cur;const L=spLy(),{ch,a,b,notes,mn}=SP,d=notes.map(n=>{if(cur>=0){const c=ch[cur],iv=pc(n.m-c.r),k=spKind(iv,c.ci);return L[k]?{s:n.s,f:n.f,l:k==='p'?PP[iv]:PL[iv],c:k==='r'?'gr':k==='c'?'gct':'gpass'}:null}
-const inn=ch.filter(c=>c.ci.includes(pc(n.m-c.r))),k=ch.some(c=>pc(n.m-c.r)===0)?'r':inn.length?'c':'p';if(!L[k]&&!(k==='r'&&L.c))return null;return{s:n.s,f:n.f,l:nn(n.m,mn),c:inn.length>1?'gshare':inn.length?'gk'+inn[0].i:'gpass'}}).filter(Boolean);gboard($('#spOv'),d,a,b);
+return{t:`${c.rn} · ${c.nm}`,ci:c.i,bc:c.col,sub:`<b class="spr">Root</b> ${nn(c.r,mn)} · <b class="spc">Chord tones</b> ${c.ci.slice(1).map(x=>nn(c.r+x,mn)+' '+PL[x]).join(', ')} · <b class="spp">Passing</b> ${pass.join(' ')}. Move through passing tones, but land on a root or chord tone when the chord changes.${fr?' Amber halo = a triad grip you can strum here.':''}`,occ:[occ]}});
+cards.forEach(c=>{const q=c.occ[0];if(q.nohalo){q.ghost=0;q.bar=null;delete q.nohalo;q.fr0=q.fr;delete q.fr;q.arp=0;q.strum=q.fr0}});
+const head=`<article class="gcard" id="spOvC"><h3>All chords · frets ${A.lo}–${A.hi}</h3><p class="sub" id="spNow">${ch.map(c=>`<span class="spk" style="background:${c.col}">${c.rn} ${c.nm}</span>`).join(' ')}<br>Each chord's notes are in its colour. <b>Black with a gold ring</b> = shared by two or more chords: a safe note across the change. <b>Hollow</b> = passing tones from the key. During Play along it switches to the playing chord: red roots, green-ringed chord tones, yellow-ringed passing tones.</p><div class="boardbox gbox"><div id="spOv"></div></div></article>`;
+guide($('#spG'),'sp',cards,{head});cards.forEach((c,i)=>{const q=c.occ[0];if(q.strum){const h=document.querySelector(`#spc${i} .gohd`);if(h&&!h.querySelector('button'))h.insertAdjacentHTML('beforeend',`<button class="btn gobtn" type="button" data-sst="${i}">Strum</button>`)}});
+// changes / voice leading
+const pairs=[];for(let i=0;i<seq.length;i++){const A1=seq[i],B1=seq[(i+1)%seq.length];if(seq.length<2)break;if(A1.iv===B1.iv&&A1.q===B1.q)continue;const k=A1.iv+A1.q+'>'+B1.iv+B1.q;if(!pairs.some(x=>x.k===k))pairs.push({k,A:ch.find(c=>c.iv===A1.iv&&c.q===A1.q),B:ch.find(c=>c.iv===B1.iv&&c.q===B1.q)})}
+$('#soCh').innerHTML=pairs.length?`<article class="gcard"><h3>The changes</h3><p class="sub">Notes the two chords share can ring straight through the change. The other chord tones move by a half or whole step into the next chord: aim your line along those moves.</p>${pairs.map(({A:x,B:y})=>{const ax=x.ci.map(i=>pc(x.r+i)),by=y.ci.map(i=>pc(y.r+i)),com=ax.filter(n=>by.includes(n)),mv=ax.filter(n=>!by.includes(n)).map(n=>{let best=null;by.forEach(t=>{let d=pc(t-n);if(d>6)d-=12;if(!best||Math.abs(d)<Math.abs(best.d))best={t,d}});return best&&Math.abs(best.d)<=2?`${nn(n,mn)} ${best.d>0?'↑':'↓'} ${nn(best.t,mn)} <small>(${Math.abs(best.d)===1?'½ step':'1 step'})</small>`:null}).filter(Boolean);
+return`<div class="sochg"><b><span class="spk" style="background:${x.col}">${x.rn} ${x.nm}</span>→<span class="spk" style="background:${y.col}">${y.rn} ${y.nm}</span></b><div>${com.length?`<span class="spc"><b>Keep:</b></span> ${com.map(n=>nn(n,mn)).join(', ')}`:'<span class="spp"><b>No shared notes</b></span>'}${mv.length?` · <b>Move:</b> ${mv.join(' · ')}`:''}</div></div>`}).join('')}</article>`:'';
+spOver(spCur)}
+function spOver(cur){if(!SP)return;spCur=cur;const L=spLy(),M=MODES[soM()],{ch,a,b,notes,mn}=SP,inK=m=>M.iv.includes(pc(m-S.key)),d=notes.map(n=>{if(cur>=0){const c=ch[cur],iv=pc(n.m-c.r),k=spKind(iv,c.ci);if(k==='p'&&!inK(n.m))return null;return L[k]?{s:n.s,f:n.f,l:k==='p'?PP[iv]:PL[iv],c:k==='r'?'gr':k==='c'?'gct':'gpass'}:null}
+const inn=ch.filter(c=>c.ci.includes(pc(n.m-c.r))),k=ch.some(c=>pc(n.m-c.r)===0)?'r':inn.length?'c':'p';if(!L[k]&&!(k==='r'&&L.c))return null;return{s:n.s,f:n.f,l:nn(n.m,mn),c:inn.length>1?'gshare':inn.length?'gk'+inn[0].i%6:'gpass'}}).filter(Boolean);gboard($('#spOv'),d,a,b);
 $$('#spG [id^=spc]').forEach((e,i)=>e.classList.toggle('gnow',i===cur));const nw=$('#spNow');if(nw&&cur>=0)nw.innerHTML=`<b>Now: ${ch[cur].rn} ${ch[cur].nm}</b> · <b class="spr">red</b> = root, <b class="spc">green ring</b> = chord tone, <b class="spp">yellow ring</b> = passing tone.`}
-$('#spP').onchange=e=>{S.spP=+e.target.value;save();stopAll();renderSolo()};
-$('#spGo').onclick=e=>runBtn(e.currentTarget,()=>{const M=MODES[S.mode],{P,ch}=SP,spb=60/+$('#kB').value,t0=ac().currentTime+.15;
-P[1].forEach((d,bar)=>{const q=P[2]||kq(d),r=S.key+M.iv[d],fr=voicing(r,q),ci=ch.findIndex(c=>c.d===d&&c.q===q);for(let k=0;k<8;k++)strum(fr,t0+(bar*4+k/2)*spb,k===0?.32:k%2?.13:.2,k%2===1);at(t0+bar*4*spb,()=>spOver(ci))});
-at(t0+P[1].length*4*spb,()=>{spCur=-1;renderSolo();resetBtns()})});
+$('#spL').onclick=e=>{const b=e.target.closest('[data-l]');if(!b)return;const L2=spLy();L2[b.dataset.l]=L2[b.dataset.l]?0:1;S.spL=L2;save();renderSoloing()};
+$('#spG').addEventListener('click',e=>{const b=e.target.closest('[data-sst]');if(!b)return;const c=SP.ch[+b.dataset.sst];strum(soVoice(c.r,c.q),ac().currentTime+.03,.45)});
+$('#soSeq').onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;const i=+b.dataset.i;S.soSel=S.soSel===i?-1:i;save();soBuilder();const c=soSeq()[i];if(c&&S.soSel===i)strum(soVoice(S.key+c.iv,c.q),ac().currentTime+.03,.4)};
+$('#soEd').onclick=e=>{const b=e.target.closest('[data-e]');if(!b)return;const seq=soSeq(),i=S.soSel,c=seq[i];if(!c&&b.dataset.e!=='done')return;const t=b.dataset.e,v=b.dataset.v;
+if(t==='done')S.soSel=-1;else if(t==='r')c.iv=+v;else if(t==='q')c.q=v;else if(t==='b')c.bars=+v;else if(t==='x'){seq.splice(i,1);S.soSel=-1}else if(t==='dup'){seq.splice(i+1,0,{...c});S.soSel=i+1}
+else if(t==='l'&&i>0){[seq[i-1],seq[i]]=[seq[i],seq[i-1]];S.soSel=i-1}else if(t==='rt'&&i<seq.length-1){[seq[i+1],seq[i]]=[seq[i],seq[i+1]];S.soSel=i+1}
+soSave(seq);stopAll();renderSoloing();if((t==='r'||t==='q')&&c)strum(soVoice(S.key+c.iv,c.q),ac().currentTime+.03,.4)};
+$('#soAdd').onclick=e=>{const b=e.target.closest('[data-iv]');if(!b)return;const seq=soSeq();seq.push({iv:+b.dataset.iv,q:b.dataset.q,bars:1});soSave(seq);stopAll();renderSoloing();strum(soVoice(S.key+(+b.dataset.iv),b.dataset.q),ac().currentTime+.03,.4)};
+$('#soAny').onclick=()=>{const seq=soSeq();seq.push({iv:0,q:'maj',bars:1});S.soSel=seq.length-1;soSave(seq);renderSoloing();$('#soEd').scrollIntoView({behavior:'smooth',block:'center'})};
+$('#soPre').onchange=e=>{const v=e.target.value;if(v==='')return;const M=MODES[soM()],p=M.pr[+v];const seq=[];p[1].forEach(d=>{const q=p[2]||(S.so7?M.s[d]:M.t[d]),iv=M.iv[d],l=seq[seq.length-1];if(p[1].length>=8&&l&&l.iv===iv&&l.q===q)l.bars++;else seq.push({iv,q,bars:1})});soSave(seq);S.soSel=-1;save();stopAll();renderSoloing()};
+$('#soClr').onclick=()=>{S.soSeq=null;S.soSel=-1;save();stopAll();renderSoloing()};
+$('#soFit').onclick=e=>{const b=e.target.closest('#soKey');if(!b)return;const k=+b.dataset.k,seq=soSeq().map(c=>({...c,iv:pc(S.key+c.iv-k)}));S.key=k;S.soMode=b.dataset.m;soSave(seq);const ks=$('#key');if(ks)ks.value=k;save();stopAll();renderSoloing()};
+$('#spGo').onclick=e=>runBtn(e.currentTarget,()=>{if(!SP)return resetBtns();const{seq,ch}=SP,spb=60/+$('#soB').value,t0=ac().currentTime+.15;let bar=0;
+seq.forEach(c=>{const r=S.key+c.iv,fr=soVoice(r,c.q),ci=ch.findIndex(x=>x.iv===c.iv&&x.q===c.q),b0=bar;for(let n=0;n<c.bars;n++)for(let k=0;k<8;k++)strum(fr,t0+((b0+n)*4+k/2)*spb,k===0&&n===0?.32:k%2?.13:.2,k%2===1);at(t0+b0*4*spb,()=>spOver(ci));bar+=c.bars});
+at(t0+bar*4*spb,()=>{spCur=-1;renderSoloing();resetBtns()})});
 
 /* ---------- licks ---------- */
 const TECH={
@@ -872,7 +927,7 @@ const names=Object.keys(LIB);['#trA','#trB'].forEach((id,i)=>{$(id).innerHTML=na
 $('#trA').onchange=()=>showTr($('#trA').value);
 const tb=()=>$('#trBv').textContent=$('#trBpm').value+' BPM';$('#trBpm').oninput=tb;tb();
 const kb=()=>$('#kBv').textContent=$('#kB').value+' BPM';$('#kB').oninput=kb;kb();
-const R={scales:renderScales,fretboard:renderFb,chords:()=>{renderCaged();renderChords();renderTrainer()},triads:renderTriads,arpeggios:renderArps,keys:renderKeys,tools:renderTools};
+const R={scales:renderScales,fretboard:renderFb,chords:()=>{renderCaged();renderChords();renderTrainer()},triads:renderTriads,arpeggios:renderArps,keys:renderKeys,soloing:renderSoloing,tools:renderTools};
 let view='scales';
 function show(){const h=location.hash.slice(1);view=R[h]?h:'scales';stopAll();$('#sheet').hidden=true;$$('.view').forEach(x=>x.hidden=x.id!==view);$$('#tabs a').forEach(a=>{const on=a.getAttribute('href')==='#'+view;a.setAttribute('aria-current',on?'page':'false');if(on)a.scrollIntoView({block:'nearest',inline:'nearest'})});R[view]()}
 $('#key').onchange=e=>{S.key=+e.target.value;save();stopAll();R[view]()};
