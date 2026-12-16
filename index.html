@@ -663,9 +663,12 @@ $('#cgT').textContent=`${q==='maj'?nm+' major':nm} up the neck`;
 chips($('#cgQ'),CGQ,q,v=>{S.cgQ=v;save();stopAll();renderCaged()});
 CGV=cagedList(S.key,q);const SN=['low E','A','D','G','B','high E'],lab=(sN,f)=>{const i=pc(OPEN[sN]+f-S.key);return{s:sN,f,l:(CGL[q]&&CGL[q][i])||IV[i],c:i===0?'gr':''}};
 const by={};CGV.forEach(v=>(by[v.L]=by[v.L]||[]).push(v));
-const cards=Object.entries(by).map(([L,vs])=>{vs.sort((a,b)=>a.lo-b.lo);return{t:`${L} shape · ${nm}`,short:L+' shape',ci:CGO.indexOf(L),sub:`Root on the ${SN[vs[0].rs]||'?'} string · found at frets ${vs.map(v=>v.lo+'–'+v.hi).join(', and again at ')}`,occ:vs.map(v=>(v.box=1,{fr:v.fr,v,d:v.fr.map((f,sN)=>f<0?{s:sN,f:-1}:lab(sN,f))}))}}).sort((a,b)=>a.occ[0].lo-b.occ[0].lo);
-CGV.forEach(v=>cards.forEach((c,i)=>c.occ.forEach((o,j)=>{if(o.v===v)v.id='cgb'+i+'_'+j})));CGV.sort((a,b)=>a.lo+a.hi-b.lo-b.hi);
-guide($('#cgG'),'cg',cards,{btn:'Strum',map:{t:`Where each ${nm} shape sits on the neck`,sub:`One neck per CAGED shape, shaded where it’s found. Red dots are the root. Going up the neck the shapes always run C → A → G → E → D, then repeat 12 frets higher. Tap a neck to jump to that shape.`}})}
+const LS=CGO.split('').filter(L=>by[L]),chain=[];let prev=null;LS.forEach(L=>{const vs=by[L].sort((a,b)=>a.lo-b.lo),v=prev?(vs.find(x=>x.lo>prev.lo)||vs[0]):vs[0];v.wrap=!!(prev&&v.lo<=prev.lo);chain.push(v);prev=v});
+const cards=LS.map((L,k)=>{const v0=chain[k],vs=[v0,...by[L].filter(x=>x!==v0)],pL=k?LS[k-1]:null,nL=LS[k+1];
+return{t:`${L} shape · ${nm}`,short:L+' shape',ci:CGO.indexOf(L),sub:`Root on the ${SN[v0.rs]||'?'} string · ${pL?(v0.wrap?`the next one after the ${pL} shape would run off the neck, so it’s shown an octave down`:`picks up where the ${pL} shape ends`):'start here'}${nL?` · leads into the ${nL} shape`:''}.`,
+occ:vs.map((v,j)=>(v.box=1,{fr:v.fr,v,lab:`${v.lo===0?'Open position':`Frets ${v.lo}–${v.hi}`}${j===0?(pL?` · after the ${pL} shape`:' · start of the chain'):' · same shape, other octave'}`,d:v.fr.map((f,sN)=>f<0?{s:sN,f:-1}:lab(sN,f))}))}});
+CGV.forEach(v=>cards.forEach((c,i)=>c.occ.forEach((o,j)=>{if(o.v===v)v.id='cgb'+i+'_'+j})));CGV=chain.slice();{const c0=by[LS[0]]&&by[LS[0]].find(x=>x.lo>chain[chain.length-1].lo&&x!==chain[0]);if(c0)CGV.push(c0)}
+guide($('#cgG'),'cg',cards,{btn:'Strum',map:{t:`Where each ${nm} shape sits on the neck`,sub:`One neck per CAGED shape, shaded where it’s found. Red dots are the root. The shapes are in CAGED order: C → A → G → E → D. The top of each shape is the bottom of the next, so they link all the way up the neck, then repeat 12 frets higher. Tap a neck to jump to that shape.`}})}
 $('#cgPlay').onclick=e=>runBtn(e.currentTarget,()=>{const t0=ac().currentTime+.1;CGV.forEach((v,i)=>{const t=t0+i*1.4;strum(v.fr,t,.42);at(t,()=>{const bd=$('#'+v.id);if(bd)v.fr.forEach((f,sN)=>{if(f>=0)flash(bd,sN,f,1300)})})});at(t0+CGV.length*1.4+.3,resetBtns)});
 let chordList=[];
 function renderChords(){if(S.chCat==='bar')S.chCat='maj';
